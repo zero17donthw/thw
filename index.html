@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铁道概论 · 中国铁路知识大闯关（京沪 + 成都）</title>
+<style>
+:root{
+  --bg:#060c11; --bg2:#0c1620; --panel:#0f1b25; --panel2:#132330; --line:#1f3242;
+  --ink:#e9f2f8; --dim:#8ba6ba; --red:#e11d48; --grn:#10b981; --gold:#fbbf24; --blu:#38bdf8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);min-height:100vh;
+  background:
+    repeating-linear-gradient(90deg,rgba(56,189,248,.045) 0 2px,transparent 2px 74px),
+    radial-gradient(1100px 600px at 12% -8%,rgba(56,189,248,.10),transparent 60%),
+    radial-gradient(900px 500px at 100% 0%,rgba(225,29,72,.10),transparent 55%),
+    linear-gradient(180deg,#060c11,#0a141d 45%,#060c11);
+  background-attachment:fixed;
+}
+img{max-width:100%}
+.wrap{max-width:1020px;margin:0 auto;padding:14px 14px 70px}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.dim{color:var(--dim)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:10px 16px;background:rgba(6,12,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb-l{font-weight:700;letter-spacing:.5px}
+.tb-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  font-size:12px;color:var(--dim);white-space:nowrap}
+.chip.gold{color:#0b1016;background:linear-gradient(90deg,#fbbf24,#f59e0b);border-color:transparent;font-weight:700}
+.icon{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:15px;line-height:1}
+.card{background:linear-gradient(180deg,#10202b,#0b151d);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d1b26,#0a141d 55%,#131e2a)}
+.hero h1{margin:6px 0 6px;font-size:clamp(21px,4.4vw,32px);line-height:1.25;
+  background:linear-gradient(90deg,#fff,#9fd8ff 40%,#ffd08a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:4px 0;color:var(--dim);font-size:13.5px;line-height:1.7}
+.railtop{height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,#22384a 0 14px,#0d1720 14px 22px);margin:2px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:11px;font-weight:600;
+  border:1px solid var(--line);background:var(--panel2);transition:.16s;font-size:14px}
+.btn:hover{transform:translateY(-1px);border-color:#2c4a60}
+.btn.primary{background:linear-gradient(90deg,#e11d48,#f97316);border-color:transparent;color:#fff;
+  box-shadow:0 8px 22px rgba(225,29,72,.28)}
+.btn.go{background:linear-gradient(90deg,#0ea5e9,#10b981);border-color:transparent;color:#04121a;font-weight:700}
+.btn.ghost{background:transparent;color:var(--dim)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.hint{color:var(--dim);font-size:12.5px;margin-top:8px;line-height:1.6}
+/* 路线图 */
+.line{position:relative;margin:8px 0 4px;padding-left:6px}
+.line .spine{position:absolute;left:29px;top:26px;bottom:26px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#e11d48,#38bdf8)}
+.stn{display:flex;align-items:center;gap:12px;margin:10px 0;position:relative}
+.node{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;
+  border:2px solid var(--line);background:#0d1a24;color:var(--dim);z-index:2;font-size:15px}
+.stn.done .node{border-color:var(--gold);color:#0b1016;background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+.stn.cur .node{border-color:var(--red);color:#fff;box-shadow:0 0 0 5px rgba(225,29,72,.18);animation:pulse 1.7s infinite}
+.stn.locked{opacity:.5}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(225,29,72,.18)}50%{box-shadow:0 0 0 12px rgba(225,29,72,.05)}}
+.stbody{flex:1;background:linear-gradient(180deg,#11212c,#0b151d);border:1px solid var(--line);border-radius:14px;
+  padding:10px 13px;transition:.16s}
+.stbody:hover{border-color:#2c4a60;transform:translateX(3px)}
+.stn.cur .stbody{border-color:rgba(225,29,72,.6)}
+.stcity{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:600;color:#0b1016;background:linear-gradient(90deg,#38bdf8,#10b981);padding:2px 8px;border-radius:999px}
+.tag2{font-size:11.5px;color:#9fd8ff;border:1px solid #24455c;background:#0b1a24;padding:2px 8px;border-radius:999px}
+.stsub{color:var(--dim);font-size:12.5px;margin-top:3px}
+.stars{color:#3b4c5b;font-size:14px;letter-spacing:2px;margin-top:2px}
+.stars b{color:var(--gold)}
+.train{position:absolute;left:-6px;top:-16px;font-size:20px;animation:bob 1.5s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.volhead{margin:16px 0 6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(56,189,248,.14),rgba(16,185,129,.05))}
+.volname{font-weight:700;font-size:14.5px;color:#cfe9ff}
+.volsub{color:var(--dim);font-size:12px;margin-top:3px}
+/* 题目 */
+.lvhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.lvt{font-size:15px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.qcard{padding:18px}
+.qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qtext{font-size:16.5px;line-height:1.75;margin:6px 0 14px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:11px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:#0d1922;text-align:left;transition:.14s;color:var(--ink);width:100%;font-size:14.5px;line-height:1.55}
+.opt:hover:not(:disabled){border-color:#3a6b8a;background:#12222e;transform:translateX(2px)}
+.opt .key{flex:0 0 24px;height:24px;border-radius:7px;background:#162a38;color:#9fd8ff;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700}
+.opt.right{border-color:var(--grn);background:rgba(16,185,129,.13)}
+.opt.right .key{background:rgba(16,185,129,.3);color:#c7ffe9}
+.opt.wrong{border-color:var(--red);background:rgba(225,29,72,.13)}
+.opt.wrong .key{background:rgba(225,29,72,.3);color:#ffd4dc}
+.opt.sel{border-color:var(--blu);background:rgba(56,189,248,.12)}
+.opt .mk{margin-left:auto;font-weight:700}
+.opts.wrap{flex-direction:row;flex-wrap:wrap}
+.opts.wrap .opt{width:auto;flex:1 1 190px;min-width:150px;justify-content:flex-start}
+.opt.sm{padding:10px 12px;font-size:14px}
+.seqbar{display:flex;gap:8px;flex-wrap:wrap;min-height:38px;align-items:center;padding:9px 11px;border-radius:12px;
+  border:1px dashed var(--line);background:#0b1720;margin-bottom:10px}
+.pill{padding:5px 11px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid #2b5570;font-size:13.5px}
+.pill b{color:#9fd8ff}
+.pill.ok{background:rgba(16,185,129,.16);border-color:var(--grn)}
+.pill.bad{background:rgba(225,29,72,.16);border-color:var(--red)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mitem{display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:11px 12px;border-radius:12px;text-align:left;
+  border:1px solid var(--line);background:#0d1922;font-size:14px;line-height:1.5}
+.mitem:hover:not(:disabled){border-color:#3a6b8a}
+.mitem.sel{border-color:var(--blu);background:rgba(56,189,248,.12)}
+.mitem.linked{border-color:#3a6b8a;background:#12222e}
+.mitem.used{opacity:.45}
+.mitem.ok{border-color:var(--grn);background:rgba(16,185,129,.13)}
+.mitem.bad{border-color:var(--red);background:rgba(225,29,72,.13)}
+.mitem .pnum{color:#9fd8ff;font-size:12px;margin-left:auto}
+.inp{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#0b1720;color:var(--ink);
+  font-size:15px;width:170px;font-family:inherit}
+.inp:focus{outline:none;border-color:var(--blu)}
+.unit{color:var(--dim)}
+.ansline{color:var(--dim);font-size:13.5px;margin-top:8px}
+.ansline b{color:var(--gold)}
+/* 图 */
+.figwrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b1620}
+.fig{display:block;width:100%;height:auto;touch-action:manipulation}
+.spot{fill:rgba(225,29,72,.22);stroke:#ff5c7a;stroke-width:2;cursor:pointer;transition:.15s}
+.spot:hover{fill:rgba(225,29,72,.4)}
+.spot.sel{fill:rgba(56,189,248,.35);stroke:#38bdf8}
+.spot.ok{fill:rgba(16,185,129,.4);stroke:#10b981}
+.spot.bad{fill:rgba(225,29,72,.45);stroke:#e11d48}
+.spot.dim{fill:rgba(140,160,180,.12);stroke:rgba(140,160,180,.45)}
+.spnum{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none;user-select:none}
+.slabel{fill:#cfe6f5;font-size:12px;text-anchor:middle;pointer-events:none;user-select:none}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.lg{font-size:12px;color:var(--dim);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+/* 反馈 */
+.fb{border-radius:14px;padding:14px;margin-top:14px;border:1px solid var(--line);background:var(--panel)}
+.fb.ok{border-color:rgba(16,185,129,.55);background:linear-gradient(180deg,rgba(16,185,129,.14),rgba(11,21,29,.6))}
+.fb.no{border-color:rgba(225,29,72,.55);background:linear-gradient(180deg,rgba(225,29,72,.14),rgba(11,21,29,.6))}
+.fb h3{margin:0 0 6px;font-size:15.5px}
+.fb .why{font-size:14px;line-height:1.8;color:#d6e6f2}
+.fb .why b{color:var(--gold)}
+/* 结算 */
+.bigstars{font-size:44px;letter-spacing:8px;color:#33475a;text-align:center;margin:4px 0}
+.bigstars b{color:var(--gold);animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.stat div{background:#0b1720;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.stat b{font-size:19px}
+.rev{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:10px 0}
+.rev.ok{border-color:var(--grn)}
+.rev.no{border-color:var(--red)}
+.rev p{margin:3px 0;font-size:13.5px;line-height:1.7;color:#cfe0ec}
+/* 手册 */
+.achgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-top:8px}
+.ach{text-align:center;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:#0b1720;opacity:.38}
+.ach.on{opacity:1;border-color:rgba(251,191,36,.55);background:linear-gradient(180deg,rgba(251,191,36,.14),rgba(11,23,32,.6))}
+.ach .ai{font-size:20px;line-height:1.2}
+.ach .an{font-size:11px;color:var(--dim);margin-top:3px}
+.ach.on .an{color:rgb(251,191,36)}
+.tl{position:relative;padding-left:76px;margin-top:6px}
+.tl:before{content:'';position:absolute;left:62px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(180deg,rgb(225,29,72),rgb(56,189,248))}
+.tev{position:relative;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b1720}
+.tev .yr{position:absolute;left:-76px;top:10px;width:54px;text-align:right;font-weight:700;font-size:13px;color:rgb(159,216,255)}
+.tev .dot{position:absolute;left:-18px;top:15px;width:9px;height:9px;border-radius:50%;background:rgb(56,189,248);box-shadow:0 0 0 4px rgba(56,189,248,.16)}
+.tev b{font-size:14.5px}
+.tev p{margin:4px 0 0;font-size:13px;color:var(--dim);line-height:1.7}
+.grp{margin:18px 0 8px;padding-left:9px;border-left:3px solid rgb(56,189,248);font-weight:700;font-size:14px;color:rgb(159,216,255)}
+.bstat{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.bstat.done{color:rgb(16,185,129);border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.1)}
+.bstat.new{color:rgb(251,191,36);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.bmeta{color:rgb(95,120,137);font-size:11.5px;margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--dim)}
+.tab.on{background:linear-gradient(90deg,#38bdf8,#10b981);color:#06121a;font-weight:700;border-color:transparent}
+.bcard{border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:10px 0;background:linear-gradient(180deg,#10202b,#0b151d)}
+.bcard .bq{font-weight:700;font-size:14.5px;line-height:1.65}
+.bcard .ba{color:var(--gold);font-size:13.5px;margin:6px 0}
+.bcard .bw{color:#c7d9e6;font-size:13.5px;line-height:1.8}
+.search{display:flex;gap:9px;align-items:center;margin-top:8px}
+.search input{flex:1;min-width:120px}
+.bar{height:9px;border-radius:9px;background:#12212c;border:1px solid var(--line);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;transition:width .4s}
+.foot{color:#5f7889;font-size:12px;line-height:1.8;text-align:center;padding:6px 10px 30px}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(14,26,36,.96);border:1px solid var(--line);
+  color:var(--ink);padding:10px 16px;border-radius:12px;z-index:99;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+@media(max-width:560px){
+  .match{grid-template-columns:1fr}
+  .opt{font-size:14px}
+  .qtext{font-size:15.5px}
+}
+@media(max-width:560px){
+  .wrap{padding:10px 10px 60px}
+  .topbar{padding:8px 10px;gap:6px}
+  .tb-l{font-size:13px}
+  .chip{font-size:11px;padding:2px 7px}
+  .icon{width:28px;height:28px;font-size:13px}
+  .hero h1{font-size:19px}
+  .card{padding:13px;border-radius:14px}
+  .qtext{font-size:15px;line-height:1.7}
+  .opt{padding:11px 12px;font-size:14px}
+  .stn{gap:8px;margin:9px 0}
+  .node{flex:0 0 38px;width:38px;height:38px;font-size:13px}
+  .spine{left:24px}
+  .stcity{font-size:15px}
+  .stsub{font-size:12px}
+  .achgrid{grid-template-columns:repeat(3,1fr)}
+  .tl{padding-left:56px}
+  .tl:before{left:44px}
+  .tev .yr{left:-56px;width:42px;font-size:12px}
+  .tev .dot{left:-13px}
+  .tev b{font-size:14px}
+  .stat{grid-template-columns:repeat(2,1fr)}
+  .tabs{gap:6px;margin:8px 0}
+  .tab{font-size:12px;padding:6px 10px}
+  .bigstars{font-size:36px}
+  .inp{width:130px}
+}/* ===== 场景画面 ===== */
+.scene-hero{margin:-16px -16px 14px;border-radius:16px 16px 0 0;overflow:hidden;background:#07131d;line-height:0;position:relative}
+.heroSvg{display:block;width:100%;height:auto}
+.emu{animation:emuIn 1.8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes emuIn{from{transform:translateX(80px);opacity:.25}to{transform:translateX(0);opacity:1}}
+.sigG{animation:sigPulse 2.6s ease-in-out infinite}
+@keyframes sigPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.star{animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.7}50%{opacity:.15}}
+.volscene{margin:-10px -12px 10px;border-radius:12px 12px 0 0;overflow:hidden;background:#08141c;line-height:0}
+.volscene svg{display:block;width:100%;height:86px}
+.scene-level{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#08141c;line-height:0;margin:0 0 10px}
+.scene-level > svg{display:block;width:100%;height:74px}
+.formbar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(90deg,rgba(56,189,248,.10),rgba(16,185,129,.05));border-top:1px solid var(--line);line-height:1.3;flex-wrap:wrap}
+.formlabel{font-size:12px;color:var(--dim);white-space:nowrap}
+.formlabel b{color:#9fd8ff}
+.cars{display:flex;gap:3px;flex:1;min-width:120px}
+.car{flex:1;height:16px;border-radius:3px;border:1px solid #2e4656;background:#1a2a34;position:relative;animation:carIn .35s ease-out both}
+.car.on{background:linear-gradient(180deg,#eef6fb,#b9cbd8);border-color:#9fd8ff}
+.car.on:after{content:'';position:absolute;left:14%;right:14%;top:5px;height:4px;border-radius:2px;background:#2f5b74}
+@keyframes carIn{from{transform:scaleX(.6);opacity:.4}to{transform:scaleX(1);opacity:1}}
+.formwarn{color:#ff8fa3;font-size:12px;white-space:nowrap}
+.ticket{display:flex;background:linear-gradient(135deg,#f8f4ec,#efe5d4);color:#2a231b;border-radius:14px;overflow:hidden;margin:12px 0;box-shadow:0 12px 30px rgba(0,0,0,.4);position:relative}
+.tk-main{flex:1;padding:14px 16px;border-right:2px dashed #b9a98e;position:relative}
+.tk-brand{font-size:10.5px;letter-spacing:2px;color:#8a7a63}
+.tk-city{font-size:25px;font-weight:800;letter-spacing:3px;margin:2px 0 6px}
+.tk-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#6b5d4a}
+.tk-stars{color:#c8102e;font-size:15px;letter-spacing:2px;margin-top:9px}
+.tk-seal{position:absolute;right:10px;top:12px;width:54px;height:54px;border:2px solid #c8102e;color:#c8102e;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;transform:rotate(-12deg);opacity:.8;line-height:1.15;text-align:center}
+.tk-stub{width:31%;padding:14px 12px;background:linear-gradient(135deg,#efe4d1,#e2d2b8);font-size:10.5px;color:#6b5d4a}
+.tk-code{font-size:17px;font-weight:800;color:#2a231b;letter-spacing:1px}
+.tk-bars{height:30px;margin:8px 0;background:repeating-linear-gradient(90deg,#2a231b 0 2px,transparent 2px 4px,#2a231b 4px 5px,transparent 5px 9px)}
+.tk-note{font-size:9.5px;line-height:1.5}
+@media (max-width:560px){
+  .scene-hero{margin:-13px -13px 12px}
+  .volscene{margin:-10px -12px 8px}
+  .volscene svg{height:64px}
+  .scene-level > svg{height:58px}
+  .tk-city{font-size:20px;letter-spacing:2px}
+  .tk-seal{width:46px;height:46px;font-size:10px;right:6px}
+  .tk-stub{width:30%;padding:12px 9px}
+  .tk-code{font-size:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  .emu,.sigG,.star,.car{animation:none!important}
+}
+.radarWrap{max-width:320px;margin:6px auto 0}
+.radar{display:block;width:100%;height:auto}
+.lmods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.lmod{border:1px solid var(--line);border-radius:13px;padding:11px;background:linear-gradient(180deg,#10202b,#0b151d);cursor:pointer;transition:.15s}
+.lmod:hover{border-color:#3a6b8a}
+.lmod.on{border-color:var(--blu);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+.lmi{font-size:20px;line-height:1}
+.lmod b{display:block;margin-top:4px;font-size:14.5px}
+.lmod span{display:block;margin-top:2px;color:var(--dim);font-size:11.5px}
+.lmod .lmp{color:#9fd8ff}
+.lcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:linear-gradient(180deg,#10202b,#0b151d)}
+.lcard.done{border-color:rgba(16,185,129,.55)}
+.lct b{font-size:15px}
+.lcm{display:block;color:#9fd8ff;font-size:12px;margin-top:3px}
+.lcb{color:#cfe0ec;font-size:13.5px;line-height:1.85;margin-top:8px}
+.lcu{margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:13px;line-height:1.8}
+@media(max-width:560px){.lmods{grid-template-columns:1fr 1fr}.lcb{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ==========================================================
+   铁道概论 · 中国铁路知识大闯关
+   单文件离线小游戏：8 个京沪高铁车站 = 8 个知识关卡
+   题库类型：单选 / 多选 / 排序 / 连线 / 填空 / 识图点选
+   ========================================================== */
+
+/* ---------------- 题库 ---------------- */
+var BANK = [
+/* ---- 线路与轨道 ---- */
+{id:'a1',cat:'线路与轨道',type:'single',q:'中国铁路采用的标准轨距是多少？',
+ opts:['1000 毫米','1435 毫米','1520 毫米','1676 毫米'],a:1,
+ why:'标准轨距为 1435 毫米，量取位置在轨顶面下 16 毫米处，是两股钢轨内侧面之间的最小距离。1937 年国际铁路协会将其确定为世界标准轨距。我国绝大多数线路采用标准轨距；俄罗斯、哈萨克斯坦等采用 1520 毫米宽轨，云南昆河线历史上曾采用 1000 毫米米轨。'},
+{id:'a2',cat:'线路与轨道',type:'single',q:'350 km/h 等级高速铁路的最小曲线半径，一般地段不小于多少？',
+ opts:['2000 米','3500 米','5500 米','7000 米'],a:3,
+ why:'350 km/h 等级线路一般地段最小曲线半径取 7000 米，困难地段可取 5500 米。曲线半径越大，离心力越小、旅客越舒适、维修越少，但工程量和造价越高，因此要综合比选。京沪高铁实设最小曲线半径即为 7000 米左右。'},
+{id:'a3',cat:'线路与轨道',type:'single',q:'曲线地段把外轨抬高的“外轨超高”，主要目的是什么？',
+ opts:['为了美观','用重力分量平衡离心力，使内外轨受力接近、旅客舒适','防止列车脱轨','方便排水'],a:1,
+ why:'列车通过曲线时产生指向曲线外侧的离心力。把外轨抬高 h，车体重力的水平分力可平衡部分离心力，使两股钢轨受力趋于一致，减少磨耗、提高旅客舒适度与行车安全。超高值要与曲线半径和行车速度相匹配。'},
+{id:'a4',cat:'线路与轨道',type:'single',q:'关于缓和曲线，下列说法正确的是？',
+ opts:['设在两段直线之间','使曲率、外轨超高和轨距加宽由直线逐渐过渡到圆曲线，减小冲击','只在货运线上设置','可以取消'],a:1,
+ why:'缓和曲线设在直线与圆曲线（或两段不同半径圆曲线）之间，让曲率、超高、轨距加宽逐渐变化，避免线路突变引起冲击与摇晃。我国常用三次抛物线型缓和曲线。'},
+{id:'a5',cat:'线路与轨道',type:'input',q:'某区间线路坡度为 6‰，列车每前进 1000 米水平距离，线路升高多少米？（只填数字）',
+ a:'6',unit:'米',
+ why:'‰ 表示每 1000 米的升（降）高，6‰ 即每 1000 米升高 6 米。坡度越大，机车牵引越困难，所以要先算“限制坡度”，必要时采用双机或多机牵引的加力牵引坡度。'},
+{id:'a6',cat:'线路与轨道',type:'single',q:'铁路“建筑限界”与“机车车辆限界”之间要留有余量，原因是什么？',
+ opts:['节约材料','保证列车晃动、货物装载偏移、线路变形时车辆不与建筑物接触','为了方便维修','为了美观'],a:1,
+ why:'建筑限界是线路两侧建筑物、设备不得侵入的轮廓线；机车车辆限界是车辆（含装载货物）本身的最大轮廓。两者之间留有余量，是为了防止列车运行中的晃动、货物装载偏移和线路变形造成刮碰事故。'},
+{id:'a7',cat:'线路与轨道',type:'single',q:'“限制坡度是指单机牵引普通货物列车，在持续上坡道上以机车计算速度等速运行所能爬上的最大坡度。”这句话是否正确？',
+ opts:['正确','错误'],a:0,
+ why:'正确。限制坡度直接影响线路走向、工程量与输送能力，是线路设计的重要参数。山区铁路常用双机牵引、补机推送（加力牵引坡度）等方式克服大坡道。'},
+{id:'a8',cat:'线路与轨道',type:'order',q:'列车由直线进入圆曲线，线路由哪几部分组成？请按顺序依次点击。',
+ items:['直线','缓和曲线','圆曲线'],
+ why:'正确的线路组成顺序是：直线 → 缓和曲线 → 圆曲线。缓和曲线起过渡作用，使曲率和超高逐渐变化；圆曲线是线路的主要弯曲部分，其间保持超高与轨距加宽。'},
+
+/* ---- 轨道结构 ---- */
+{id:'b1',cat:'轨道结构',type:'single',q:'我国铁路干线最常用的钢轨类型是哪一种？',
+ opts:['43 kg/m','50 kg/m','60 kg/m','75 kg/m'],a:2,
+ why:'60 kg/m 钢轨是我国干线铁路的主型钢轨（断面高 176 毫米、底宽 150 毫米）。75 kg/m 钢轨用于大秦线等重载线路，站线和次要线路多用 50 kg/m 或 43 kg/m。钢轨越重，抗弯能力越强、越耐磨。'},
+{id:'b2',cat:'轨道结构',type:'single',q:'下列哪一项不是轨枕的主要作用？',
+ opts:['支承钢轨并保持轨距','把钢轨传来的压力分布给道床','保持轨道几何形位、缓冲冲击','直接承受车轮的滚动磨耗'],a:3,
+ why:'直接承受车轮滚动磨耗的是钢轨。轨枕位于钢轨之下，通过扣件固定钢轨，保持轨距和方向，并把荷载分布传给道床。混凝土枕（如Ⅲ型枕）强度高、寿命长，木枕弹性好但易腐朽，我国已大量使用混凝土枕。'},
+{id:'b3',cat:'轨道结构',type:'hotspot',view:'0 0 620 280',
+ q:'下图为单开道岔平面示意图。列车要从直股转向侧向（曲股）通过，主要靠哪个部件引导车轮变向？请点击图中对应位置。',
+ svg:'<rect x="0" y="0" width="620" height="280" fill="#0b1620"/><rect x="0" y="40" width="620" height="215" fill="#152430" opacity="0.75"/><g stroke="#2a4050" stroke-width="3">'
+  +'<line x1="60" y1="45" x2="60" y2="252"/><line x1="110" y1="45" x2="110" y2="252"/><line x1="160" y1="45" x2="160" y2="252"/><line x1="210" y1="45" x2="210" y2="252"/><line x1="260" y1="45" x2="260" y2="252"/><line x1="310" y1="45" x2="310" y2="252"/><line x1="360" y1="45" x2="360" y2="252"/><line x1="410" y1="45" x2="410" y2="252"/><line x1="460" y1="45" x2="460" y2="252"/><line x1="510" y1="45" x2="510" y2="252"/><line x1="560" y1="45" x2="560" y2="252"/></g>'
+  +'<g stroke="#a8c0d2" stroke-width="6" stroke-linecap="round">'
+  +'<line x1="20" y1="70" x2="600" y2="70"/><line x1="20" y1="100" x2="600" y2="100"/>'
+  +'<path d="M200,70 C320,70 400,110 600,175" fill="none"/><path d="M240,100 C360,105 420,140 600,205" fill="none"/></g>'
+  +'<g fill="#6f8ba0" font-size="12"><text x="24" y="200">直股（正线）</text><text x="470" y="245">曲股（侧线）</text></g>',
+ spots:[{id:'A',cx:216,cy:85,name:'转辙器（尖轨）'},{id:'B',cx:378,cy:99,name:'辙叉（含有害空间）'},{id:'C',cx:95,cy:85,name:'直股基本轨区段'},{id:'D',cx:500,cy:158,name:'岔后线路（曲股）'}],a:'A',
+ why:'转辙器由两根尖轨、基本轨和转辙机械组成，尖轨贴靠基本轨的位置决定了列车走直股还是走曲股，所以引导车轮变向的是转辙器（尖轨）。辙叉位于道岔另一端，车轮轮缘从辙叉咽喉到心轨尖端之间有一个“有害空间”，需要在相应位置设置护轨来防止车轮走错方向。'},
+{id:'b4',cat:'轨道结构',type:'hotspot',view:'0 0 620 280',
+ q:'车轮通过道岔时，在“有害空间”处容易发生冲击、甚至出现车轮走错方向，因此要设置护轨。这个部位是哪个？请点击。',
+ svg:'<rect x="0" y="0" width="620" height="280" fill="#0b1620"/><rect x="0" y="40" width="620" height="215" fill="#152430" opacity="0.75"/><g stroke="#2a4050" stroke-width="3">'
+  +'<line x1="60" y1="45" x2="60" y2="252"/><line x1="110" y1="45" x2="110" y2="252"/><line x1="160" y1="45" x2="160" y2="252"/><line x1="210" y1="45" x2="210" y2="252"/><line x1="260" y1="45" x2="260" y2="252"/><line x1="310" y1="45" x2="310" y2="252"/><line x1="360" y1="45" x2="360" y2="252"/><line x1="410" y1="45" x2="410" y2="252"/><line x1="460" y1="45" x2="460" y2="252"/><line x1="510" y1="45" x2="510" y2="252"/><line x1="560" y1="45" x2="560" y2="252"/></g>'
+  +'<g stroke="#a8c0d2" stroke-width="6" stroke-linecap="round">'
+  +'<line x1="20" y1="70" x2="600" y2="70"/><line x1="20" y1="100" x2="600" y2="100"/>'
+  +'<path d="M200,70 C320,70 400,110 600,175" fill="none"/><path d="M240,100 C360,105 420,140 600,205" fill="none"/></g>'
+  +'<g fill="#6f8ba0" font-size="12"><text x="24" y="200">直股（正线）</text><text x="470" y="245">曲股（侧线）</text></g>',
+ spots:[{id:'A',cx:216,cy:85,name:'转辙器（尖轨）'},{id:'B',cx:378,cy:99,name:'辙叉（含有害空间）'},{id:'C',cx:95,cy:85,name:'直股基本轨区段'},{id:'D',cx:500,cy:158,name:'岔后线路（曲股）'}],a:'B',
+ why:'辙叉是使车轮由一股钢轨越过另一股钢轨的设备，由翼轨和心轨组成。从辙叉咽喉到心轨实际尖端之间轨线中断，称为“有害空间”，车轮在此处失去引导，可能冲击心轨甚至挤开尖轨，所以要设护轨、并限制侧向通过速度。'},
+{id:'b5',cat:'轨道结构',type:'single',q:'道岔的辙叉号数（如 9 号、12 号、18 号、42 号）越大，表示什么？',
+ opts:['辙叉角越大，侧向通过速度越高','辙叉角越小，侧向通过速度越高','与速度无关，只影响造价','只能用于货运线'],a:1,
+ why:'辙叉号数 N 是辙叉角的余切值，N 越大则辙叉角越小，侧向通过越平顺、允许速度越高。正线常用 12 号道岔，高速铁路到发线多用 18 号（侧向限速约 80 km/h），京沪高铁部分采用 42 号大号码道岔（侧向可达 160 km/h）。'},
+{id:'b6',cat:'轨道结构',type:'single',q:'与有砟轨道相比，无砟轨道的主要优点是什么？',
+ opts:['造价更低','线路平顺稳定、维修工作量小，适合高速行车','施工更简单','便于随时调整线路方向'],a:1,
+ why:'无砟轨道用混凝土道床板等代替碎石道床（CRTS Ⅰ/Ⅱ/Ⅲ 型板式、双块式等），几何形位保持好、刚度均匀、维修少，因此高速铁路大量采用；有砟轨道造价较低、便于养护调整，多用于普速线路。'},
+
+/* ---- 机车车辆 ---- */
+{id:'c1',cat:'机车车辆',type:'single',q:'我国电气化铁路采用的牵引供电制式是什么？',
+ opts:['直流 1500 V','25 kV、50 Hz 单相工频交流','15 kV、16.7 Hz 交流','750 V 直流第三轨'],a:1,
+ why:'我国电气化铁路采用 25 kV、50 Hz 单相工频交流供电（牵引变电所二次侧额定电压 27.5 kV），接触网架设在轨道上方，机车车辆通过受电弓取流。'},
+{id:'c2',cat:'机车车辆',type:'single',q:'牵引 2 万吨重载组合列车、担当大秦铁路煤运主力的机车是？',
+ opts:['前进型蒸汽机车','东风 4 型内燃机车','和谐型大功率电力机车（HXD1／HXD2）','CR400AF 动车组'],a:2,
+ why:'大秦铁路是我国第一条双线电气化重载煤运通道，年运量超过 4 亿吨，居世界前列。牵引 2 万吨组合列车的是和谐型大功率电力机车（HXD1／HXD2），轴重 25 吨、单机功率 9600 kW 级，多机车同步操纵。'},
+{id:'c3',cat:'机车车辆',type:'single',q:'动车组型号“CR400AF”中的“400”表示什么？',
+ opts:['编组辆数','速度等级（试验速度可达 400 km/h，运营速度 350 km/h）','车体长度','轴重'],a:1,
+ why:'复兴号 CR400AF／BF 属于 350 km/h 运营速度等级动车组，试验速度可达 400 km/h。字母 A／B 代表不同制造平台，“F”表示动力分散型（动力分散在各车厢）。'},
+{id:'c4',cat:'机车车辆',type:'single',q:'装运煤炭、矿石等散装货物，最常用的是哪种货车？',
+ opts:['棚车（P）','敞车（C）','罐车（G）','平车（N）'],a:1,
+ why:'敞车（如 C70、C80）无顶、有侧开门，便于装载机装车和翻车机卸货，是散装货物的主力车型。棚车（P）防雨防晒，适于怕湿货物；罐车（G）装运液体；平车（N）装运长大笨重货物；保温车（B）运输冷藏货物。'},
+{id:'c5',cat:'机车车辆',type:'order',q:'电力机车牵引列车时，电能从接触网到轮对要经过哪些环节？请按顺序依次点击。',
+ items:['受电弓','主变压器','牵引变流器','牵引电动机','齿轮传动装置','轮对'],
+ why:'顺序为：受电弓取流 → 主变压器降压 → 牵引变流器（整流／逆变）调节 → 牵引电动机（把电能变为机械能）→ 齿轮传动装置减速增扭 → 轮对驱动列车前进。动车组采用动力分散方式，各动力车都装有牵引变流器与牵引电机。'},
+{id:'c6',cat:'机车车辆',type:'single',q:'车辆标记中的“换长”是用来衡量什么的？',
+ opts:['车辆自重','车辆长度（以 11 米为单位的比值）','车辆载重','车辆轴数'],a:1,
+ why:'换长 = 车辆全长 ÷ 11 米，用来计算列车长度和核对站线有效长，如换长 1.3 表示车辆全长约 14.3 米。客车、货车上都标有自重、载重、换长、车号等标记。'},
+{id:'c7',cat:'机车车辆',type:'single',q:'列车中使车辆自动连挂并传递牵引力的部件是？',
+ opts:['车钩','制动软管','转向架','闸瓦'],a:0,
+ why:'我国货车多采用 13 号、16 号、17 号自动车钩。车辆连挂时车钩互相锁闭，传递牵引力与冲击力；同时连通制动软管，使全列形成贯通的列车管（制动管路），保证全列制动、缓解同步。'},
+
+/* ---- 车站与枢纽 ---- */
+{id:'d1',cat:'车站与枢纽',type:'single',q:'编组站的主要作业是什么？',
+ opts:['旅客乘降','列车到达、解体、集结、编组和出发（改编中转作业）','货物装卸与仓储','机车大修'],a:1,
+ why:'编组站被称为“列车的工厂”：到达场接入列车，驼峰解体，调车场集结车辆，再编组成新的列车由出发场发出。按地位分为路网性、区域性、地方性编组站，如郑州北、丰台西、南京东等。'},
+{id:'d2',cat:'车站与枢纽',type:'single',q:'单线区段为办理列车会让、越行而设置的车站是？',
+ opts:['编组站','中间站（会让站／越行站）','客运站','工业站'],a:1,
+ why:'新建单线铁路的车站大多是会让站，主要办理对向列车的交会（会让）；双线区段设越行站，办理同方向列车的越行。这类车站作业简单，一般不进行大量车辆改编。'},
+{id:'d3',cat:'车站与枢纽',type:'match',q:'把车站类型与其主要功能配对（先点左侧，再点右侧）；配好后点击“提交答案”。',
+ left:['编组站','区段站','客运站','货运站','会让站'],
+ right:['大量解体和编组列车','更换机车、乘务组并进行技术检查','办理旅客乘降、售票和行包运输','办理货物装卸、仓储与保管','单线区段办理列车交会'],
+ why:'编组站——大量解编列车；区段站——更换机车与乘务组、进行技术检查（多为机务段、列检所在）；客运站——旅客乘降、售票、行包；货运站——货物装卸与仓储；会让站——单线区段列车交会。这是按作业性质对车站的基本分类。'},
+{id:'d4',cat:'车站与枢纽',type:'order',q:'在编组站内，一辆货车从接入到发出，要经过哪些作业环节？请按顺序依次点击。',
+ items:['到达场（列车到达）','驼峰（车辆解体）','调车场（车辆集结）','出发场（编组并发车）'],
+ why:'顺序为：到达场到达 → 驼峰解体 → 调车场按去向集结 → 编成新列车后在出发场出发。驼峰利用车辆自身重力溜放，解体效率高，是编组站的核心设备。'},
+{id:'d5',cat:'车站与枢纽',type:'single',q:'车站的“咽喉区”是指什么？',
+ opts:['站台与候车区','车站两端道岔集中的地段，是列车进出站的必经通道','行李房所在区域','信号楼所在区域'],a:1,
+ why:'咽喉区集中了道岔和进路，接发列车、调车作业都必须经由咽喉，是车站通过能力的“瓶颈”。进路排列与联锁关系最复杂，也是行车安全的关键部位。'},
+{id:'d6',cat:'车站与枢纽',type:'single',q:'京沪高铁与徐兰高铁在徐州东站衔接，说明徐州在铁路网中的地位是？',
+ opts:['普通中间站','多条干线交汇的重要铁路枢纽','单纯的货运站','会让站'],a:1,
+ why:'徐州是我国重要的铁路枢纽，京沪、陇海两大普速干线在此交汇；高铁时代京沪高铁与徐兰（郑徐）高铁在徐州东站衔接，枢纽内还设有徐州北编组站，承担大量货物列车的解编任务。'},
+
+/* ---- 信号与通信 ---- */
+{id:'e1',cat:'信号与通信',type:'single',q:'色灯信号机显示绿灯，表示什么含义？',
+ opts:['停车','注意或减速运行','按规定速度运行','准许调车'],a:2,
+ why:'我国铁路信号基本颜色：红灯——停车；黄灯——注意（要求减速，预告前方信号机显示停车）；绿灯——按规定速度运行；月白色——调车信号。信号显示是行车命令，必须严格执行，任何单位和个人不得擅自变更。'},
+{id:'e2',cat:'信号与通信',type:'single',q:'三显示自动闭塞区段的地面信号机有几种显示？',
+ opts:['两种','三种（红、黄、绿）','四种','五种'],a:1,
+ why:'三显示自动闭塞把站间区间划分为若干闭塞分区，用红、黄、绿三种显示告知列车前方闭塞分区的占用情况，实现同方向多列车追踪运行；四显示自动闭塞增加“绿黄”显示，可缩短追踪间隔、提高通过能力。'},
+{id:'e3',cat:'信号与通信',type:'hotspot',view:'0 0 620 210',
+ q:'下图为车站示意图，左侧为列车进站方向。请点击“进站信号机”应当设置的位置。',
+ svg:'<rect x="0" y="0" width="620" height="210" fill="#0b1620"/><rect x="140" y="30" width="340" height="160" fill="#152430" opacity="0.8"/>'
+  +'<g stroke="#2a4050" stroke-width="3"><line x1="200" y1="35" x2="200" y2="185"/><line x1="260" y1="35" x2="260" y2="185"/><line x1="320" y1="35" x2="320" y2="185"/><line x1="380" y1="35" x2="380" y2="185"/><line x1="440" y1="35" x2="440" y2="185"/></g>'
+  +'<g stroke="#a8c0d2" stroke-width="5" stroke-linecap="round"><line x1="20" y1="80" x2="600" y2="80"/><line x1="20" y1="110" x2="600" y2="110"/>'
+  +'<line x1="180" y1="150" x2="450" y2="150"/><line x1="180" y1="180" x2="450" y2="180"/>'
+  +'<path d="M150,110 C168,110 172,150 180,150" fill="none"/><path d="M450,150 C462,150 470,110 480,110" fill="none"/></g>'
+  +'<g fill="#6f8ba0" font-size="12"><text x="24" y="60">区间（进站方向）</text><text x="500" y="60">区间（出站方向）</text><text x="258" y="26">车站 / 到发线</text></g>',
+ spots:[{id:'A',cx:75,cy:95,name:'进站信号机（站外方，防护车站）'},{id:'B',cx:445,cy:95,name:'出站信号机（到发线端部）'},{id:'C',cx:300,cy:132,name:'站内道岔区（咽喉）'},{id:'D',cx:570,cy:95,name:'区间通过信号机（闭塞分区分界处）'}],a:'A',
+ why:'进站信号机设在车站最外方进站道岔之前、站外方，用来防护车站并指示列车能否进站；出站信号机设在到发线端部，指示列车能否进入区间；通过信号机设在自动闭塞分区的分界处，指示能否进入下一闭塞分区。信号机位置必须保证规定的显示距离和制动距离。'},
+{id:'e4',cat:'信号与通信',type:'single',q:'CTCS-3 级列控系统主要用于哪类线路？',
+ opts:['普速铁路','时速 200～250 公里的线路','时速 300～350 公里的高速铁路，通过 GSM-R 无线传输行车许可','城市轨道交通'],a:2,
+ why:'CTCS（中国列车运行控制系统）分 0～4 级：CTCS-0／1 用于普速线路；CTCS-2 基于轨道电路加应答器，适用 200～250 km/h；CTCS-3 在 CTCS-2 基础上增加 GSM-R 无线通信，实现连续式列车控制，适用 300～350 km/h；CTCS-4 面向移动闭塞、更高等级。'},
+{id:'e5',cat:'信号与通信',type:'single',q:'车站联锁设备的基本作用是什么？',
+ opts:['提高列车速度','使道岔、进路、信号机之间建立相互制约关系，防止建立危险进路','节约电能','美化站场环境'],a:1,
+ why:'联锁保证三点：进路上道岔位置正确并锁闭；敌对进路不能同时开放；信号机在进路正确后才能开放。列车通过后进路自动解锁。原则是“设备保证安全、故障导向安全”，现代车站普遍采用计算机联锁。'},
+
+/* ---- 牵引供电 ---- */
+{id:'f1',cat:'牵引供电',type:'single',q:'电气化铁路接触网的标称电压是多少？',
+ opts:['1.5 kV','10 kV','25 kV','110 kV'],a:2,
+ why:'接触网标称电压为 25 kV（牵引变电所二次侧额定电压 27.5 kV）。电压低可减少绝缘成本，但电流大，对接触网导线截面、机械强度和供电能力要求高，因此要划分供电臂、设置分区所与开闭所。'},
+{id:'f2',cat:'牵引供电',type:'single',q:'我国第一条电气化铁路是哪一段？',
+ opts:['京沪铁路','宝成铁路宝鸡—凤州段','成渝铁路','大秦铁路'],a:1,
+ why:'1961 年 8 月 15 日，宝成铁路宝鸡—凤州段建成通车，是我国第一条电气化铁路，此后电气化铁路在全国大规模推广。目前中国铁路电气化率约四分之三，是世界上电气化铁路里程最长的国家之一。'},
+{id:'f3',cat:'牵引供电',type:'single',q:'高速铁路接触网广泛采用的悬挂形式是？',
+ opts:['简单悬挂','链形悬挂（弹性链形或全补偿链形悬挂）','接触轨（第三轨）','裸导线直接悬挂'],a:1,
+ why:'链形悬挂由承力索、吊弦和接触线组成，接触线弹性均匀、受流质量好。高速线路采用全补偿（自动张力补偿）使接触线张力恒定，保证受电弓高速运行时不离线、不燃弧。'},
+{id:'f4',cat:'牵引供电',type:'single',q:'电力机车和动车组的取流装置是？',
+ opts:['集电环','受电弓','滑环','受流板'],a:1,
+ why:'受电弓弓头与接触线滑动接触取流，构成“弓网关系”。接触线高度、坡度、张力以及受电弓结构都会影响受流质量，弓网受流不良会出现离线、燃弧，烧损导线和滑板。'},
+{id:'f5',cat:'牵引供电',type:'single',q:'电力机车（动车组）制动时把动能转换为电能送回接触网的制动方式是？',
+ opts:['闸瓦摩擦制动','电阻制动','再生制动','磁轨制动'],a:2,
+ why:'把牵引电动机变为发电机，将列车动能转换为电能反馈电网，称为再生制动，既节能又减少闸瓦磨耗。电阻制动是把电能消耗在车内电阻上（转化为热）。高速动车组普遍采用电制动＋空气制动的复合制动。'},
+{id:'f6',cat:'牵引供电',type:'single',q:'牵引变电所的主要作用是？',
+ opts:['发电','把电力系统的三相高压电变换为单相 25 kV 交流电并供给接触网','储存电能','站场照明'],a:1,
+ why:'外部电力系统提供 110 kV 或 220 kV 三相高压电，牵引变电所通过牵引变压器变换为单相 27.5 kV／25 kV 供给接触网，同时设置分区所、开闭所实现供电分段与故障隔离，保证一处故障不影响全段供电。'},
+
+/* ---- 运输组织与调度 ---- */
+{id:'g1',cat:'运输组织与调度',type:'single',q:'列车运行图的横轴和纵轴分别表示什么？',
+ opts:['横轴为时间，纵轴为距离（车站位置）','横轴为距离，纵轴为时间','横纵轴都表示时间','横纵轴都表示距离'],a:0,
+ why:'列车运行图以横轴表示时间、纵轴表示距离（车站按里程排列），一条斜线代表一列列车的运行线，斜线角度反映区间运行时分。运行图是运输组织的基础，列车须按图行车。'},
+{id:'g2',cat:'运输组织与调度',type:'single',q:'铁路“天窗”一词指的是什么？',
+ opts:['车站的窗户','在运行图中预留、不放行列车而专门用于施工和维修的时间','列车的车窗','调度台的显示器'],a:1,
+ why:'天窗是施工维修最重要的时间保证，一般指综合维修天窗（单线或双线 V 形天窗）、垂直天窗等。没有天窗，线路、接触网、信号设备就无法检修，行车安全就得不到保证。'},
+{id:'g3',cat:'运输组织与调度',type:'single',q:'车次第一个字母为“G”的列车是哪种列车？',
+ opts:['快速旅客列车','高速动车组列车','直达特快列车','货物列车'],a:1,
+ why:'G——高速动车组（最高运行速度 300～350 km/h）；D——动车组（200～250 km/h）；C——城际列车；Z——直达特快；T——特快；K——快速；Y——旅游列车；X——货物班列。如 G1 为京沪高铁北京南至上海虹桥的标杆车次。'},
+{id:'g4',cat:'运输组织与调度',type:'single',q:'由北京开往上海方向的列车，按行车方向划分属于？',
+ opts:['上行，车次为偶数','下行，车次为奇数','不分上下行','随机编号'],a:1,
+ why:'我国铁路规定：开往北京方向（或由支线开往干线方向）为上行，车次为偶数；相反方向为下行，车次为奇数。北京开往上海为下行，因此是 G1、G3 等奇数车次。'},
+{id:'g5',cat:'运输组织与调度',type:'order',q:'车站接发一列列车的基本作业顺序是什么？请按顺序依次点击。',
+ items:['办理闭塞（取得行车许可）','准备进路（排列并锁闭道岔）','开放信号','列车出发或接入'],
+ why:'顺序为：办理闭塞取得行车许可 → 准备进路（道岔位置正确并锁闭）→ 开放信号 → 列车出发或接入。这一顺序体现了“先闭塞、再进路、后信号”的安全逻辑，任何环节不得颠倒、简化。'},
+{id:'g6',cat:'运输组织与调度',type:'single',q:'下列哪项是提高区间通过能力的有效措施？',
+ opts:['缩短站线有效长','采用自动闭塞、缩短列车运行周期、开行重载或组合列车','减少信号机设置','降低列车运行速度'],a:1,
+ why:'区间通过能力主要取决于区间长度、闭塞方式和列车速度。自动闭塞可以实现同方向多列车追踪运行（追踪间隔可缩短到 5～7 分钟），开行重载列车、组合列车则大幅提高输送能力，大秦线即典型示例。'},
+
+/* ---- 铁路史与路网 ---- */
+{id:'h1',cat:'铁路史与路网',type:'single',q:'中国人自建的第一条铁路是哪一条？',
+ opts:['吴淞铁路','唐胥铁路','京张铁路','成渝铁路'],a:1,
+ why:'1881 年建成的唐胥铁路（唐山至胥各庄，约 9.7 公里）是中国人自建的第一条铁路，最初有人用骡马牵引运煤，后改用蒸汽机车牵引。1876 年英国擅自修建的吴淞铁路是中国第一条营业铁路，但第二年即被赎回拆除。'},
+{id:'h2',cat:'铁路史与路网',type:'single',q:'1909 年建成、詹天佑主持修建的京张铁路，在八达岭一带采用了什么著名展线方式？',
+ opts:['螺旋形展线','“人”字形（折返）展线','灯泡形展线','未采用展线'],a:1,
+ why:'京张铁路青龙桥站采用“人”字形（折返）展线，用两台机车前拉后推，克服关沟段大坡道，是中国人自行设计建造的第一条干线铁路。2019 年 12 月 30 日京张高铁开通，成为世界首条时速 350 公里的智能高铁，与百年京张原线在青龙桥交汇。'},
+{id:'h3',cat:'铁路史与路网',type:'single',q:'新中国成立后自行修建的第一条铁路是哪一条？',
+ opts:['成渝铁路','宝成铁路','京广铁路','兰新铁路'],a:0,
+ why:'1952 年 7 月 1 日，成渝铁路（成都至重庆，505 公里）建成通车，是新中国成立后我国自行设计、自行施工修建的第一条铁路，结束了四川没有铁路的历史。'},
+{id:'h4',cat:'铁路史与路网',type:'single',q:'被称为“万里长江第一桥”的是哪座桥？',
+ opts:['南京长江大桥','武汉长江大桥','九江长江大桥','芜湖长江大桥'],a:1,
+ why:'1957 年建成的武汉长江大桥是长江上第一座公铁两用桥，“一桥飞架南北，天堑变通途”。1968 年建成的南京长江大桥则是长江上第一座由我国自行设计建造的双层公铁两用桥。'},
+{id:'h5',cat:'铁路史与路网',type:'single',q:'青藏铁路格尔木至拉萨段全线通车是在哪一年？',
+ opts:['1996 年','2001 年','2006 年 7 月 1 日','2014 年'],a:2,
+ why:'2006 年 7 月 1 日青藏铁路格拉段通车运营，全长 1142 公里，翻越唐古拉山垭口（海拔 5072 米），是世界上海拔最高、线路最长的高原铁路，攻克了高原冻土、生态脆弱、高寒缺氧三大难题。'},
+{id:'h6',cat:'铁路史与路网',type:'single',q:'我国第一条设计时速 350 公里的高速铁路是哪一条？',
+ opts:['京津城际铁路','京沪高速铁路','武广高速铁路','秦沈客运专线'],a:0,
+ why:'2008 年 8 月 1 日开通的京津城际铁路是我国第一条设计时速 350 公里的高速铁路。2003 年开通的秦沈客运专线是我国第一条客运专线，设计时速 200 公里，为中国高铁技术积累了大量经验。'},
+{id:'h7',cat:'铁路史与路网',type:'single',q:'中国标准动车组“复兴号”首次开行是在什么时候？',
+ opts:['2011 年 6 月','2017 年 6 月 26 日（京沪高铁）','2019 年 12 月','2021 年 6 月'],a:1,
+ why:'2017 年 6 月 26 日，复兴号 CR400AF／BF 动车组在京沪高铁双向首发，此后按 350 km/h 运营。复兴号具有完全自主知识产权、采用中国标准，2019 年京张高铁又首次实现时速 350 公里自动驾驶。'},
+{id:'h8',cat:'铁路史与路网',type:'single',q:'2016 年《中长期铁路网规划》提出的高速铁路网格局是？',
+ opts:['三纵三横','四纵四横','八纵八横','十纵十横'],a:2,
+ why:'2008 年版规划提出“四纵四横”客运专线网，2016 年修订后的《中长期铁路网规划》提出“八纵八横”高速铁路主通道，规划到 2030 年左右高铁网规模达到 4.5 万公里左右，实现相邻大中城市间 1～4 小时交通圈。'},
+{id:'i1',cat:'安全与规章',type:'single',q:'在电气化铁路区段，下列做法正确的是？',
+ opts:['攀上车顶作业','举着长竿在接触网下行走','在站台上站在安全线以内候车，不越线','用湿手触摸接触网下的设备'],a:2,
+ why:'接触网带电部分电压达 25 kV，任何人员及所携带的物品都必须与带电部分保持规定的安全距离；严禁攀登车顶，严禁在接触网下举长物。在站台候车必须站在白色安全线以内，不许越线、追跑。'},
+{id:'i2',cat:'安全与规章',type:'single',q:'通过铁路道口时，正确的做法是什么？',
+ opts:['快速抢行','一停、二看、三通过','鸣笛直行','绕过栏木通过'],a:1,
+ why:'通过铁路道口必须“一停、二看、三通过”，服从道口信号和栏木的管理。严禁在道口内停车、掉头、抢越；严禁破坏和擅自挪动铁路设备与防护设施。'},
+{id:'i3',cat:'安全与规章',type:'single',q:'在动车组列车车厢内吸烟会造成什么后果？',
+ opts:['没有影响','触发烟雾报警导致列车降速或紧急停车，并属于违法行为','只影响自己','仅罚款，列车正常运行'],a:1,
+ why:'动车组是全封闭车厢，吸烟触发烟火报警装置会导致列车降速或紧急停车，严重扰乱运输秩序，并依据《铁路安全管理条例》受到处罚。动车组全列禁烟，包括车厢连接处和卫生间。'},
+{id:'i4',cat:'安全与规章',type:'single',q:'装车后货物任何部位超出机车车辆限界即构成超限货物，其等级如何划分？',
+ opts:['只有一级','一级、二级、超级超限','轻微、严重两级','不划分等级'],a:1,
+ why:'超限货物按超出机车车辆限界的程度分为一级、二级和超级超限。超限货物运输要规定运行条件（如限制速度、会车条件、禁止通过某些曲线或桥梁），必要时由调度专门掌握，并通知有关区段注意。'},
+{id:'i5',cat:'安全与规章',type:'single',q:'在营业线上进行施工和维修作业，必须坚持什么原则？',
+ opts:['先施工、后防护','先防护、后作业（施工）','夜间作业可以不设防护','由作业人员自行瞭望即可'],a:1,
+ why:'营业线上作业必须“先防护、后作业”，按规定设置防护标志、派出防护人员，并在封锁、限速等条件下进行施工。未经批准不得擅自上道作业，不得擅自变更信号显示——这是防止人身伤亡和行车事故的基本要求。'},
+{id:'j1',cat:'成都枢纽',type:'single',q:'成都东站的站场规模是多少台多少线？',
+ opts:['4 台 8 线','8 台 15 线','14 台 26 线','20 台 40 线'],a:2,
+ why:'成都东站 2011 年 5 月 8 日启用，站场规模 14 台 26 线，建筑面积约 22 万平方米，是西南地区最大的铁路客运站之一，衔接成渝、西成、成贵、成自宜等高铁和成渝铁路等普速干线。'},
+{id:'j2',cat:'成都枢纽',type:'single',q:'2017 年 12 月 6 日开通、穿越秦岭连接西安与成都的高速铁路是？',
+ opts:['西成高铁','成贵高铁','成渝高铁','成兰铁路'],a:0,
+ why:'西成高铁（西安—成都）全长约 658 公里，设计时速 250 公里，穿越秦岭山区，桥隧比高，把西安至成都的旅行时间压缩到 3 小时左右，是“八纵八横”京昆通道的组成部分。'},
+{id:'j3',cat:'成都枢纽',type:'single',q:'2019 年 12 月 16 日全线开通、连接成都与贵阳的高速铁路是？',
+ opts:['成贵高铁','成渝高铁','西成高铁','成昆铁路'],a:0,
+ why:'成贵高铁全长约 648 公里，设计时速 250 公里，是“八纵八横”兰（西）广通道的组成部分，成都至贵阳最快约 3 小时，结束了川南、黔西北部分地区不通高铁的历史。'},
+{id:'j4',cat:'成都枢纽',type:'multi',q:'成都枢纽直接衔接了下列哪些高速铁路？（多选，选好后提交）',
+ opts:['成渝高铁','西成高铁','成贵高铁','京沪高铁'],a:[0,1,2],
+ why:'成都枢纽是西南地区最重要的铁路枢纽之一，高铁方面衔接成渝、西成、成贵、成自宜等线路，普速方面有宝成、成昆、成渝等干线；京沪高铁运行于北京—上海之间，与成都无关。'},
+{id:'j5',cat:'成都枢纽',type:'single',q:'中国铁路成都局集团有限公司的管辖范围大致是？',
+ opts:['四川、重庆、贵州及云南部分地区','仅四川省','东北三省','广东省'],a:0,
+ why:'2017 年铁路局公司制改革后，成都铁路局改制为中国铁路成都局集团有限公司，管辖四川、重庆、贵州和云南部分地区的铁路，是全国 18 个铁路局集团公司之一。'},
+{id:'j6',cat:'成都枢纽',type:'single',q:'2023 年 12 月 26 日开通、连接成都—自贡—宜宾的高速铁路是？',
+ opts:['成自宜高铁','成渝中线高铁','成达万高铁','川藏铁路'],a:0,
+ why:'成自宜高铁 2023 年 12 月 26 日开通运营，设计时速 350 公里，是四川省首条设计时速 350 公里的高速铁路，也是“八纵八横”京昆通道的重要组成部分。'},
+{id:'k1',cat:'成都铁路史',type:'single',q:'1911 年在成都爆发、成为辛亥革命导火索的事件是？',
+ opts:['四川保路运动','五四运动','京汉铁路大罢工','护国运动'],a:0,
+ why:'1911 年清政府宣布“铁路国有”，把川汉铁路收归国有并抵押给列强，激起四川各阶层强烈反对，成都爆发保路运动，成为辛亥革命的导火索。川汉铁路最终未能建成，只留下部分路基。'},
+{id:'k2',cat:'成都铁路史',type:'single',q:'新中国成立后自行设计、自行施工修建的第一条铁路是？',
+ opts:['成渝铁路','宝成铁路','成昆铁路','川藏铁路'],a:0,
+ why:'成渝铁路 1950 年 6 月开工、1952 年 7 月 1 日通车，成都至重庆全长 505 公里，是新中国成立后自行设计、自行施工修建的第一条铁路，结束了四川没有铁路的历史。'},
+{id:'k3',cat:'成都铁路史',type:'single',q:'成都站（成都人习惯称“火车北站”）始建于哪一年？',
+ opts:['1937 年','1952 年','1970 年','2011 年'],a:1,
+ why:'成都站 1952 年随成渝铁路通车启用，是成都最早的铁路客运站。2022 年起成都站封闭改造，改造后将接入成渝中线高铁等线路，形成新的成都站枢纽。'},
+{id:'k4',cat:'成都铁路史',type:'single',q:'宝成铁路秦岭北坡的观音山展线，采用的是什么展线形式？',
+ opts:['“8”字形（马蹄形）展线，线路三层重叠','螺旋形展线','“人”字形展线','灯泡形展线'],a:0,
+ why:'宝成铁路秦岭北坡的观音山展线以“8”字形（马蹄形）盘旋上升，线路重叠三层，最大坡度达 30‰，是中国铁路最著名的展线工程之一，也是宝成铁路被称为“中国铁路建设史上的奇迹”的原因之一。'},
+{id:'k5',cat:'成都铁路史',type:'single',q:'宝成铁路（成都—宝鸡）全线通车于哪一年？',
+ opts:['1952 年','1958 年','1961 年','1970 年'],a:1,
+ why:'宝成铁路 1952 年 7 月开工，1958 年 1 月 1 日全线通车，全长 668 公里，是第一条穿越秦岭的铁路；其宝鸡—凤州段 1961 年 8 月 15 日建成，是我国第一条电气化铁路。'},
+{id:'k6',cat:'成都铁路史',type:'single',q:'西南交通大学（中国最早的铁路高等学府之一）主体迁至成都的年份是？',
+ opts:['1952 年','1972 年','1989 年','2000 年'],a:2,
+ why:'西南交通大学创建于 1896 年，前身是山海关北洋铁路官学堂；1972 年迁至四川峨眉，1989 年主体迁至成都。学校在轨道交通、牵引动力等领域实力雄厚，被誉为中国铁路工程师的摇篮。'},
+{id:'l1',cat:'市域铁路',type:'single',q:'2010 年 5 月 12 日开通、被称为中国第一条市域铁路的是？',
+ opts:['成灌铁路','成渝高铁','成昆铁路','京沪高铁'],a:0,
+ why:'成灌铁路（成都—都江堰）2010 年 5 月 12 日开通，全长约 65 公里，设计时速 200 公里，是中国第一条市域（郊）铁路，也是“5·12”汶川地震灾后重建的重要交通工程。'},
+{id:'l2',cat:'市域铁路',type:'single',q:'市域（郊）铁路的主要服务对象是？',
+ opts:['城市中心与郊区、卫星城之间的通勤客流','跨国货物运输','矿山运输','远洋运输'],a:0,
+ why:'市域（郊）铁路服务都市圈通勤，站间距比地铁大、速度比地铁高，采用公交化运营，与城市轨道交通和干线铁路衔接，是“轨道上的都市圈”的重要组成部分。'},
+{id:'l3',cat:'市域铁路',type:'single',q:'成灌铁路连接的是哪两座城市？',
+ opts:['成都—都江堰','成都—重庆','成都—雅安','成都—绵阳'],a:0,
+ why:'成灌铁路自成都站引出，经郫都、安德等地至都江堰（并延伸至青城山），是成都平原城市群最早开通的市域铁路，也是成都都市圈通勤化铁路的起点。'},
+{id:'l4',cat:'市域铁路',type:'single',q:'与城市地铁相比，市域（郊）铁路的典型特点是？',
+ opts:['站间距较大、运行速度较高，服务范围更远','只能运货不能载客','全部在地下运行','不设车站'],a:0,
+ why:'市域铁路站间距一般为 3～10 公里，设计速度 120～200 公里/小时，明显高于地铁（站间距 1 公里左右、速度 80 公里/小时以内），适合中心城区与郊区新城之间的中长距离通勤。'},
+{id:'l5',cat:'市域铁路',type:'single',q:'成灌铁路选择在 2010 年 5 月 12 日开通，这一天是汶川地震几周年？',
+ opts:['一周年','两周年','三周年','五周年'],a:1,
+ why:'2008 年 5 月 12 日汶川特大地震发生，成灌铁路于 2010 年 5 月 12 日（两周年）开通运营，是灾后重建的标志性工程之一，也带动了都江堰、青城山的旅游恢复。'},
+{id:'m1',cat:'成昆铁路',type:'single',q:'成昆铁路（成都—昆明）建成通车于哪一年？',
+ opts:['1952 年','1958 年','1970 年','2006 年'],a:2,
+ why:'成昆铁路 1970 年 7 月 1 日建成通车，全长 1096 公里，穿越横断山脉和金沙江、大渡河等峡谷，桥隧比例高，被称为“地质博物馆”，是中国铁路建设史上的壮举。'},
+{id:'m2',cat:'成昆铁路',type:'single',q:'成昆铁路著名的“一线天”石拱桥位于哪里？',
+ opts:['四川汉源县大渡河峡谷','陕西秦岭','云南昆明','贵州六盘水'],a:0,
+ why:'成昆铁路“一线天”石拱桥位于四川汉源县境内的大渡河峡谷，跨越“一线天”深谷，是中国铁路桥梁史上的经典工程；沿线还有部分站线设在隧道内的关村坝车站，被称为“洞中车站”。'},
+{id:'m3',cat:'成昆铁路',type:'single',q:'2022 年 12 月 26 日全线开通、实现成都至昆明动车直达的是？',
+ opts:['成昆铁路复线（成昆铁路扩能改造）','成贵高铁','川藏铁路','成渝高铁'],a:0,
+ why:'成昆铁路复线（成昆铁路扩能改造工程）2022 年 12 月 26 日全线开通运营，成都至昆明动车最快约 6 小时，大幅改善了攀西地区和滇中地区的交通条件。'},
+{id:'m4',cat:'成昆铁路',type:'single',q:'成昆铁路建设难度极大的主要自然原因是？',
+ opts:['穿越横断山脉，地质构造复杂、灾害频发','高寒缺氧','风沙大','软土沉降'],a:0,
+ why:'成昆铁路穿越横断山脉、大渡河与金沙江峡谷，地质构造复杂，滑坡、泥石流、岩爆、瓦斯等不良地质多，被称为“地质博物馆”；全线桥隧比例高，工程极为艰巨。'},
+{id:'m5',cat:'成昆铁路',type:'multi',q:'下列哪些是成昆铁路上的著名工程？（多选，选好后提交）',
+ opts:['一线天石拱桥','关村坝车站（洞中车站）','观音山展线','秦岭隧道'],a:[0,1],
+ why:'一线天石拱桥和关村坝车站（部分站线在隧道内，被称为“洞中车站”）都是成昆铁路的著名工程；观音山展线属于宝成铁路，秦岭隧道也属于宝成、西成等穿越秦岭的线路。'},
+{id:'m6',cat:'成昆铁路',type:'single',q:'成昆铁路穿越的少数民族聚居区主要是？',
+ opts:['四川凉山彝族自治州','吉林延边朝鲜族自治州','湖南湘西土家族苗族自治州','云南大理白族自治州'],a:0,
+ why:'成昆铁路穿越四川凉山彝族自治州和云南楚雄、昆明等地，沿线多民族聚居，铁路对攀西资源开发和民族地区经济社会发展意义重大。'},
+{id:'n1',cat:'川藏铁路',type:'single',q:'川藏铁路成都至雅安段（成雅段）开通于？',
+ opts:['2018 年 12 月 28 日','2021 年 6 月 25 日','2010 年 5 月 12 日','2023 年 12 月 26 日'],a:0,
+ why:'川藏铁路分成都—雅安、雅安—林芝、林芝—拉萨三段建设。成雅段 2018 年 12 月 28 日开通，设计时速 160 公里，为川藏铁路全线建设积累了经验。'},
+{id:'n2',cat:'川藏铁路',type:'single',q:'2021 年 6 月 25 日开通、让复兴号首次开上青藏高原的川藏铁路区段是？',
+ opts:['拉萨—林芝段（拉林段）','成都—雅安段','雅安—林芝段','成都—重庆段'],a:0,
+ why:'拉林铁路（拉萨—林芝，435 公里）2021 年 6 月 25 日开通运营，复兴号高原动车组首次驶上青藏高原，结束了藏东南地区不通铁路的历史。'},
+{id:'n3',cat:'川藏铁路',type:'single',q:'川藏铁路雅安至林芝段最突出的特点是？',
+ opts:['穿越横断山脉，桥隧比超过 90%','全线位于平原','全部为高架桥','以货运为主'],a:0,
+ why:'雅林段穿越横断山脉“七脉六江”，地形地质条件极为复杂，桥隧比超过 90%，被公认为世界上最难修建的铁路之一，2020 年 11 月开工建设。'},
+{id:'n4',cat:'川藏铁路',type:'single',q:'拉林铁路使用的“复兴号”高原动车组属于哪一型？',
+ opts:['CR200J 型','CR400AF 型','CRH380A 型','HXD1 型'],a:0,
+ why:'拉林铁路使用 CR200J 型复兴号高原动车组（动力集中型），针对高海拔、大坡道、缺氧等环境做了适应性设计，最高运行速度 160 公里/小时。'},
+{id:'n5',cat:'川藏铁路',type:'single',q:'川藏铁路全线建成后，成都至拉萨的铁路旅行时间预计缩短到？',
+ opts:['约 13 小时','约 24 小时','约 36 小时','约 48 小时'],a:0,
+ why:'目前成都至拉萨需经青藏铁路绕行，旅行时间约 36 小时以上；川藏铁路建成后，成都至拉萨预计约 13 小时，将极大改善进出藏交通条件。'},
+{id:'n6',cat:'川藏铁路',type:'single',q:'下列哪一项不属于川藏铁路建设面临的主要挑战？',
+ opts:['地形高差极大，线路多次跨越横断山脉','地质构造活跃，地震、滑坡、泥石流多发','高寒缺氧、生态脆弱','沿线人口稠密、拆迁量大'],a:3,
+ why:'川藏铁路面临“地形高差大、地质复杂、高寒缺氧、生态脆弱”等世界级难题，沿线人口稀少、拆迁量小，主要挑战来自自然条件而非拆迁。'},
+{id:'o1',cat:'中欧班列',type:'single',q:'2021 年 1 月 1 日，成都与重庆两地中欧班列统一使用的品牌名称是？',
+ opts:['中欧班列（成渝）','中欧班列（渝新欧）','中欧班列（蓉欧）','中欧班列（长江）'],a:0,
+ why:'2021 年 1 月 1 日，成都、重庆两地中欧班列统一品牌为“中欧班列（成渝）”，这是全国首个由两地合作开行的中欧班列品牌，开行量居全国前列。'},
+{id:'o2',cat:'中欧班列',type:'single',q:'成都中欧班列的主要始发地——成都国际铁路港位于？',
+ opts:['青白江区城厢站','成都东站','成都南站','双流机场'],a:0,
+ why:'成都国际铁路港位于青白江区，以城厢站为集装箱中心站，是成都中欧班列和西部陆海新通道班列的集结中心，也是成都对外开放的重要门户。'},
+{id:'o3',cat:'中欧班列',type:'single',q:'中欧班列主要运输的货物类型是？',
+ opts:['集装箱货物（电子产品、机械、汽车配件、日用消费品等）','散装煤炭','原油','旅客'],a:0,
+ why:'中欧班列以集装箱运输为主，货源包括电子产品、机械设备、汽车及配件、日用消费品、木材等，具有比海运快、比空运便宜的优势。'},
+{id:'o4',cat:'中欧班列',type:'single',q:'与海运相比，中欧班列的主要优势是？',
+ opts:['运输时间更短','运量更大','运费更低','不受天气影响'],a:0,
+ why:'中欧班列运输时间约为海运的三分之一（约 12～18 天），运价远低于空运，适合高附加值、时效性较强的货物；但运量小于海运，运费高于海运。'},
+{id:'o5',cat:'中欧班列',type:'single',q:'成都除中欧班列外，还承担哪条南向国际物流通道的节点功能？',
+ opts:['西部陆海新通道','京沪通道','中俄原油管道','沿海通道'],a:0,
+ why:'成都同时是西部陆海新通道的重要节点，货物南向经北部湾出海，形成“中欧班列＋西部陆海新通道”的双向开放格局。'},
+{id:'p1',cat:'成都枢纽',type:'single',q:'成渝中线高铁的设计时速是？',
+ opts:['250 公里/小时','350 公里/小时（预留 400 公里/小时条件）','200 公里/小时','160 公里/小时'],a:1,
+ why:'成渝中线高铁设计时速 350 公里，并预留 400 公里/小时条件，是成渝地区双城经济圈的重要通道，建成后成都至重庆最快约 1 小时。'},
+{id:'p2',cat:'成都枢纽',type:'single',q:'成达万高铁连接的是哪几座城市？',
+ opts:['成都—达州—万州','成都—雅安—林芝','成都—贵阳','成都—昆明'],a:0,
+ why:'成达万高铁自成都经达州至重庆万州，设计时速 350 公里，是“八纵八横”沿江通道的组成部分，建成后将成为成都东出北上的一条高速通道。'},
+{id:'p3',cat:'成都枢纽',type:'single',q:'西南地区重要的编组站——成都北编组站位于成都市的？',
+ opts:['新都区','青白江区','双流区','龙泉驿区'],a:0,
+ why:'成都北编组站位于新都区，是西南地区重要的路网性编组站之一，承担成都枢纽大量货物列车的到达、解体、集结和编组任务。'},
+{id:'p4',cat:'川藏铁路',type:'single',q:'川藏铁路雅安至林芝段于哪一年开工建设？',
+ opts:['2018 年','2020 年（11 月）','2021 年（6 月）','2023 年（12 月）'],a:1,
+ why:'川藏铁路雅安至林芝段 2020 年 11 月 8 日开工建设，是川藏铁路建设中难度最大的一段，桥隧比超过 90%。'},
+{id:'q1',cat:'线路与轨道',type:'single',q:'铁路线路在纵断面上由哪几部分组成？',
+ opts:['坡段和竖曲线','直线和圆曲线','缓和曲线和道岔','路基和桥隧'],a:0,
+ why:'线路的平面由直线、缓和曲线和圆曲线组成；纵断面由坡段和竖曲线组成。相邻坡段坡度不同时，用竖曲线连接，使坡度平缓变化，避免列车产生冲击。'},
+{id:'q2',cat:'线路与轨道',type:'single',q:'竖曲线的主要作用是什么？',
+ opts:['连接相邻坡段，缓和坡度变化，减小列车冲击','连接直线与圆曲线','加宽轨距','设置外轨超高'],a:0,
+ why:'竖曲线设在线路纵断面相邻坡段的变坡点处，使坡度逐渐变化，避免列车通过变坡点时产生附加冲击和脱轨风险；它与平面上的缓和曲线是两个不同概念。'},
+{id:'q3',cat:'线路与轨道',type:'single',q:'我国普速铁路的线路等级分为？',
+ opts:['Ⅰ、Ⅱ、Ⅲ、Ⅳ级','特级、一级、二级','高铁级、普速级','甲、乙、丙级'],a:0,
+ why:'我国普速铁路按其在路网中的作用、运量和行车速度等分为Ⅰ、Ⅱ、Ⅲ、Ⅳ级；高速铁路（客运专线）按高速铁路设计规范另行规定，不套用这四个等级。'},
+{id:'q4',cat:'线路与轨道',type:'single',q:'路基的两种基本形式是？',
+ opts:['路堤和路堑','桥梁和隧道','直线和曲线','有砟和无砟'],a:0,
+ why:'路基是轨道的基础，高出地面填筑而成的是路堤，低于地面开挖而成的是路堑。路基承受轨道和列车荷载并传递到地基，其稳定性直接决定线路安全。'},
+{id:'q5',cat:'线路与轨道',type:'input',q:'某坡段长 1000 米、坡度为 12‰，两端高差是多少米？（只填数字）',
+ a:'12',unit:'米',
+ why:'‰ 表示每 1000 米的升高值，12‰ 即每 1000 米升高 12 米。坡度大小直接影响机车牵引重量和线路输送能力，是线路纵断面设计的核心参数。'},
+{id:'q6',cat:'线路与轨道',type:'single',q:'缓和曲线的长度主要与什么有关？',
+ opts:['行车速度和曲线半径','轨枕数量和道床厚度','站台长度','信号机数量'],a:0,
+ why:'缓和曲线长度要保证超高和曲率的变化率不超过允许值，因此与行车速度、曲线半径（以及超高、轨距加宽）密切相关，速度越高、半径越小，所需缓和曲线越长。'},
+{id:'r1',cat:'轨道结构',type:'single',q:'我国 60 kg/m 钢轨无缝线路，每公里铺设混凝土枕约多少根？',
+ opts:['1440 根','1667 根','1840 根','2000 根'],a:1,
+ why:'混凝土枕间距一般取 0.6 米，每公里约 1667 根（每节 25 米钢轨配 40 根轨枕）。轨枕间距、道床厚度和扣件类型共同决定轨道的支承刚度。'},
+{id:'r2',cat:'轨道结构',type:'single',q:'无缝线路的核心技术是什么？',
+ opts:['把钢轨焊接成长钢轨并锁定，用扣件和道床阻力约束温度力','取消轨枕','取消道床','全部改用木枕'],a:0,
+ why:'无缝线路把标准轨焊接成长钢轨，通过锁定轨温、强力扣件和道床纵向阻力把温度力约束在钢轨内部，从而消除大量钢轨接头，减少冲击和病害，提高行车平稳性。'},
+{id:'r3',cat:'轨道结构',type:'single',q:'无缝线路设置伸缩区和缓冲区的作用是？',
+ opts:['释放或调节温度力，防止钢轨因温度变化而胀轨或断轨','美化线路','方便排水','降低造价'],a:0,
+ why:'钢轨温度变化会产生很大的温度力。伸缩区让部分温度力通过钢轨伸缩释放，缓冲区用标准轨调节，二者配合锁定轨温，防止夏季胀轨跑道、冬季拉断钢轨。'},
+{id:'r4',cat:'轨道结构',type:'single',q:'轨道结构由哪些部分组成？',
+ opts:['钢轨、轨枕、道床、扣件、道岔等','只有钢轨','钢轨和路基','道床和桥梁'],a:0,
+ why:'轨道是路基以上、机车车辆以下的工程结构，由钢轨、轨枕、道床、扣件、道岔及附属设备组成，其作用是引导车轮、承受并传递荷载、保证列车平稳安全运行。'},
+{id:'r5',cat:'轨道结构',type:'single',q:'曲线地段适当加宽轨距的主要原因是什么？',
+ opts:['转向架通过曲线时不能保持径向位置，加宽可减小轮缘磨耗和横向力','为了防止超速','为了排水','为了美观'],a:0,
+ why:'车辆通过曲线时，转向架各轮对不能始终处于曲线的径向位置，轮缘会挤压外轨。适当加宽轨距可减小轮缘与钢轨的挤压、降低磨耗和横向力，但加宽值必须严格控制。'},
+{id:'r6',cat:'轨道结构',type:'single',q:'有砟轨道道床的主要作用不包括？',
+ opts:['传递荷载、排水、缓冲并保持轨道稳定','为轨道提供弹性','便于养护调整','代替钢轨承受车轮磨耗'],a:3,
+ why:'道床由碎石组成，起传递荷载、排水、缓冲、保持轨道几何形位和便于养护调整的作用；直接承受车轮磨耗的是钢轨，不是道床。'},
+{id:'s1',cat:'机车车辆',type:'single',q:'铁路车辆由哪几部分组成？',
+ opts:['车体、转向架、车钩缓冲装置、制动装置和车内设备','只有车体','轮对和钢轨','机车和车厢'],a:0,
+ why:'车辆一般由车体、走行部（转向架）、车钩缓冲装置、制动装置和车内设备五部分组成；动车组还把牵引变流器、牵引电机等布置在动力车上，实现动力分散。'},
+{id:'s2',cat:'机车车辆',type:'single',q:'转向架的主要作用是什么？',
+ opts:['承载车体、引导走行、缓和振动与冲击','装载货物','提供照明','传递信号'],a:0,
+ why:'转向架是车辆的走行部，承担车体重量并传递给轮对，通过弹簧减振装置缓和线路不平顺带来的振动和冲击，同时使车辆顺利通过曲线。'},
+{id:'s3',cat:'机车车辆',type:'single',q:'我国货物列车主要采用哪种制动方式？',
+ opts:['自动空气制动机','真空制动机','液压制动','磁轨制动'],a:0,
+ why:'我国铁路货车普遍采用自动空气制动机（如 120 型），以压缩空气为动力，通过列车管压力变化控制制动和缓解；列车分离（断钩）时列车管排风，全列自动制动，安全性高。'},
+{id:'s4',cat:'机车车辆',type:'single',q:'列车管减压时，制动机的状态是？',
+ opts:['制动','缓解','保压','无变化'],a:0,
+ why:'自动空气制动机的基本原理是“减压制动、充风缓解”：列车管减压时，副风缸向制动缸充气推动闸瓦（闸片）制动；列车管充风时制动缸排风缓解。'},
+{id:'s5',cat:'机车车辆',type:'single',q:'25T 型客车的构造速度是多少？',
+ opts:['120 km/h','140 km/h','160 km/h','200 km/h'],a:2,
+ why:'25T 型客车构造速度 160 km/h，是我国既有线提速后大量使用的客车车型，常用于直达特快和快速列车；25G、25K 等车型的构造速度较低。'},
+{id:'s6',cat:'机车车辆',type:'single',q:'车辆标记中的“载重”是指什么？',
+ opts:['车辆允许装载的最大重量','车辆本身的重量','车辆全长','车辆轴数'],a:0,
+ why:'车辆标记包括车号、自重、载重、容积、换长等。自重是车辆本身重量，载重是允许装载的最大重量，换长 = 车辆全长 ÷ 11 米，用于计算列车长度。'},
+{id:'t1',cat:'车站与枢纽',type:'single',q:'编组站按站场布置图型可分为？',
+ opts:['横列式、纵列式和混合式','单线式和双线式','客运站和货运站','大、中、小三级'],a:0,
+ why:'编组站按到达场、调车场、出发场的相互位置分为横列式、纵列式和混合式。纵列式作业顺序顺畅、能力大，横列式占地少、投资省，混合式兼有两者的特点。'},
+{id:'t2',cat:'车站与枢纽',type:'single',q:'我国普速铁路到发线的有效长一般为多少米？',
+ opts:['650 米','850 米','1050 米','1700 米'],a:2,
+ why:'普速铁路到发线有效长一般取 1050 米，可满足 5000 吨级货物列车停放和会让；高速铁路到发线有效长一般 650 米，重载铁路则更长。'},
+{id:'t3',cat:'车站与枢纽',type:'single',q:'车站股道的编号原则是？',
+ opts:['正线用罗马数字，站线用阿拉伯数字','全部用字母','按股道长度编号','按颜色编号'],a:0,
+ why:'车站正线用罗马数字（Ⅰ、Ⅱ）编号，站线（到发线、调车线等）用阿拉伯数字编号，这是《铁路技术管理规程》的统一规定，便于调度指挥和作业联系。'},
+{id:'t4',cat:'车站与枢纽',type:'match',q:'把站线类型与其主要功能配对（先点左侧，再点右侧）；配好后点击“提交答案”。',
+ left:['正线','到发线','调车线','牵出线','安全线'],
+ right:['通过车站、连接区间的线路','办理列车到达、出发和会让的线路','用于车辆集结和调车的线路','供调车机车牵出车列的尽头线','防止车辆溜入区间或进入另一进路的防护线路'],
+ why:'正线贯通车站并连接区间；到发线办理列车到达、出发和会让；调车线用于车辆集结和调车；牵出线是调车作业的尽头线；安全线用于防止车辆溜入区间或进入另一进路。'},
+{id:'t5',cat:'车站与枢纽',type:'single',q:'客运站的“流线”是指什么？',
+ opts:['旅客、行包在站内的流动路线','列车运行线','股道编号','信号电缆走向'],a:0,
+ why:'客运站流线分为旅客流线和行包流线，要求进站与出站、上车与下车人流分开，避免交叉干扰；流线组织是否合理直接影响车站的通行能力和旅客体验。'},
+{id:'t6',cat:'车站与枢纽',type:'single',q:'站线有效长是指什么？',
+ opts:['线路上能够停放列车而不妨碍邻线行车的长度','站台的长度','整个车站的长度','桥梁的长度'],a:0,
+ why:'站线有效长一般自警冲标（或道岔尖轨尖端）起算至出站信号机（或另一端警冲标），是能够停放列车而不影响邻线行车的线路长度，决定车站能接入多长的列车。'},
+{id:'u1',cat:'信号与通信',type:'single',q:'《铁路技术管理规程》对信号机显示距离的要求是？',
+ opts:['进站、通过等信号机不小于 1000 米，出站信号机不小于 400 米','所有信号机不小于 100 米','进站信号机不小于 200 米','没有统一要求'],a:0,
+ why:'进站、通过、接近、遮断信号机的显示距离不小于 1000 米；出站、进路信号机不小于 400 米；调车、驼峰辅助信号机不小于 200 米。显示距离必须满足列车制动距离的要求。'},
+{id:'u2',cat:'信号与通信',type:'single',q:'轨道电路的主要作用是什么？',
+ opts:['检测线路是否被列车占用，并可向列车传递信息','为接触网供电','为车站照明','为列车制动供风'],a:0,
+ why:'轨道电路利用钢轨作为导线构成电路，列车轮对短接两轨时，继电器落下，自动检查区段占用；同时可通过轨道电路向车载设备传递低频信息码，是自动闭塞和列控系统的基础。'},
+{id:'u3',cat:'信号与通信',type:'single',q:'应答器（应答器组）的作用是什么？',
+ opts:['向列车传送线路参数、临时限速和行车许可等信息','检测轴温','为列车供电','清扫道岔'],a:0,
+ why:'应答器安装在线路上，列车经过时通过车载天线读取其报文，获得线路坡度、速度限制、进路信息等，是 CTCS-2/3 级列控系统的重要组成部分。'},
+{id:'u4',cat:'信号与通信',type:'single',q:'CTCS-2 级列控系统主要由哪些设备构成？',
+ opts:['轨道电路＋应答器＋车载 ATP','仅地面信号机','仅无线通信','仅卫星定位'],a:0,
+ why:'CTCS-2 采用“轨道电路＋应答器”的地面设备向车载 ATP 提供行车许可和线路参数，实现连续速度监督；CTCS-3 在此基础上增加 GSM-R 无线闭塞中心（RBC）。'},
+{id:'u5',cat:'信号与通信',type:'single',q:'联锁设备的“故障导向安全”原则是指？',
+ opts:['设备发生故障时自动导向安全侧，如信号关闭、进路锁闭','故障时保持信号开放','故障时提高运行速度','故障时只需报警'],a:0,
+ why:'“故障导向安全”要求设备故障时结果偏向安全，例如信号机自动关闭、道岔不能转换、进路保持锁闭，宁可影响效率也不能让危险进路开放。'},
+{id:'u6',cat:'信号与通信',type:'single',q:'调度集中（CTC）系统的作用是什么？',
+ opts:['由调度所集中控制区段内的信号和道岔，实现集中指挥','只能显示列车位置','自动售票','自动检票'],a:0,
+ why:'CTC 把区段内各站的信号、道岔纳入调度所集中控制，调度员可直接排列进路、指挥行车，减少车站值班员的人工办理环节，提高通过能力和调度效率。'},
+{id:'v1',cat:'运输组织与调度',type:'single',q:'铁路“通过能力”是指什么？',
+ opts:['在一定设备条件下，一昼夜所能通过的列车数（或对数）','一年内完成的货物吨数','车站站台的数量','线路的总长度'],a:0,
+ why:'通过能力用“列/日”或“对/日”表示，取决于区间长度、闭塞方式、列车速度和车站能力；它衡量的是“能过多少趟车”，与衡量“能运多少货”的输送能力不同。'},
+{id:'v2',cat:'运输组织与调度',type:'single',q:'铁路“输送能力”是指什么？',
+ opts:['一年内所能完成的货物（旅客）运输量','每小时通过的列车数','机车功率','车站股道数量'],a:0,
+ why:'输送能力通常以“万吨/年”或“万人/年”表示，等于通过能力与列车平均载重（定员）的乘积，反映铁路实际能运送多少运量，是线路规划和能力评估的核心指标。'},
+{id:'v3',cat:'运输组织与调度',type:'single',q:'下列哪项不是提高铁路输送能力的措施？',
+ opts:['降低列车牵引重量','提高列车牵引重量','增加行车密度','提高列车运行速度'],a:0,
+ why:'输送能力 ≈ 通过能力 × 列车重量。提高牵引重量、增加行车密度（自动闭塞、缩短追踪间隔）、提高运行速度都能提高输送能力；降低牵引重量只会减少运量。'},
+{id:'v4',cat:'运输组织与调度',type:'single',q:'列车编组计划的作用是什么？',
+ opts:['规定各站编组列车的去向、车流组织和车辆编挂办法','规定客票价格','规定信号显示','规定线路坡度'],a:0,
+ why:'列车编组计划是运输组织的核心文件之一，它规定在哪些车站编组哪些去向的列车、如何组织车流和编挂车辆，直接决定编组站分工和车辆周转效率。'},
+{id:'v5',cat:'运输组织与调度',type:'order',q:'铁路货物运输的基本作业流程是什么？请按顺序依次点击。',
+ items:['受理托运','装车','编组挂运','到达卸车','交付'],
+ why:'货物运输流程为：受理托运（核验货物品名、重量、包装）→ 装车（装载加固）→ 编组挂运（按编组计划挂运）→ 到达卸车 → 交付收货人。危险货物、超限货物还要增加专门审批和防护环节。'},
+{id:'v6',cat:'运输组织与调度',type:'single',q:'铁路运输的“周转量”常用什么单位表示？',
+ opts:['吨公里（或人公里）','吨','公里','车'],a:0,
+ why:'周转量 = 运送的货物吨数（旅客人数）× 运送距离，单位为吨公里或人公里，综合反映运输的工作量，是考核铁路运输生产的重要指标。'},
+{id:'p5',cat:'安全与规章',type:'single',q:'我国铁路交通事故（行车事故）按严重程度分为？',
+ opts:['特别重大、重大、较大、一般四个等级','一、二、三级','轻微、严重两级','A、B、C 三类'],a:0,
+ why:'铁路交通事故按人员伤亡、直接经济损失和行车中断时间等分为特别重大、重大、较大和一般事故四个等级，事故报告和调查处理按等级分别组织。'},
+{id:'p6',cat:'铁路史与路网',type:'single',q:'中国高铁“走出去”的标志性项目——印尼雅万高铁正式开通运营于？',
+ opts:['2021 年 12 月','2023 年 10 月 2 日','2019 年 5 月','2024 年 3 月'],a:1,
+ why:'雅万高铁（雅加达—万隆）2023 年 10 月 2 日正式开通运营，最高运营时速 350 公里，是东南亚首条高速铁路，采用中国技术、中国标准和中国装备。'},
+{id:'p7',cat:'铁路史与路网',type:'single',q:'连接中国昆明与老挝万象的中老铁路开通于？',
+ opts:['2019 年 12 月','2020 年 7 月','2021 年 12 月 3 日','2023 年 4 月'],a:2,
+ why:'中老铁路 2021 年 12 月 3 日全线开通运营，全长 1035 公里，是“一带一路”标志性工程，采用中国标准、中国技术，客货运输均由中老两国共同运营。'},
+{id:'p8',cat:'铁路史与路网',type:'single',q:'CR450 动车组的运营速度目标是多少？',
+ opts:['350 公里/小时','400 公里/小时','450 公里/小时','500 公里/小时'],a:1,
+ why:'CR450 动车组样车 2024 年 12 月发布，试验速度目标 450 公里/小时、运营速度目标 400 公里/小时，是继复兴号 CR400 之后的更高速度等级动车组。'},
+{id:'h31',cat:'铁路史与路网',type:'single',q:'中国第一条营业铁路是哪一条？',
+ opts:['吴淞铁路','唐胥铁路','京张铁路','胶济铁路'],a:0,
+ why:'1876 年英商擅自修建的吴淞铁路（上海—吴淞）是中国第一条营业铁路，全长约 14.5 公里，次年由清政府赎回后拆除。1881 年建成的唐胥铁路才是中国人自建的第一条铁路。'},
+{id:'h32',cat:'铁路史与路网',type:'single',q:'中国人自建的第一条铁路是哪一条？',
+ opts:['唐胥铁路','吴淞铁路','京张铁路','成渝铁路'],a:0,
+ why:'1881 年建成的唐胥铁路（唐山—胥各庄，约 9.7 公里）是中国人自建的第一条铁路，最初用骡马牵引运煤，后改用蒸汽机车牵引。'},
+{id:'h33',cat:'铁路史与路网',type:'single',q:'1909 年建成的京张铁路，最重要的历史意义是？',
+ opts:['中国人自行设计建造的第一条干线铁路','中国第一条电气化铁路','中国第一条高速铁路','中国第一条重载铁路'],a:0,
+ why:'京张铁路由詹天佑主持修建，1909 年建成，青龙桥站采用“人”字形展线，是中国人自行设计、自行建造的第一条干线铁路，打破了外国人“中国人不能自建铁路”的断言。'},
+{id:'h34',cat:'铁路史与路网',type:'single',q:'1911 年四川保路运动的直接导火索是？',
+ opts:['清政府宣布“铁路国有”并把川汉铁路抵押给列强','铁路票价上涨','铁路工人罢工','地震毁坏线路'],a:0,
+ why:'1911 年清政府宣布“铁路国有”，将川汉、粤汉铁路收归国有并抵押给外国银行团，激起四川各阶层强烈反对，成都爆发保路运动，成为辛亥革命的导火索。'},
+{id:'h35',cat:'铁路史与路网',type:'single',q:'1937 年建成的钱塘江大桥，主持设计者是？',
+ opts:['茅以升','詹天佑','侯德榜','钱学森'],a:0,
+ why:'钱塘江大桥由茅以升主持设计，是我国自行设计建造的第一座双层式公铁两用桥，1937 年 9 月 26 日通车；同年 12 月为阻止日军南进被炸毁，抗战胜利后修复。'},
+{id:'h36',cat:'铁路史与路网',type:'single',q:'新中国自行设计施工的第一条铁路——成渝铁路，通车于哪一年？',
+ opts:['1949 年','1952 年','1958 年','1970 年'],a:1,
+ why:'成渝铁路 1950 年 6 月开工、1952 年 7 月 1 日通车，全长 505 公里。它结束了四川没有铁路的历史，是新中国成立后自行设计、自行施工修建的第一条铁路。'},
+{id:'h37',cat:'铁路史与路网',type:'single',q:'被称为“万里长江第一桥”的是哪座桥？',
+ opts:['武汉长江大桥','南京长江大桥','九江长江大桥','芜湖长江大桥'],a:0,
+ why:'1957 年建成的武汉长江大桥是长江上第一座公铁两用桥，“一桥飞架南北，天堑变通途”，是新中国桥梁建设的第一座里程碑。'},
+{id:'h38',cat:'铁路史与路网',type:'single',q:'第一条穿越秦岭的铁路是哪一条？',
+ opts:['宝成铁路','成渝铁路','成昆铁路','西成高铁'],a:0,
+ why:'宝成铁路 1952 年开工、1958 年 1 月 1 日全线通车，是第一条穿越秦岭的铁路；秦岭北坡的观音山展线以“8”字形盘旋、三层重叠，最大坡度 30‰。'},
+{id:'h39',cat:'铁路史与路网',type:'single',q:'南京长江大桥的历史地位是？',
+ opts:['长江上第一座由我国自行设计建造的双层公铁两用桥','长江上第一座桥','中国第一座跨海大桥','中国第一条高铁桥'],a:0,
+ why:'南京长江大桥 1968 年建成，是长江上第一座由我国自行设计、自行建造的双层式公铁两用桥，被称为“争气桥”，其钢梁和桥墩技术全部自主完成。'},
+{id:'h40',cat:'铁路史与路网',type:'single',q:'成昆铁路被称为什么？',
+ opts:['地质博物馆','空中铁路','沙漠铁路','高原铁路'],a:0,
+ why:'成昆铁路 1970 年通车，穿越横断山脉和大渡河、金沙江峡谷，滑坡、泥石流、岩爆、瓦斯等不良地质集中，桥隧比例极高，被称为“地质博物馆”，是中国铁路建设史上的壮举。'},
+{id:'h41',cat:'铁路史与路网',type:'single',q:'我国第一条双线电气化重载煤运通道是？',
+ opts:['大秦铁路','京九铁路','京广铁路','兰新铁路'],a:0,
+ why:'大秦铁路 1992 年全线开通，西起大同、东至秦皇岛，是我国第一条双线电气化重载煤运通道，年运量超过 4 亿吨，2 万吨组合列车世界闻名。'},
+{id:'h42',cat:'铁路史与路网',type:'single',q:'1996 年通车的京九铁路，主要作用是？',
+ opts:['形成又一条纵贯南北的干线，缓解京广、京沪压力','连接中国与欧洲','服务青藏高原','连接成都与昆明'],a:0,
+ why:'京九铁路北起北京、南至香港九龙，1996 年全线通车，是纵贯南北的又一条铁路大动脉，缓解了京广、京沪铁路的运输压力，也带动了沿线老区发展。'},
+{id:'h43',cat:'铁路史与路网',type:'single',q:'我国第一条客运专线是哪一条？',
+ opts:['秦沈客运专线','京津城际','京沪高铁','广深准高速'],a:0,
+ why:'秦沈客运专线 2003 年开通，设计时速 200 公里，是我国第一条客运专线，为后来的高铁建设积累了大量技术和管理经验。'},
+{id:'h44',cat:'铁路史与路网',type:'single',q:'青藏铁路格尔木至拉萨段全长约多少公里？',
+ opts:['814 公里','1142 公里','1318 公里','1776 公里'],a:1,
+ why:'青藏铁路格拉段 2006 年 7 月 1 日通车，全长 1142 公里，翻越唐古拉山垭口（海拔 5072 米），是世界上海拔最高、线路最长的高原铁路。'},
+{id:'h45',cat:'铁路史与路网',type:'single',q:'2007 年 4 月 18 日，中国铁路第六次大面积提速的标志是？',
+ opts:['开行“和谐号”CRH 动车组，既有线时速提高到 200 公里','开通京沪高铁','开行复兴号','建成青藏铁路'],a:0,
+ why:'2007 年第六次大提速首次大量开行“和谐号”CRH 动车组，既有线动车组时速达到 200 公里，部分区段 250 公里，中国铁路进入“动车时代”。'},
+{id:'h46',cat:'铁路史与路网',type:'single',q:'我国第一条设计时速 350 公里的高速铁路是？',
+ opts:['京津城际铁路','京沪高速铁路','武广高速铁路','哈大高速铁路'],a:0,
+ why:'京津城际铁路 2008 年 8 月 1 日开通，设计时速 350 公里，是我国第一条时速 350 公里的高速铁路，也是中国高铁的“起点”。'},
+{id:'h47',cat:'铁路史与路网',type:'single',q:'京沪高速铁路全长约多少公里？',
+ opts:['1068 公里','1318 公里','1776 公里','2298 公里'],a:1,
+ why:'京沪高铁 2011 年 6 月 30 日开通，全长约 1318 公里，连接环渤海和长三角两大经济区，是世界上一次建成线路最长、标准最高的高速铁路之一。'},
+{id:'h48',cat:'铁路史与路网',type:'single',q:'2012 年开通的哈大高铁，其突出特点是？',
+ opts:['世界首条投入运营的高寒地区高速铁路','世界最长高铁','首条跨海高铁','首条沙漠高铁'],a:0,
+ why:'哈大高铁（哈尔滨—大连）2012 年 12 月 1 日开通，沿线冬季极端低温可达 -40℃，是世界首条投入运营的高寒地区高速铁路，攻克了冻胀、融沉等难题。'},
+{id:'h49',cat:'铁路史与路网',type:'single',q:'兰新高铁的突出特点是？',
+ opts:['世界一次性建成通车里程最长的高速铁路','世界海拔最高','世界首条跨海','世界首条沙漠高铁'],a:0,
+ why:'兰新高铁 2014 年 12 月 26 日全线开通，全长 1776 公里，是世界一次性建成通车里程最长的高速铁路，穿越河西走廊和戈壁大风区。'},
+{id:'h50',cat:'铁路史与路网',type:'single',q:'2016 年《中长期铁路网规划》提出的高铁网格局是？',
+ opts:['八纵八横','四纵四横','三纵三横','十纵十横'],a:0,
+ why:'2016 年修订的《中长期铁路网规划》提出“八纵八横”高速铁路主通道，规划到 2030 年左右高铁网约 4.5 万公里，形成相邻大中城市 1～4 小时交通圈。'},
+{id:'h51',cat:'铁路史与路网',type:'single',q:'复兴号动车组首次开行的时间和线路是？',
+ opts:['2017 年 6 月 26 日，京沪高铁','2019 年 12 月 30 日，京张高铁','2008 年 8 月 1 日，京津城际','2011 年 6 月 30 日，京沪高铁'],a:0,
+ why:'2017 年 6 月 26 日，复兴号 CR400AF/BF 动车组在京沪高铁双向首发，随后按 350 公里/小时运营。复兴号具有完全自主知识产权、采用中国标准。'},
+{id:'h52',cat:'铁路史与路网',type:'single',q:'2017 年 12 月 6 日开通、穿越秦岭连接西安与成都的高铁是？',
+ opts:['西成高铁','成贵高铁','成渝高铁','宝成铁路'],a:0,
+ why:'西成高铁全长约 658 公里，设计时速 250 公里，穿越秦岭山区，桥隧比高，把西安至成都的旅行时间压缩到 3 小时左右。'},
+{id:'h53',cat:'铁路史与路网',type:'single',q:'2018 年 9 月 23 日开通、使香港接入全国高铁网的是？',
+ opts:['广深港高铁香港段','港珠澳大桥','京九铁路','广深准高速'],a:0,
+ why:'广深港高铁香港段 2018 年 9 月 23 日开通，香港西九龙站接入全国高铁网，可直达内地多个城市。'},
+{id:'h54',cat:'铁路史与路网',type:'single',q:'2019 年 12 月 30 日开通的京张高铁，被称为？',
+ opts:['世界首条时速 350 公里的智能高铁','世界最长高铁','世界首条高寒高铁','世界首条跨海高铁'],a:0,
+ why:'京张高铁 2019 年 12 月 30 日开通，是世界首条时速 350 公里的智能高铁，首次实现时速 350 公里自动驾驶，与百年京张铁路在青龙桥交汇。'},
+{id:'h55',cat:'铁路史与路网',type:'single',q:'2019 年 12 月 16 日全线开通、连接成都与贵阳的高铁是？',
+ opts:['成贵高铁','成渝高铁','西成高铁','成自宜高铁'],a:0,
+ why:'成贵高铁全长约 648 公里，设计时速 250 公里，是“八纵八横”兰（西）广通道的组成部分，成都至贵阳最快约 3 小时。'},
+{id:'h56',cat:'铁路史与路网',type:'single',q:'2021 年 6 月 25 日开通、让复兴号首次开上青藏高原的铁路是？',
+ opts:['拉林铁路','成雅铁路','中老铁路','成昆铁路'],a:0,
+ why:'拉林铁路（拉萨—林芝，435 公里）2021 年 6 月 25 日开通，复兴号高原动车组（CR200J）首次驶上青藏高原，结束了藏东南地区不通铁路的历史。'},
+{id:'h57',cat:'铁路史与路网',type:'single',q:'2021 年 12 月 3 日全线开通、连接昆明与万象的铁路是？',
+ opts:['中老铁路','中泰铁路','雅万高铁','中吉乌铁路'],a:0,
+ why:'中老铁路 2021 年 12 月 3 日全线开通，全长 1035 公里，采用中国标准、中国技术，是“一带一路”标志性工程，客货运输由中老两国共同运营。'},
+{id:'h58',cat:'铁路史与路网',type:'single',q:'2022 年 12 月 26 日全线开通、实现成都至昆明动车直达的是？',
+ opts:['成昆铁路复线','成贵高铁','川藏铁路','成自宜高铁'],a:0,
+ why:'成昆铁路复线（扩能改造工程）2022 年 12 月 26 日全线开通，成都至昆明动车最快约 6 小时，大幅改善攀西地区和滇中地区的交通条件。'},
+{id:'h59',cat:'铁路史与路网',type:'single',q:'2023 年 10 月 2 日正式开通、东南亚首条高速铁路是？',
+ opts:['雅万高铁','中老铁路','中泰铁路','新马高铁'],a:0,
+ why:'雅万高铁（雅加达—万隆）2023 年 10 月 2 日开通运营，最高运营时速 350 公里，采用中国技术、中国标准和中国装备，是东南亚首条高速铁路。'},
+{id:'h60',cat:'铁路史与路网',type:'single',q:'2023 年 12 月 26 日开通、四川首条设计时速 350 公里的高铁是？',
+ opts:['成自宜高铁','成渝中线高铁','成达万高铁','川藏铁路'],a:0,
+ why:'成自宜高铁 2023 年 12 月 26 日开通，连接成都、自贡、宜宾，设计时速 350 公里，是“八纵八横”京昆通道的重要组成部分。'},
+{id:'x1',cat:'趣味铁路',type:'single',q:'我国火车为什么靠左行驶？',
+ opts:['沿袭英国早期铁路习惯，信号机设在线路左侧便于司机瞭望','因为靠左更省油','法律强制规定','为了避免撞车'],a:0,
+ why:'我国铁路早期受英国技术影响，采用左侧行车；同时信号机多设在线路左侧，司机靠左便于瞭望信号。这一习惯一直沿用至今，与公路右侧行驶不同。'},
+{id:'x2',cat:'趣味铁路',type:'single',q:'高铁座椅为什么没有安全带？',
+ opts:['制动平稳、加减速度小，车体采用吸能防撞结构，安全带反而可能造成伤害','为了节省成本','乘客不喜欢','速度太快安全带没用'],a:0,
+ why:'高铁运行平稳，正常制动减速度远小于汽车；一旦发生碰撞，车体通过“防撞+吸能”结构保护乘客，安全带反而可能限制逃生或造成二次伤害。飞机和高铁的安全理念不同。'},
+{id:'x3',cat:'趣味铁路',type:'single',q:'钢轨为什么做成“工”字形断面？',
+ opts:['在保证抗弯强度的同时节省钢材，并便于车轮导向','为了好看','为了排水','为了减小噪声'],a:0,
+ why:'“工”字形断面把材料集中在受弯最需要的轨头、轨底，腹板较薄，既保证抗弯能力又节省钢材；轨头还能为车轮提供导向和滚动面。'},
+{id:'x4',cat:'趣味铁路',type:'single',q:'站台上的白色安全线是做什么用的？',
+ opts:['防止列车高速通过时产生的气流把旅客吸向列车','划分候车区域','防止踩踏','装饰站台'],a:0,
+ why:'列车高速通过时，车体附近空气流速快、压强低，会形成向列车的吸力。旅客越过安全线容易被气流带倒或吸向列车，因此必须站在白色安全线以内。'},
+{id:'x5',cat:'趣味铁路',type:'single',q:'高铁为什么感觉特别平稳？',
+ opts:['无砟轨道、无缝线路、高速转向架和精密测量共同作用','因为开得慢','因为车厢重','因为钢轨是铁的'],a:0,
+ why:'高铁采用无砟轨道保证几何形位稳定，无缝线路消除接头冲击，高速转向架和减振系统吸收振动，加上高精度测量与精调，才实现“立硬币不倒”的平稳。'},
+{id:'x6',cat:'趣味铁路',type:'single',q:'有的铁路“哐当”响、有的很安静，主要差别在于？',
+ opts:['钢轨接头和轨道结构不同（有砟/无砟、普通轨/无缝线路）','司机技术不同','车厢颜色不同','信号制式不同'],a:0,
+ why:'传统有砟轨道每 25 米有一个钢轨接头，车轮通过时产生“哐当”声；无缝线路把钢轨焊接起来，配合无砟轨道，噪声和振动大幅降低。'},
+{id:'z1',cat:'机车运用',type:'single',q:'我国和谐型、复兴型等新一代干线电力机车，主流传动方式是什么？',
+ opts:['交—直传动','交—直—交流传动（交流传动）','直—直传动','机械传动'],a:1,
+ why:'新一代干线电力机车普遍采用“交—直—交流”传动（简称交流传动）：接触网单相交流经整流、逆变后驱动三相异步或永磁同步牵引电机，功率大、效率高、维护量小。韶山系列多为交—直流传动。'},
+{id:'z2',cat:'机车运用',type:'single',q:'和谐型电力机车 HXD1/HXD2 的单机功率大约是？',
+ opts:['4800 kW','6400 kW','9600 kW','12000 kW'],a:2,
+ why:'HXD1/HXD2 单机功率约 9600 kW，轴重 25 t，是大秦线 2 万吨组合列车和干线重载货运的主力，支持多机车同步操纵。'},
+{id:'z3',cat:'机车运用',type:'single',q:'韶山8型客运电力机车的构造速度是多少？',
+ opts:['120 km/h','140 km/h','170 km/h','200 km/h'],a:2,
+ why:'韶山8（SS8）构造速度 170 km/h，是为广深准高速和既有线提速研制的客运电力机车，1998 年试验中曾创造 240 km/h 的中国铁路机车速度纪录。'},
+{id:'z4',cat:'机车运用',type:'single',q:'动车组按动力配置方式分为哪两类？',
+ opts:['动力集中型和动力分散型','单机和双机','电力和内燃','客运和货运'],a:0,
+ why:'动力集中型把牵引动力集中在头车（如 CR200J）；动力分散型把牵引电机分散布置在多节车厢（如 CR400AF/BF），加速快、轴重轻，是高速动车组的主流。'},
+{id:'z5',cat:'机车运用',type:'single',q:'调车机车的主要特点是什么？',
+ opts:['启动加速快、换向灵活、适合低速频繁作业','高速、长距离牵引','只用于客运','轴重越大越好'],a:0,
+ why:'调车机车在编组站、货场进行车辆取送和编组，作业频繁、距离短、速度低，因此要求启动加速快、换向灵活、瞭望条件好，如 HXN5B 等型号。'},
+{id:'z6',cat:'机车运用',type:'single',q:'我国第一代干线电力机车是哪一型？',
+ opts:['韶山1（SS1）','韶山8（SS8）','东风4B','前进型'],a:0,
+ why:'韶山1 是我国第一代干线电力机车，1958 年试制、1968 年定型后批量生产，标志着中国铁路牵引电气化的起步。'},
+{id:'z7',cat:'机车运用',type:'single',q:'东风4B 属于哪一类机车？',
+ opts:['内燃机车','电力机车','蒸汽机车','动车组'],a:0,
+ why:'东风4B（DF4B）是交—直流电传动的干线内燃机车，1984 年起批量生产，是我国产量最大、运用最广的内燃机车之一。'},
+{id:'z8',cat:'机车运用',type:'single',q:'前进型机车属于哪一类？',
+ opts:['大功率干线货运蒸汽机车','客运电力机车','内燃调车机车','高速动车组'],a:0,
+ why:'前进型（QJ）是我国自主设计的大功率干线货运蒸汽机车，轴式 1-5-1，代表中国蒸汽机车的最高水平，2005 年中国干线蒸汽机车基本退役。'},
+{id:'z9',cat:'机车运用',type:'single',q:'和谐型大功率机车的主要技术特征是什么？',
+ opts:['交流传动、大功率、25 t 轴重','直流传动、小功率','蒸汽牵引','机械传动'],a:0,
+ why:'和谐型机车采用交流传动，单机功率可达 9600 kW 级，轴重 25 t，具备多机同步操纵能力，适应重载和干线货运需求。'},
+{id:'z10',cat:'机车运用',type:'single',q:'与和谐型相比，复兴型机车更强调什么？',
+ opts:['中国标准、模块化、节能环保和智能运维','只提高速度','只降低造价','只用于调车'],a:0,
+ why:'复兴型机车（FXD/FXN 系列）是我国自主研制的新一代交流传动机车，强调中国标准、模块化设计、节能环保，并预留智能运维接口。'},
+{id:'y1',cat:'铁路通识',type:'single',q:'铁路运输最突出的优势是什么？',
+ opts:['运量大、成本低、全天候、绿色低碳','速度最快','门到门运输','不受地形限制'],a:0,
+ why:'铁路适合中长距离、大宗货物和大客流运输，运量大、单位能耗低、受天气影响小；缺点是灵活性不如公路，需要与其他运输方式衔接。'},
+{id:'y2',cat:'铁路通识',type:'single',q:'铁路线路由哪两部分组成？',
+ opts:['平面和纵断面','直线和曲线','路基和轨道','桥梁和隧道'],a:0,
+ why:'线路平面由直线、缓和曲线和圆曲线组成；纵断面由坡段和竖曲线组成。曲线半径、超高、限制坡度等参数决定列车速度与牵引重量。'},
+{id:'y3',cat:'铁路通识',type:'single',q:'编组站的核心设备是什么？',
+ opts:['驼峰','站台','货场','候车室'],a:0,
+ why:'驼峰利用车辆自身重力溜放解体，是编组站的核心设备；编组站完成列车到达、解体、集结、编组和出发，被称为“列车的工厂”。'},
+{id:'y4',cat:'铁路通识',type:'single',q:'我国电气化铁路采用的牵引供电制式是？',
+ opts:['25 kV、50 Hz 单相交流','1500 V 直流','15 kV、16.7 Hz 交流','750 V 直流'],a:0,
+ why:'我国电气化铁路采用 25 kV、50 Hz 单相工频交流，牵引变电所二次侧额定电压 27.5 kV，通过接触网和受电弓向机车供电。'},
+{id:'y5',cat:'铁路通识',type:'single',q:'列车运行图的横轴和纵轴分别表示什么？',
+ opts:['横轴时间、纵轴距离','横轴距离、纵轴时间','都表示时间','都表示距离'],a:0,
+ why:'运行图以横轴表示时间、纵轴表示距离（车站按里程排列），一条斜线代表一列车的运行线，角度反映区间运行时分。'},
+{id:'y6',cat:'铁路通识',type:'single',q:'CR450 动车组的运营速度目标是多少？',
+ opts:['350 km/h','400 km/h','450 km/h','500 km/h'],a:1,
+ why:'CR450 动车组样车 2024 年 12 月发布，试验速度目标 450 km/h，运营速度目标 400 km/h，采用永磁牵引、轻量化车体等新技术。'},
+{id:'y7',cat:'铁路通识',type:'single',q:'2019 年开通的京张高铁，被称为什么？',
+ opts:['世界首条时速 350 公里智能高铁','世界最长高铁','世界首条高寒高铁','世界首条跨海高铁'],a:0,
+ why:'京张高铁 2019 年 12 月 30 日开通，是世界首条时速 350 公里的智能高铁，首次实现时速 350 公里自动驾驶，与百年京张铁路在青龙桥交汇。'},
+{id:'y8',cat:'铁路通识',type:'single',q:'新一代铁路专用移动通信系统的简称是？',
+ opts:['5G-R','GSM-R','LTE-R','WiFi-R'],a:0,
+ why:'GSM-R 是 2G 时代的铁路专用通信，用于 CTCS-3 传输行车许可；新一代 5G-R 正在推进，可支持更高带宽和更多智能铁路业务。'},
+{id:'y9',cat:'铁路通识',type:'single',q:'2024 年在成都下线的我国首列氢能源市域列车，动力来源是？',
+ opts:['氢燃料电池','柴油机','接触网供电','蓄电池加柴油'],a:0,
+ why:'氢能源市域列车以氢燃料电池为动力，排放物主要是水，具有零排放、低噪声的特点，适合市域和支线绿色出行。'},
+{id:'y10',cat:'铁路通识',type:'single',q:'川藏铁路雅安至林芝段的桥隧比约为多少？',
+ opts:['30%','60%','超过 90%','100%'],a:2,
+ why:'雅林段穿越横断山脉“七脉六江”，桥隧比超过 90%，被公认为世界上最难修建的铁路之一，2020 年 11 月开工建设。'},
+{id:'p9',cat:'铁路人物',type:'single',q:'京张铁路的主持修建者是谁？',
+ opts:['詹天佑','茅以升','孙永福','王梦恕'],a:0,
+ why:'詹天佑主持修建京张铁路（1909 年建成），在青龙桥采用“人”字形展线，是中国人自行设计建造的第一条干线铁路，被誉为“中国铁路之父”。'},
+{id:'p10',cat:'铁路人物',type:'single',q:'钱塘江大桥的主持设计者是谁？',
+ opts:['茅以升','詹天佑','卢春房','丁荣军'],a:0,
+ why:'茅以升主持设计钱塘江大桥，1937 年建成通车，是我国自行设计建造的第一座双层式公铁两用桥；同年为阻止日军南进被炸毁，抗战胜利后修复。'},
+{id:'p11',cat:'铁路人物',type:'single',q:'青藏铁路建设的重要组织者、中国工程院院士是谁？',
+ opts:['孙永福','翟婉明','沈志云','何华武'],a:0,
+ why:'孙永福长期从事铁路建设管理，主持青藏铁路建设组织工作，推动解决高原冻土、生态保护、高寒缺氧三大难题。'},
+{id:'p12',cat:'铁路人物',type:'single',q:'西南交通大学在机车车辆动力学领域的著名院士是谁？',
+ opts:['沈志云','詹天佑','茅以升','王梦恕'],a:0,
+ why:'沈志云是机车车辆动力学专家，在轮轨蠕滑理论、车辆系统动力学等方面成果卓著，为我国高速列车和机车车辆研制提供理论支撑。'},
+{id:'p13',cat:'铁路人物',type:'single',q:'中国高铁技术体系和京沪高铁的重要技术专家是谁？',
+ opts:['何华武','詹天佑','乔治·斯蒂芬森','茅以升'],a:0,
+ why:'何华武是我国高速铁路技术体系的重要专家，长期参与高铁规划、设计和运营技术研究，推动中国高铁从引进消化到自主创新。'},
+{id:'w1',cat:'司机处置',type:'single',q:'运行中发现信号显示不明时，司机应当怎么做？',
+ opts:['立即停车，报告并确认','减速通过','按经验通过','鸣笛通过'],a:0,
+ why:'信号显示不明按停车信号办理：立即停车并报告调度，不得凭经验或猜测行车，待调度命令或信号恢复明确后方可按规定继续运行。'},
+{id:'w2',cat:'司机处置',type:'single',q:'发生列车分离（断钩）时，司机首先应当怎么做？',
+ opts:['立即停车并保持制动，报告、设置防护','继续运行到前方站','下车检查','加速'],a:0,
+ why:'断钩后立即紧急制动停车并保持制动，报告调度和车站、按规定设置防护；检查车钩和软管，不能处理时请求救援，严禁擅自简化作业。'},
+{id:'w3',cat:'司机处置',type:'single',q:'接触网停电或弓网故障时，正确的做法是？',
+ opts:['立即断电、停车、报告，禁止盲目升弓','反复升弓尝试','继续惰行到终点','爬上车顶检查'],a:0,
+ why:'立即断开主断路器、降弓，尽量惰行至安全地点停车，报告调度说明地点和现象；未经确认禁止盲目升弓或上车顶检查，并按规定设置防护、请求救援。'},
+{id:'w4',cat:'司机处置',type:'single',q:'列车发生火灾时，处置原则是什么？',
+ opts:['尽量停在便于疏散处，断电、灭火、报告、组织疏散','继续运行到终点','打开车窗通风','加速通过隧道'],a:0,
+ why:'尽量将列车停在便于疏散的地点（避开隧道、桥梁），立即断电、停车、报告，使用灭火器扑救初起火灾并组织旅客疏散；火势无法控制时请求消防和救援。'},
+{id:'w5',cat:'司机处置',type:'single',q:'司机处置突发情况的总原则是什么？',
+ opts:['先停车、后报告、再处置；宁可错停、不可盲行','先处置、后停车','边运行边处置','由车站决定'],a:0,
+ why:'总原则是“先停车、后报告、再处置”，宁可错停、不可盲行；优先保证人身安全，防止事故扩大，再尽快恢复运行，所有处置以现行规章和调度命令为准。'},
+{id:'c8',cat:'司机处置',type:'single',q:'列车发生断钩分离后，司机处置的正确顺序是？',
+ opts:['立即紧急制动停车 → 保持制动 → 报告并设置防护 → 检查处理','继续运行 → 报告 → 检查','下车检查 → 报告 → 停车','加速 → 报告 → 停车'],a:0,
+ why:'断钩后立即紧急制动停车并保持制动，报告调度和车站、按规定设置防护，然后检查车钩、软管和车辆状态；不能处理时请求救援。'},
+{id:'c9',cat:'司机处置',type:'single',q:'列车制动不缓解时，司机首先应当？',
+ opts:['确认故障现象并报告调度，按规程处理，不能维持时请求救援','强行牵引','关闭制动系统','继续运行到终点'],a:0,
+ why:'制动不缓解时先确认现象和故障位置，报告调度，按规程处理（如检查塞门、隔离故障车辆），不能维持时请求救援，严禁盲目开车。'},
+{id:'c10',cat:'司机处置',type:'single',q:'发生刮弓后，下列哪项是禁止的？',
+ opts:['升弓或上车顶检查','断电降弓','停车报告','设置防护'],a:0,
+ why:'刮弓、弓网缠绕后立即断电、降弓、停车并报告，禁止盲目升弓或上车顶检查，应设置防护并请求救援，防止扩大为接触网事故。'},
+{id:'c11',cat:'司机处置',type:'single',q:'列车在区间被迫停车后，防护的重点是什么？',
+ opts:['按规定设置停车防护，必要时拦停邻线列车','只打开车灯','等待救援不做防护','让旅客下车'],a:0,
+ why:'区间被迫停车后立即报告，按规定设置响墩、火炬、防护信号等停车防护，必要时拦停邻线列车；夜间和恶劣天气要加强防护。'},
+{id:'c12',cat:'司机处置',type:'single',q:'事故报告应当包含哪些内容？',
+ opts:['时间、地点、车次、人员伤亡和设备情况、已采取措施与请求','只报告车次','只报告时间','只报告地点'],a:0,
+ why:'报告应说清发生时间、准确地点（线别、区间、公里标）、车次、人员伤亡和线路设备情况、已采取的措施和需要的支援，做到简明准确。'}
+];
+
+/* ---------------- 关卡（五卷） ---------------- */
+var LEVELS = [
+{city:'北京南',vol:0,topic:'线路基础',sub:'线路等级 · 曲线 · 坡度 · 限界',icon:'🚄',qs:['a1','a5','a2','a8','a7']},
+ {city:'天津西',vol:0,topic:'轨道结构',sub:'钢轨 · 轨枕 · 道岔 · 无砟轨道',icon:'🛤️',qs:['b1','b2','b3','b4','b5']},
+ {city:'济南西',vol:0,topic:'机车车辆',sub:'牵引制式 · 机车 · 车辆 · 编组',icon:'🚂',qs:['c1','c2','c5','c4','c3']},
+ {city:'徐州东',vol:0,topic:'车站与枢纽',sub:'编组站 · 中间站 · 咽喉区',icon:'🏙️',qs:['d1','d2','d3','d4','d5']},
+ {city:'蚌埠南',vol:0,topic:'信号与通信',sub:'信号显示 · 闭塞 · 联锁 · CTCS',icon:'🚦',qs:['e1','e2','e3','e4','e5']},
+ {city:'南京南',vol:0,topic:'牵引供电',sub:'接触网 · 变电所 · 弓网受流',icon:'⚡',qs:['f1','f2','f3','f5','f6']},
+ {city:'苏州北',vol:0,topic:'运输组织',sub:'运行图 · 天窗 · 车次 · 调度',icon:'📋',qs:['g1','g2','g3','g4','g5']},
+ {city:'上海虹桥',vol:0,topic:'铁路史·路网',sub:'百年铁路 · 高铁 · 八纵八横',icon:'🏁',qs:['h1','h2','h5','h7','h8']},
+ {city:'成都东',vol:1,topic:'成都枢纽',sub:'米字形高铁网 · 成都东站 · 成都局集团',icon:'🌆',qs:['j1','j2','j3','j4','j5']},
+ {city:'成都站',vol:1,topic:'成都铁路史',sub:'保路运动 · 成渝铁路 · 宝成铁路',icon:'🏛️',qs:['k1','k2','k3','k4','k5']},
+ {city:'都江堰',vol:1,topic:'市域铁路',sub:'成灌铁路 · 市域快铁 · 都市圈',icon:'🌊',qs:['l1','l2','l3','l4','l5']},
+ {city:'西昌西',vol:1,topic:'成昆铁路',sub:'成昆线 · 一线天 · 复线动车',icon:'⛰️',qs:['m1','m2','m3','m4','m5']},
+ {city:'雅安',vol:1,topic:'川藏铁路',sub:'成雅段 · 拉林段 · 雅林段',icon:'🏔️',qs:['n1','n2','n3','n4','n5']},
+ {city:'青白江',vol:1,topic:'中欧班列',sub:'国际铁路港 · 成渝班列 · 陆海新通道',icon:'🚢',qs:['o1','o2','o3','o4','o5']},
+{city:'线路篇',vol:2,topic:'线路平纵断面',sub:'平面 · 纵断面 · 等级 · 路基',icon:'📐',qs:['q1','q2','q3','q4','q5']},
+ {city:'轨道篇',vol:2,topic:'无缝线路',sub:'轨枕 · 道床 · 温度力 · 轨距加宽',icon:'🧱',qs:['r1','r2','r3','r4','r5']},
+ {city:'机车车辆篇',vol:2,topic:'车辆构造与制动',sub:'转向架 · 车钩 · 空气制动 · 25T',icon:'🚃',qs:['s1','s2','s3','s4','s5']},
+ {city:'车站篇',vol:2,topic:'图型与股道',sub:'编组站图型 · 股道编号 · 站线有效长',icon:'🚉',qs:['t1','t2','t3','t4','t5']},
+ {city:'信号篇',vol:2,topic:'列控与联锁',sub:'显示距离 · 轨道电路 · 应答器 · CTCS-2',icon:'📡',qs:['u1','u2','u3','u4','u5']},
+ {city:'运输篇',vol:2,topic:'能力与指标',sub:'通过能力 · 输送能力 · 编组计划 · 周转量',icon:'📈',qs:['v1','v2','v3','v4','v5']},
+{city:'肇始',vol:3,topic:'1876—1949',sub:'吴淞铁路 · 唐胥铁路 · 京张铁路 · 保路运动',icon:'🕯️',qs:['h31','h32','h33','h34','h35']},
+ {city:'筑基',vol:3,topic:'1950—1978',sub:'成渝 · 武汉长江大桥 · 宝成 · 成昆',icon:'🧱',qs:['h36','h37','h38','h39','h40']},
+ {city:'提速',vol:3,topic:'1978—2007',sub:'大秦 · 京九 · 秦沈 · 青藏 · 第六次大提速',icon:'⏩',qs:['h41','h42','h43','h44','h45']},
+ {city:'高铁',vol:3,topic:'2008—2016',sub:'京津 · 京沪 · 哈大 · 兰新 · 八纵八横',icon:'🚄',qs:['h46','h47','h48','h49','h50']},
+ {city:'复兴',vol:3,topic:'2017—2020',sub:'复兴号 · 西成 · 广深港 · 京张 · 成贵',icon:'🌟',qs:['h51','h52','h53','h54','h55']},
+ {city:'出海',vol:3,topic:'2021—未来',sub:'拉林 · 中老 · 成昆复线 · 雅万 · 成自宜',icon:'🌏',qs:['h56','h57','h58','h59','h60']},
+{city:'机车类型',vol:4,topic:'电力 / 内燃 / 动车组',sub:'客运机车 · 货运机车 · 调车 · 动车组',icon:'🚆',qs:['z1','z2','z3','z4','z5']},
+ {city:'机车发展史',vol:4,topic:'从蒸汽到复兴',sub:'前进 · 东风 · 韶山 · 和谐 · 复兴',icon:'🕰️',qs:['z6','z7','z8','z9','z10']},
+ {city:'铁路通识',vol:4,topic:'线路 / 轨道 / 信号 / 供电',sub:'铁路组成 · 运输组织 · 路网规模',icon:'🛤️',qs:['y1','y2','y3','y4','y5']},
+ {city:'新技术',vol:4,topic:'CR450 · 智能高铁',sub:'5G-R · 永磁 · 氢能 · 川藏',icon:'⚡',qs:['y6','y7','y8','y9','y10']},
+ {city:'铁路人物',vol:4,topic:'先驱与专家',sub:'詹天佑 · 茅以升 · 院士群像',icon:'👤',qs:['p9','p10','p11','p12','p13']},
+ {city:'司机处置',vol:4,topic:'突发情况 · 故障对策',sub:'弓网 · 断钩 · 制动 · 火灾 · 信号',icon:'🚨',qs:['w1','w2','w3','w4','w5']},
+{city:'故障案例',vol:4,topic:'案例复盘',sub:'断钩 · 制动 · 刮弓 · 防护 · 报告',icon:'🧰',qs:['c8','c9','c10','c11','c12']}
+];
+var VOLS = [
+{id:0,name:'第一卷 · 京沪高铁',short:'京沪',sub:'北京南 → 上海虹桥 · 8 站 · 铁路基础全线贯通'},
+ {id:1,name:'第二卷 · 成都铁路',short:'成都',sub:'成都东 → 青白江 · 6 站 · 家门口的铁路'},
+{id:2,name:'第三卷 · 铁道概论精讲',short:'精讲',sub:'线路 / 轨道 / 车辆 / 车站 / 信号 / 运输 · 6 个专题'},
+{id:3,name:'第四卷 · 铁道大事记',short:'大事记',sub:'1876 → 2024 · 6 个时代 · 中国铁路 148 年'},
+{id:4,name:'第五卷 · 机车运用与维护',short:'机车',sub:'7 站 · 机车类型 / 发展史 / 铁路通识 / 新技术 / 人物 / 司机处置 / 故障案例'}
+];
+var QPOS = {};
+LEVELS.forEach(function(L,i){ L.qs.forEach(function(id){ QPOS[id] = { i:i, city:L.city, vol:L.vol }; }); });
+
+var EVENTS = [
+{y:'1876', t:'吴淞铁路通车', d:'中国第一条营业铁路，由英国擅自修建，次年赎回拆除。'},
+ {y:'1881', t:'唐胥铁路建成', d:'中国人自建的第一条铁路，最初用骡马牵引运煤。'},
+ {y:'1909', t:'京张铁路建成', d:'詹天佑主持，青龙桥“人”字形展线，中国人自行设计建造的第一条干线铁路。'},
+ {y:'1911', t:'四川保路运动', d:'成都爆发保路运动，成为辛亥革命导火索。'},
+ {y:'1937', t:'钱塘江大桥通车', d:'茅以升主持设计，中国人自建的第一座双层式公铁两用桥；通车 89 天后为阻日军而炸毁。'},
+ {y:'1952', t:'成渝铁路通车', d:'新中国自行设计施工的第一条铁路，成都至重庆 505 公里。'},
+ {y:'1957', t:'武汉长江大桥建成', d:'“万里长江第一桥”，长江上第一座公铁两用桥。'},
+ {y:'1958', t:'宝成铁路通车', d:'第一条穿越秦岭的铁路，观音山“8”字形展线三层重叠。'},
+ {y:'1961', t:'宝凤段电气化', d:'宝成铁路宝鸡—凤州段建成，我国第一条电气化铁路。'},
+ {y:'1968', t:'南京长江大桥建成', d:'长江上第一座由我国自行设计建造的双层公铁两用桥。'},
+ {y:'1970', t:'成昆铁路通车', d:'穿越横断山脉，桥隧密集，被称为“地质博物馆”。'},
+ {y:'1975', t:'坦赞铁路建成', d:'中国援建，全长 1860 公里，被誉为“自由之路”。'},
+ {y:'1992', t:'大秦铁路全线开通', d:'我国第一条双线电气化重载煤运通道。'},
+ {y:'1994', t:'广深准高速铁路', d:'我国第一条准高速铁路，为既有线提速积累经验。'},
+ {y:'1996', t:'京九铁路通车', d:'纵贯南北的又一条干线，缓解京广、京沪压力。'},
+ {y:'2003', t:'秦沈客运专线', d:'我国第一条客运专线，设计时速 200 公里。'},
+ {y:'2006', t:'青藏铁路格拉段通车', d:'世界上海拔最高、线路最长的高原铁路，攻克冻土、缺氧、生态三大难题。'},
+ {y:'2007', t:'第六次大提速', d:'开行“和谐号”CRH 动车组，既有线时速提高到 200 公里。'},
+ {y:'2008', t:'京津城际开通', d:'我国第一条设计时速 350 公里的高速铁路。'},
+ {y:'2011', t:'京沪高铁开通', d:'全长 1318 公里，京沪间最快 4 小时多。'},
+ {y:'2012', t:'哈大高铁开通', d:'世界首条投入运营的高寒地区高速铁路。'},
+ {y:'2014', t:'兰新高铁开通', d:'世界一次性建成通车里程最长的高速铁路。'},
+ {y:'2016', t:'八纵八横规划', d:'《中长期铁路网规划》提出“八纵八横”高铁主通道。'},
+ {y:'2017', t:'复兴号首发', d:'6 月 26 日 CR400AF/BF 在京沪高铁双向首发，随后按 350 km/h 运营。'},
+ {y:'2017', t:'西成高铁开通', d:'12 月 6 日开通，穿越秦岭，西安至成都约 3 小时。'},
+ {y:'2018', t:'广深港高铁香港段', d:'9 月 23 日开通，香港接入全国高铁网。'},
+ {y:'2019', t:'京张高铁开通', d:'12 月 30 日开通，世界首条时速 350 公里智能高铁，实现自动驾驶。'},
+ {y:'2019', t:'成贵高铁全线开通', d:'12 月 16 日开通，成都至贵阳最快约 3 小时。'},
+ {y:'2021', t:'拉林铁路开通', d:'6 月 25 日开通，复兴号高原动车组首次开上青藏高原。'},
+ {y:'2021', t:'中老铁路开通', d:'12 月 3 日全线开通，昆明至万象，采用中国标准。'},
+ {y:'2022', t:'成昆铁路复线贯通', d:'12 月 26 日全线开通，成都至昆明动车最快约 6 小时。'},
+ {y:'2023', t:'雅万高铁开通', d:'10 月 2 日开通，东南亚首条高速铁路，最高运营时速 350 公里。'},
+ {y:'2023', t:'成自宜高铁开通', d:'12 月 26 日开通，四川首条设计时速 350 公里的高铁。'},
+ {y:'2024', t:'CR450 样车发布', d:'试验速度目标 450 km/h、运营速度目标 400 km/h。'}
+];
+var ACH = [
+{id:'first', icon:'🎫', name:'初出茅庐', desc:'完成任意一站考核', chk:function(){ return totalStars() > 0; }},
+ {id:'star3', icon:'🌟', name:'满分站长', desc:'任意一站拿到三星', chk:function(){ return hasStar3(); }},
+ {id:'combo5', icon:'🔥', name:'五连击', desc:'连续答对 5 题', chk:function(){ return (P.bestCombo || 0) >= 5; }},
+ {id:'cd', icon:'🐼', name:'成都通', desc:'成都卷 6 站全部通关', chk:function(){ return volDone(1); }},
+ {id:'hist', icon:'📜', name:'历史课代表', desc:'大事记卷 6 站全部通关', chk:function(){ return volDone(3); }},
+ {id:'all', icon:'🏆', name:'全路网', desc:'全部 33 站通关', chk:function(){ return allDone(); }},
+ {id:'loco', icon:'🚆', name:'机车达人', desc:'机车运用卷 7 站通关', chk:function(){ return volDone(4); }},
+ {id:'blitz8', icon:'⚡', name:'闪电侠', desc:'限时挑战答对 8 题', chk:function(){ return (P.bestBlitz || 0) >= 8; }},
+ {id:'blitz10', icon:'🚀', name:'闪电之王', desc:'限时挑战 10 题全对', chk:function(){ return (P.bestBlitz || 0) >= 10; }},
+ {id:'scholar', icon:'📚', name:'博学', desc:'掌握 80 个知识点', chk:function(){ return seenCount() >= 80; }},
+ {id:'fix', icon:'🛠️', name:'知错能改', desc:'错题重练全部答对', chk:function(){ return !!P.fixedWrong; }}
+];
+
+var ALLCATS = ['线路与轨道','轨道结构','机车车辆','车站与枢纽','信号与通信','牵引供电','运输组织与调度','铁路史与路网','安全与规章','成都枢纽','成都铁路史','市域铁路','成昆铁路','川藏铁路','中欧班列','趣味铁路','机车运用','铁路通识','铁路人物','司机处置'];
+var TIPS = [
+'标准轨距 1435 毫米，量取位置在轨顶面下 16 毫米处。',
+ '60 kg/m 钢轨是我国干线铁路的主型钢轨，重载线路用 75 kg/m。',
+ '辙叉号数越大，辙叉角越小，侧向允许通过速度越高。',
+ '列车通过曲线时靠外轨超高平衡离心力，靠缓和曲线实现平顺过渡。',
+ '编组站是“列车的工厂”：到达—解体—集结—编组—出发。',
+ '天窗是列车运行图中为施工维修预留的时间，是设备检修的根本保证。',
+ '开往北京方向为上行（偶数车次），相反方向为下行（奇数车次）。',
+ 'CTCS-3 依靠 GSM-R 无线通信传输行车许可，用于 300～350 km/h 高速铁路。',
+ '大秦铁路年运量超过 4 亿吨，牵引 2 万吨组合列车的是和谐型电力机车。',
+ '复兴号 CR400AF 试验速度可达 400 km/h，运营速度 350 km/h。',
+ '青藏铁路格拉段全长 1142 公里，2006 年 7 月 1 日通车。',
+ '京张高铁 2019 年 12 月 30 日开通，是世界首条时速 350 公里智能高铁。',
+ '成渝铁路 1952 年 7 月 1 日通车，是新中国自行修建的第一条铁路。',
+ '成昆铁路 1970 年通车，穿越横断山脉，被称为“地质博物馆”。',
+ '川藏铁路分三段建设：成雅段、雅林段、拉林段，最难的是雅林段。',
+ '成灌铁路 2010 年开通，是中国第一条市域铁路。',
+ '2021 年成都与重庆统一开行“中欧班列（成渝）”。',
+ '宝成铁路 1958 年通车，是我国第一条电气化铁路。',
+'普速铁路到发线有效长一般 1050 米，高速铁路一般 650 米。',
+ '进站、通过信号机显示距离不小于 1000 米，出站信号机不小于 400 米。',
+ '混凝土枕间距约 0.6 米，每公里约 1667 根。',
+ '自动空气制动机“减压制动、充风缓解”，断钩即自动制动。',
+ '雅万高铁 2023 年 10 月开通，中老铁路 2021 年 12 月开通。'
+];
+
+var Q = {};
+BANK.forEach(function(x){ Q[x.id] = x; });
+var TOTALSTARS = LEVELS.length * 3;
+
+/* ---------------- 状态与存档 ---------------- */
+var SAVE = 'railgame_cn_v1';
+var P = {stars:{}, seen:{}, wrong:{}, muted:false, answered:0, correct:0, plays:0, ach:{}, bestCombo:0, bestBlitz:0, fixedWrong:false, srs:{}, mockBest:0, learn:{}};
+var S = {
+  screen:'home', pi:0, list:[], qi:0, right:0, wrong:0, streak:0, score:0, safety:100,
+  answered:false, pick:null, multi:[], seq:[], pair:{}, mSel:null, hSel:null, inp:'',
+  disp:[], rdisp:[], log:[], exam:false, bkTab:0, bkq:'' ,bkFilter:'all', blitz:false, wrongRun:false, review:false, mock:false, mockLeft:2400, mockTimer:null, timeLeft:15, timer:null, best:0, t0:0, learnTab:0, learnQ:'', res:null, tip:0
+};
+function saveP(){
+  try{ window.localStorage.setItem(SAVE, JSON.stringify(P)); }catch(e){}
+}
+function loadP(){
+  try{
+    var raw = window.localStorage.getItem(SAVE);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object'){
+        P.stars = o.stars || {}; P.seen = o.seen || {}; P.wrong = o.wrong || {};
+        P.muted = !!o.muted; P.answered = o.answered || 0; P.correct = o.correct || 0; P.plays = o.plays || 0;
+        P.srs = o.srs || {}; P.mockBest = o.mockBest || 0; P.learn = o.learn || {};
+        P.ach = o.ach || {}; P.bestCombo = o.bestCombo || 0; P.bestBlitz = o.bestBlitz || 0; P.fixedWrong = !!o.fixedWrong;
+      }
+    }
+  }catch(e){}
+}
+function resetAll(){ P = {stars:{},seen:{},wrong:{},muted:P.muted,answered:0,correct:0,plays:0,ach:{},bestCombo:0,bestBlitz:0,fixedWrong:false,srs:{},mockBest:0,learn:{}}; saveP(); S.screen='home'; render(); }
+
+/* ---------------- 工具 ---------------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function shuf(n){
+  var a = [], i, j, t;
+  for(i=0;i<n;i++) a.push(i);
+  for(i=n-1;i>0;i--){ j = Math.floor(Math.random()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  var same = true;
+  for(i=0;i<n;i++){ if(a[i]!==i){ same=false; break; } }
+  if(same && n>1){ a.reverse(); }
+  return a;
+}
+function totalStars(){
+  var t = 0, k;
+  for(k in P.stars){ if(P.stars.hasOwnProperty(k)) t += P.stars[k]; }
+  return t;
+}
+function rankName(){
+  var t = totalStars();
+  if(t >= 20) return '调度长';
+  if(t >= 15) return '主任调度员';
+  if(t >= 10) return '车站值班员';
+  if(t >= 5) return '助理值班员';
+  return '见习学员';
+}
+function seenCount(){ var n=0,k; for(k in P.seen){ if(P.seen.hasOwnProperty(k)) n++; } return n; }
+function starStr(n){
+  var h = '', i;
+  for(i=0;i<3;i++) h += (i<n? '<b>★</b>' : '★');
+  return h;
+}
+function typeName(t){
+  return {single:'单选题',multi:'多选题',order:'排序题',match:'连线题',input:'填空题',hotspot:'识图题'}[t] || '题目';
+}
+function isUnlocked(i){ if(i <= 0) return true; if(LEVELS[i].vol !== LEVELS[i-1].vol) return true; return P.stars[i-1] > 0; }
+function volHead(vol){
+  var v = VOLS[vol] || {name:'',sub:''};
+  var tot = 0, got = 0, i;
+  for(i=0;i<LEVELS.length;i++){ if(LEVELS[i].vol === vol){ tot++; if(P.stars[i] > 0) got++; } }
+  return '<div class="volhead"><div class="volscene">' + volScene(vol) + '</div><div class="volname">' + v.name + '</div><div class="volsub">' + v.sub + ' · 已通关 ' + got + ' / ' + tot + '</div></div>';
+}
+function progressIdx(){
+  var i;
+  for(i=0;i<LEVELS.length;i++){ if(!(P.stars[i] > 0)) return i; }
+  return LEVELS.length - 1;
+}
+var toastTm = null;
+function toast(msg){
+  var old = document.querySelector('.toast');
+  if(old) old.parentNode.removeChild(old);
+  var d = document.createElement('div');
+  d.className = 'toast'; d.textContent = msg;
+  document.body.appendChild(d);
+  if(toastTm) clearTimeout(toastTm);
+  toastTm = setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1800);
+}
+/* 音效 */
+var AC = null;
+function beep(freq, dur, type){
+  if(P.muted) return;
+  try{
+    if(!AC){ var Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return; AC = new Ctx(); }
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.value = 0.05;
+    o.connect(g); g.connect(AC.destination);
+    o.start();
+    try{ g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur); }catch(e2){}
+    o.stop(AC.currentTime + dur);
+  }catch(e){}
+}
+function sfxOk(){ beep(880,0.12); setTimeout(function(){ beep(1320,0.14); }, 110); }
+function sfxNo(){ beep(200,0.28,'square'); }
+function sfxWin(){ [660,880,1100,1320].forEach(function(f,i){ setTimeout(function(){ beep(f,0.16); }, i*130); }); }
+
+/* ---------------- 关卡流程 ---------------- */
+function startLevel(i){
+  if(!isUnlocked(i)){ toast('请先通过前一站'); return; }
+  S.exam = false; S.blitz = false; S.wrongRun = false; S.review = false; S.mock = false; S.best = 0; S.t0 = 0; stopTimer(); stopMockTimer(); S.pi = i; S.list = LEVELS[i].qs.slice(); S.qi = 0;
+  S.right = 0; S.wrong = 0; S.streak = 0; S.score = 0; S.safety = 100; S.log = [];
+  P.plays++; saveP();
+  initQ(); S.screen = 'level'; render();
+}
+function startExam(){
+  var all = BANK.map(function(q){ return q.id; });
+  var wrongIds = [];
+  all.forEach(function(id){ if(P.wrong[id]) wrongIds.push(id); });
+  var pool = wrongIds.slice();
+  var rest = all.filter(function(id){ return pool.indexOf(id) < 0; });
+  for(var i=rest.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=rest[i]; rest[i]=rest[j]; rest[j]=t; }
+  var pick = pool.slice(0, 4);
+  var k = 0;
+  while(pick.length < 10 && k < rest.length){ pick.push(rest[k]); k++; }
+  S.exam = true; S.blitz = false; S.wrongRun = false; S.review = false; S.mock = false; S.best = 0; S.t0 = 0; stopTimer(); stopMockTimer(); S.list = pick; S.qi = 0;
+  S.right = 0; S.wrong = 0; S.streak = 0; S.score = 0; S.safety = 100; S.log = [];
+  initQ(); S.screen = 'level'; render();
+}
+function initQ(){
+  S.answered = false; S.pick = null; S.multi = []; S.seq = []; S.pair = {}; S.mSel = null; S.hSel = null; S.inp = '';
+  var q = Q[S.list[S.qi]]; if(!q) return;
+  S.disp = shuf(q.items ? q.items.length : 0);
+  S.rdisp = shuf(q.right ? q.right.length : 0);
+}
+function cur(){ return Q[S.list[S.qi]]; }
+function checkAns(q){
+  if(q.type === 'single') return S.pick === q.a;
+  if(q.type === 'multi'){
+    if(S.multi.length !== q.a.length) return false;
+    return q.a.every(function(i){ return S.multi.indexOf(i) >= 0; });
+  }
+  if(q.type === 'order'){
+    if(S.seq.length !== q.items.length) return false;
+    return S.seq.every(function(v,k){ return v === k; });
+  }
+  if(q.type === 'match'){
+    return q.left.every(function(_,i){ return S.pair[i] === i; });
+  }
+  if(q.type === 'input') return String(S.inp).trim() === String(q.a).trim();
+  if(q.type === 'hotspot') return S.hSel === q.a;
+  return false;
+}
+function doSubmit(){
+  var q = cur();
+  if(S.answered) return;
+  if(q.type === 'match' && Object.keys(S.pair).length < q.left.length){ toast('还有项目没有配对'); return; }
+  if(q.type === 'order' && S.seq.length < q.items.length){ toast('请把所有项目排好顺序'); return; }
+  if(q.type === 'multi' && S.multi.length === 0){ toast('请先选择答案'); return; }
+  if(q.type === 'input' && String(S.inp).trim() === ''){ toast('请先填写答案'); return; }
+  var ok = checkAns(q);
+  S.answered = true;
+  if(ok){
+    S.right++; S.streak++; if(S.streak > S.best) S.best = S.streak; if(S.streak > (P.bestCombo||0)) P.bestCombo = S.streak; S.score += 100 + (S.streak-1)*20 + (S.blitz ? Math.max(0,S.timeLeft)*5 : 0); srsRight(q);
+    sfxOk();
+    if(S.streak === 3) toast('连击 ×3！基础分加成已生效');
+  }else{
+    S.wrong++; S.streak = 0;
+    if(!noSafety()) S.safety -= 25;
+    P.wrong[q.id] = (P.wrong[q.id] || 0) + 1; srsWrong(q);
+    sfxNo();
+  }
+  if(S.wrongRun && ok){ delete P.wrong[q.id]; }
+  P.seen[q.id] = 1; P.answered++; if(ok) P.correct++;
+  S.log.push({id:q.id, ok:ok});
+  saveP(); checkAch(); render();
+}
+function nextQ(){
+  if(!noSafety() && S.safety <= 0){ S.screen = 'fail'; render(); return; }
+  if(S.qi + 1 < S.list.length){
+    S.qi++; initQ(); render();
+    window.scrollTo(0,0);
+  }else{
+    finishLevel();
+  }
+}
+function finishLevel(){
+  var n = S.list.length;
+  var acc = n ? Math.round(S.right / n * 100) : 0;
+  var stars = S.wrong === 0 ? 3 : (S.wrong === 1 ? 2 : 1);
+  if(!noSafety()){ if(!(P.stars[S.pi] > stars)) P.stars[S.pi] = stars; }
+  if(S.blitz && S.right > (P.bestBlitz || 0)) P.bestBlitz = S.right;
+  if(S.mock && S.right > (P.mockBest || 0)) P.mockBest = S.right;
+  if(S.wrongRun && S.wrong === 0) P.fixedWrong = true;
+  var secs = S.t0 ? Math.max(1, Math.round((Date.now() - S.t0) / 1000)) : 0;
+  S.res = {stars:stars, acc:acc, score:S.score, right:S.right, wrong:S.wrong, exam:S.exam, blitz:S.blitz, wrongRun:S.wrongRun, review:S.review, mock:S.mock, best:S.best, secs:secs};
+  stopTimer(); stopMockTimer();
+  saveP(); checkAch(); sfxWin();
+  S.screen = 'result'; render();
+  window.scrollTo(0,0);
+}
+
+/* ---------------- 视图 ---------------- */
+function header(){
+  return '<div class="topbar">'
+   + '<div class="tb-l">🚄 铁路知识大闯关</div>'
+   + '<div class="tb-r">'
+   +   '<span class="chip gold">' + rankName() + '</span>'
+   +   '<span class="chip">⭐ ' + totalStars() + ' / ' + TOTALSTARS + '</span>'
+   +   '<span class="chip">📚 知识卡 ' + seenCount() + ' / ' + BANK.length + '</span>'
+   +   '<button class="icon" data-act="mute" title="音效开关">' + (P.muted ? '🔇' : '🔊') + '</button>'
+   + '</div></div>';
+}
+function heroScene(){
+  var s = '<svg class="heroSvg" viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg">';
+  s += '<defs>'
+    + '<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06131d"/><stop offset=".55" stop-color="#0c2536"/><stop offset="1" stop-color="#17405a"/></linearGradient>'
+    + '<linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc"/><stop offset=".6" stop-color="#dde8f0"/><stop offset="1" stop-color="#b6c8d6"/></linearGradient>'
+    + '<linearGradient id="platG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f4d"/><stop offset="1" stop-color="#14212b"/></linearGradient>'
+    + '<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    + '</defs>';
+  s += '<rect width="1000" height="240" fill="url(#skyG)"/>';
+  var stars=[[70,28,1.6],[140,52,1.1],[210,22,1.4],[300,46,1],[380,18,1.3],[470,38,1.1],[560,20,1.5],[650,44,1],[740,24,1.3],[830,50,1.1],[910,26,1.5],[960,60,1]];
+  s += '<g fill="#d9ecff">';
+  stars.forEach(function(a){ s += '<circle class="star" cx="'+a[0]+'" cy="'+a[1]+'" r="'+a[2]+'" opacity=".7"/>'; });
+  s += '</g>';
+  s += '<g fill="#081822">';
+  s += '<rect x="0" y="158" width="60" height="40"/><rect x="66" y="146" width="42" height="52"/><rect x="114" y="166" width="54" height="32"/><rect x="176" y="150" width="36" height="48"/><rect x="220" y="162" width="60" height="36"/><rect x="288" y="142" width="44" height="56"/><rect x="340" y="160" width="52" height="38"/><rect x="400" y="150" width="36" height="48"/><rect x="444" y="166" width="58" height="32"/>';
+  s += '<rect x="510" y="146" width="42" height="52"/><rect x="560" y="160" width="50" height="38"/><rect x="618" y="150" width="38" height="48"/><rect x="664" y="166" width="56" height="32"/><rect x="728" y="144" width="40" height="54"/><rect x="776" y="160" width="52" height="38"/><rect x="836" y="150" width="36" height="48"/><rect x="880" y="164" width="60" height="34"/><rect x="946" y="148" width="54" height="50"/>';
+  s += '</g>';
+  s += '<g stroke="#7ea4bb" fill="none" stroke-linecap="round">';
+  s += '<path d="M0,74 Q250,66 500,74 T1000,74" stroke-width="2" opacity=".85"/>';
+  s += '<path d="M0,50 Q250,42 500,50 T1000,50" stroke-width="1.6" opacity=".6"/>';
+  var dx; for(dx=80; dx<1000; dx+=80){ s += '<line x1="'+dx+'" y1="52" x2="'+dx+'" y2="73" stroke-width="1" opacity=".35"/>'; }
+  s += '</g>';
+  s += '<g stroke="#54748a" stroke-width="4" stroke-linecap="round" fill="none">';
+  s += '<line x1="120" y1="36" x2="120" y2="196"/><path d="M120,54 L205,54 L205,74"/>';
+  s += '<line x1="900" y1="36" x2="900" y2="196"/><path d="M900,54 L815,54 L815,74"/>';
+  s += '</g>';
+  s += '<g><rect x="56" y="104" width="6" height="92" fill="#4d6b7f"/><rect x="42" y="92" width="34" height="62" rx="9" fill="#0b1a24" stroke="#2c4657"/><circle cx="59" cy="106" r="7" fill="#3a1418"/><circle cx="59" cy="123" r="7" fill="#3a3214"/><circle class="sigG" cx="59" cy="140" r="7" fill="#2ee07a" filter="url(#glow)"/></g>';
+  s += '<g><rect x="238" y="16" width="214" height="44" rx="9" fill="#0d2230" stroke="#356079"/><text x="345" y="37" text-anchor="middle" fill="#eaf6ff" font-size="17" font-weight="700">成都东站</text><text x="345" y="51" text-anchor="middle" fill="#7fa9c2" font-size="8" letter-spacing="2">CHENGDU EAST</text></g>';
+  s += '<g class="emu">';
+  s += '<path d="M360,196 L360,142 Q360,118 392,115 L1000,115 L1000,196 Z" fill="url(#bodyG)"/>';
+  s += '<path d="M362,178 L1000,178 L1000,189 L362,189 Z" fill="#d6113c"/>';
+  s += '<path d="M366,140 L366,128 Q366,120 386,118 L438,117 L438,152 L366,152 Z" fill="#0e2635"/>';
+  var wx; for(wx=456; wx<980; wx+=64){ s += '<rect x="'+wx+'" y="128" width="46" height="30" rx="6" fill="#123446" stroke="#44657a" stroke-width="1"/>'; }
+  s += '<rect x="612" y="119" width="30" height="76" rx="3" fill="#c9d8e3" stroke="#8fa6b6"/><rect x="616" y="126" width="22" height="26" rx="3" fill="#123446"/>';
+  s += '<circle cx="372" cy="162" r="6" fill="#fff4c2" filter="url(#glow)"/>';
+  s += '<g stroke="#8fa9ba" stroke-width="2.5" fill="none"><path d="M700,115 L688,92 L724,88 L712,74"/><line x1="690" y1="74" x2="740" y2="74"/></g>';
+  s += '<rect x="420" y="192" width="120" height="10" rx="4" fill="#0a141b"/><rect x="780" y="192" width="120" height="10" rx="4" fill="#0a141b"/>';
+  s += '</g>';
+  s += '<rect x="0" y="196" width="1000" height="44" fill="url(#platG)"/>';
+  s += '<rect x="0" y="198" width="1000" height="5" fill="#e9b21a" opacity=".95"/>';
+  s += '<g fill="#e9b21a" opacity=".5">'; var tx; for(tx=20; tx<1000; tx+=34){ s += '<circle cx="'+tx+'" cy="212" r="2.2"/>'; } s += '</g>';
+  s += '<path d="M0,238 L1000,238" stroke="#0a141b" stroke-width="4"/>';
+  s += '</svg>';
+  return s;
+}
+function volScene(vol){
+  if(vol === 0){
+    var s0 = '<svg viewBox="0 0 1000 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs><linearGradient id="v0sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f7"/><stop offset="1" stop-color="#eef8ff"/></linearGradient></defs>'
+      + '<rect width="1000" height="130" fill="url(#v0sky)"/>'
+      + '<circle cx="880" cy="34" r="18" fill="#ffe9a8" opacity=".9"/>'
+      + '<g fill="#fff" opacity=".85"><ellipse cx="180" cy="34" rx="46" ry="13"/><ellipse cx="215" cy="28" rx="30" ry="11"/><ellipse cx="640" cy="26" rx="38" ry="11"/></g>'
+      + '<g fill="#9fc4dd"><rect x="0" y="70" width="70" height="30"/><rect x="76" y="58" width="44" height="42"/><rect x="126" y="74" width="60" height="26"/><rect x="760" y="62" width="50" height="38"/><rect x="816" y="72" width="70" height="28"/><rect x="892" y="56" width="42" height="44"/></g>'
+      + '<rect x="0" y="100" width="1000" height="30" fill="#7d93a1"/><rect x="0" y="100" width="1000" height="3" fill="#c8d7e2"/>'
+      + '<g stroke="#5c7180" stroke-width="2"><line x1="0" y1="110" x2="1000" y2="110"/><line x1="0" y1="118" x2="1000" y2="118"/></g>'
+      + '<g><path d="M300,104 L300,62 Q300,46 322,44 L1000,44 L1000,104 Z" fill="#f7fbfe" stroke="#c6d8e4"/><path d="M302,92 L1000,92 L1000,100 L302,100 Z" fill="#d6113c"/><path d="M306,62 L306,54 Q306,48 320,47 L352,46 L352,68 L306,68 Z" fill="#1c3a4e"/><rect x="600" y="46" width="24" height="55" rx="2" fill="#dbe7ef" stroke="#b7c9d6"/><circle cx="312" cy="84" r="4" fill="#fff2b8"/></g>';
+    var w0; for(w0=372; w0<960; w0+=60){ s0 += '<rect x="'+w0+'" y="54" width="42" height="20" rx="4" fill="#274a61"/>'; }
+    s0 += '<g stroke="#fff" stroke-width="3" opacity=".55"><line x1="120" y1="78" x2="250" y2="78"/><line x1="150" y1="88" x2="280" y2="88"/></g></svg>';
+    return s0;
+  }
+  if(vol === 1){
+    var s1 = '<svg viewBox="0 0 1000 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs><linearGradient id="v1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f6"/><stop offset="1" stop-color="#f2fbf6"/></linearGradient></defs>'
+      + '<rect width="1000" height="130" fill="url(#v1sky)"/><circle cx="150" cy="30" r="16" fill="#ffe9a8" opacity=".85"/>'
+      + '<g fill="#fff" opacity=".9"><ellipse cx="620" cy="26" rx="40" ry="10"/><ellipse cx="650" cy="20" rx="24" ry="9"/></g>'
+      + '<path d="M0,92 L110,42 L210,92 L320,52 L440,92 L560,40 L690,92 L800,58 L900,92 L1000,66 L1000,130 L0,130 Z" fill="#7fb39a"/>'
+      + '<path d="M0,108 L120,72 L240,108 L360,84 L500,108 L640,78 L780,108 L900,88 L1000,104 L1000,130 L0,130 Z" fill="#4f8a6f"/>'
+      + '<rect x="0" y="94" width="1000" height="9" fill="#cfd9df"/>';
+    var a1; for(a1=10; a1<1000; a1+=100){ s1 += '<path d="M'+a1+',103 Q'+(a1+50)+',122 '+(a1+100)+',103" fill="none" stroke="#b9c6cf" stroke-width="3"/>'; }
+    s1 += '<g><rect x="520" y="74" width="310" height="20" rx="5" fill="#f7fbfe" stroke="#c6d8e4"/><rect x="522" y="88" width="306" height="5" fill="#d6113c"/></g>';
+    var w1; for(w1=534; w1<800; w1+=34){ s1 += '<rect x="'+w1+'" y="79" width="22" height="9" rx="2" fill="#274a61"/>'; }
+    s1 += '</svg>';
+    return s1;
+  }
+  if(vol === 2){
+    var s2 = '<svg viewBox="0 0 1000 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect width="1000" height="130" fill="#0a1a24"/>'
+      + '<g stroke="#14384a" stroke-width="1" opacity=".8">';
+    var g2; for(g2=0; g2<=1000; g2+=50){ s2 += '<line x1="'+g2+'" y1="0" x2="'+g2+'" y2="130"/>'; }
+    var g3; for(g3=0; g3<=130; g3+=30){ s2 += '<line x1="0" y1="'+g3+'" x2="1000" y2="'+g3+'"/>'; }
+    s2 += '</g>'
+      + '<g stroke="#8fb6cc" stroke-width="5" fill="none" stroke-linecap="round">'
+      + '<path d="M-20,128 L560,54"/><path d="M40,128 L580,62"/>'
+      + '<path d="M300,98 Q430,96 520,62"/></g>'
+      + '<g stroke="#2f6f8a" stroke-width="2" fill="none"><path d="M0,40 Q260,28 520,40 T1000,40"/></g>'
+      + '<g fill="#38bdf8"><circle cx="520" cy="62" r="5"/><circle cx="560" cy="54" r="5"/><circle cx="300" cy="98" r="4"/></g>'
+      + '<text x="640" y="96" fill="#3f7189" font-size="13" letter-spacing="3">TURNOUT  ·  CATENARY</text></svg>';
+    return s2;
+  }
+  var s3 = '<svg viewBox="0 0 1000 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><linearGradient id="v3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead2"/><stop offset="1" stop-color="#e7d3b0"/></linearGradient></defs>'
+    + '<rect width="1000" height="130" fill="url(#v3sky)"/>'
+    + '<g fill="#cbb997" opacity=".55"><circle cx="190" cy="30" r="14"/><circle cx="228" cy="20" r="11"/><circle cx="258" cy="12" r="8"/><circle cx="152" cy="42" r="9"/></g>'
+    + '<g fill="#3b2f26"><rect x="120" y="58" width="300" height="32" rx="16"/><rect x="380" y="46" width="90" height="44" rx="4"/><rect x="170" y="36" width="26" height="24" rx="4"/><rect x="118" y="88" width="352" height="8" rx="3"/></g>'
+    + '<g fill="#2a211a"><circle cx="190" cy="100" r="14"/><circle cx="260" cy="100" r="14"/><circle cx="410" cy="100" r="14"/></g>'
+    + '<g stroke="#8a7458" stroke-width="4"><line x1="0" y1="114" x2="1000" y2="114"/><line x1="0" y1="122" x2="1000" y2="122"/></g>'
+    + '<g stroke="#7a6549" stroke-width="3">'; var sl; for(sl=20; sl<1000; sl+=46){ s3 += '<line x1="'+sl+'" y1="110" x2="'+sl+'" y2="126"/>'; } s3 += '</g>'
+    + '<text x="700" y="92" fill="#8a7458" font-size="13" letter-spacing="3">1876 — 2024</text></svg>';
+  return s3;
+}
+function platformStrip(L){
+  var s = '<svg viewBox="0 0 1000 92" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+    + '<rect width="1000" height="92" fill="#0b1a24"/>'
+    + '<g><rect x="0" y="8" width="1000" height="46" fill="#e8f1f7"/><rect x="0" y="44" width="1000" height="7" fill="#d6113c"/>';
+  var wx; for(wx=200; wx<980; wx+=70){ s += '<rect x="'+wx+'" y="16" width="46" height="20" rx="4" fill="#123446"/>'; }
+  s += '<rect x="640" y="10" width="26" height="42" rx="2" fill="#c9d8e3" stroke="#8fa6b6"/></g>'
+    + '<rect x="0" y="56" width="1000" height="36" fill="#22323c"/><rect x="0" y="58" width="1000" height="4" fill="#e9b21a" opacity=".95"/>';
+  s += '<g fill="#e9b21a" opacity=".45">'; var tx; for(tx=16; tx<1000; tx+=30){ s += '<circle cx="'+tx+'" cy="70" r="2"/>'; } s += '</g>';
+  s += '<g><rect x="22" y="12" width="150" height="30" rx="7" fill="#0d2230" stroke="#356079"/><text x="97" y="32" text-anchor="middle" fill="#eaf6ff" font-size="15" font-weight="700">' + esc(L.city) + '</text></g>'
+    + '<g><rect x="930" y="12" width="6" height="46" fill="#4d6b7f"/><rect x="918" y="6" width="30" height="40" rx="7" fill="#0b1a24" stroke="#2c4657"/><circle cx="933" cy="16" r="5" fill="#3a1418"/><circle cx="933" cy="29" r="5" fill="#3a3214"/><circle cx="933" cy="40" r="5" fill="#2ee07a"/></g>'
+    + '</svg>';
+  return s;
+}
+function formationBar(){
+  var ok = 0, last = null;
+  S.log.forEach(function(x){ if(x.ok) ok++; last = x; });
+  var n = S.list.length;
+  var h = '<div class="formbar"><span class="formlabel">🚃 列车编组 <b>' + ok + ' / ' + n + '</b></span><div class="cars">';
+  for(var i=0;i<n;i++){ h += '<span class="car' + (i < ok ? ' on' : '') + '"></span>'; }
+  h += '</div>' + (last && !last.ok ? '<span class="formwarn">⚠ 车钩断开</span>' : '') + '</div>';
+  return h;
+}
+function ticketCard(r){
+  var L = LEVELS[S.pi] || {city:'中国铁路'};
+  var d = new Date();
+  var date = d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var no = 'G' + (100 + S.pi * 7 + (r.stars || 0));
+  var st = '';
+  for(var i=0;i<3;i++) st += (i < r.stars ? '★' : '☆');
+  return '<div class="ticket"><div class="tk-main">'
+    + '<div class="tk-brand">中国铁路 · 铁道概论学习专列</div>'
+    + '<div class="tk-city">' + esc(L.city) + '</div>'
+    + '<div class="tk-meta"><span>日期 ' + date + '</span><span>车次 ' + no + '</span><span>座位 ' + (r.stars === 3 ? '01A' : '02C') + '</span></div>'
+    + '<div class="tk-stars">' + st + '　答对 ' + r.right + ' / ' + r.n + '</div>'
+    + '<div class="tk-seal">考核<br>通过</div></div>'
+    + '<div class="tk-stub"><div class="tk-code">' + no + '</div><div class="tk-bars"></div><div class="tk-note">纪念车票<br>仅限学习使用</div></div></div>';
+}
+var LEARN = [
+ {id:'loco', icon:'🚆', name:'机车学院', short:'类型 · 参数 · 发展史', cards:[
+  {t:'蒸汽机车 · 前进型（QJ）', m:'货运 · 1956 · 构造速度约 80 km/h', b:'前进型是我国自主设计的大功率干线货运蒸汽机车，轴式 1-5-1，五根动轴，曾长期承担货运主力。随着内燃、电力机车普及，2005 年中国干线蒸汽机车基本退役。', u:['轴式 1-5-1，五动轴','代表中国蒸汽机车最高水平','2005 年干线基本退役']},
+  {t:'内燃机车 · 东风4B（DF4B）', m:'客货运 · 1984 · 100/120 km/h', b:'东风4B 是我国产量最大的干线内燃机车之一，采用交—直流电传动，可靠性高、适应性强，长期担当客货运输，是中国铁路内燃化的主力。', u:['交—直流电传动','分货运型与客运型','产量大、运用范围广']},
+  {t:'内燃机车 · 东风11（DF11）', m:'客运 · 1992 · 170 km/h', b:'东风11 是为既有线提速研制的客运内燃机车，构造速度 170 km/h，曾在京沪、京广等干线牵引特快列车，是 1990 年代铁路提速的标志性车型。', u:['构造速度 170 km/h','客运提速主力','交—直流电传动']},
+  {t:'电力机车 · 韶山1（SS1）', m:'货运 · 1958 试制 / 1968 定型 · 约 90 km/h', b:'韶山1 是我国第一代干线电力机车，1968 年定型后批量生产，标志着中国铁路牵引电气化的起步，主要运用在宝成等电气化线路。', u:['第一代干线电力机车','持续功率约 3780 kW','交—直流传动']},
+  {t:'电力机车 · 韶山8（SS8）', m:'客运 · 1994 · 170 km/h', b:'韶山8 是为广深准高速和既有线提速研制的客运电力机车，构造速度 170 km/h，1998 年试验中创造了 240 km/h 的中国铁路机车速度纪录。', u:['客运电力机车','构造速度 170 km/h','试验速度 240 km/h']},
+  {t:'电力机车 · 韶山9（SS9）', m:'客运 · 2000 年代初 · 170 km/h', b:'韶山9 采用交—直流电传动，持续功率 4800 kW，是 2000 年代干线客运电力机车的主力之一，常牵引 25T 型客车。', u:['持续功率 4800 kW','构造速度 170 km/h','干线客运主力']},
+  {t:'和谐型电力机车 · HXD1/HXD2/HXD3', m:'重载货运 · 2006 起 · 120 km/h', b:'和谐型大功率交流传动电力机车，单机功率 9600 kW 级、轴重 25 t，是大秦线 2 万吨组合列车和干线货运的主力，支持多机同步操纵。', u:['交流传动、9600 kW 级','25 t 轴重','多机同步操纵']},
+  {t:'和谐型内燃机车 · HXN3/HXN5', m:'货运 / 调车', b:'和谐型大功率交流传动内燃机车，HXN5 等用于干线货运，HXN5B 等用于调车作业，油耗和排放优于老型内燃机车。', u:['交流传动','干线货运与调车','油耗低、排放好']},
+  {t:'复兴型机车 · FXD / FXN 系列', m:'中国标准 · 2019 起', b:'复兴型机车是我国自主研制的新一代交流传动机车，包括电力（FXD）和内燃（FXN）系列，强调标准化、模块化、节能环保和智能运维接口。', u:['中国标准、模块化','节能环保','预留智能运维接口']},
+  {t:'动车组 · CR400AF/BF', m:'高速客运 · 2017 · 350 km/h', b:'复兴号 CR400AF/BF 是动力分散型动车组，运营速度 350 km/h，试验速度 400 km/h，采用中国标准，具有完全自主知识产权。', u:['动力分散','350 km/h 运营','8 / 16 辆编组']},
+  {t:'动车组 · CR200J', m:'普速 / 高原 · 160 km/h', b:'CR200J 是动力集中型复兴号动车组，用于普速线路和高原线路；拉林铁路使用的高原型让复兴号首次开上青藏高原。', u:['动力集中','160 km/h','高原型适应高海拔']},
+  {t:'调车机车 · HXN5B 等', m:'编组站 / 货场', b:'调车机车用于编组站、货场的车辆取送和编组作业，要求启动加速快、换向灵活、瞭望条件好，作业频繁且多为低速。', u:['启动加速快','换向灵活','作业频繁、低速']},
+  {t:'新能源机车 · 氢能 / 纯电', m:'绿色低碳 · 2021 起', b:'我国已研制氢燃料电池混合动力机车、纯电动调车机车等新能源机车，用于支线、调车和绿色低碳场景。2024 年 3 月，我国首列氢能源市域列车在成都下线。', u:['氢燃料电池','纯电调车','零排放、低噪声']}
+ ]},
+ {id:'rail', icon:'🛤️', name:'铁路通识', short:'线路 · 轨道 · 信号 · 新技术', cards:[
+  {t:'铁路运输的特点', m:'运量大 · 成本低 · 全天候 · 绿色', b:'铁路适合中长距离、大宗货物和大客流运输，具有运量大、单位能耗低、受天气影响小、占地相对少等优势；缺点是灵活性不如公路，需要集疏运配合。', u:['运量大、成本低','全天候、绿色低碳','需与其他运输方式衔接']},
+  {t:'铁路线路：平面与纵断面', m:'直线 / 缓和曲线 / 圆曲线 · 坡段 / 竖曲线', b:'线路平面由直线、缓和曲线和圆曲线组成；纵断面由坡段和竖曲线组成。曲线半径、超高、限制坡度和竖曲线半径直接决定列车速度与牵引重量。', u:['平面：直线—缓和曲线—圆曲线','纵断面：坡段与竖曲线','限制坡度影响牵引定数']},
+  {t:'轨道结构', m:'钢轨 · 轨枕 · 道床 · 扣件 · 道岔', b:'轨道由钢轨、轨枕、道床、扣件、道岔等组成，引导车轮、承受并传递荷载。60 kg/m 钢轨是干线主型，无缝线路可减少接头冲击，高速线路大量采用无砟轨道。', u:['60 kg/m 主型钢轨','无缝线路减少冲击','高速线多用无砟轨道']},
+  {t:'车站与枢纽', m:'编组站 · 区段站 · 中间站', b:'编组站负责列车到达、解体、集结、编组、出发；区段站更换机车乘务组并进行技术检查；中间站办理会让、越行和客货运。咽喉区是车站通过能力的瓶颈。', u:['编组站是“列车的工厂”','区段站换机车、技检','咽喉区决定能力']},
+  {t:'信号与列控（CTCS）', m:'CTCS-0 ~ 4', b:'我国列控系统分 CTCS-0~4 级：0/1 级用于普速，2 级基于轨道电路+应答器，3 级增加 GSM-R 无线通信，4 级面向移动闭塞。信号显示是行车命令，必须严格执行。', u:['CTCS-2：轨道电路+应答器','CTCS-3：GSM-R+RBC','CTCS-4：移动闭塞']},
+  {t:'牵引供电', m:'25 kV / 50 Hz · 接触网', b:'我国电气化铁路采用 25 kV、50 Hz 单相工频交流供电，牵引变电所二次侧额定电压 27.5 kV。接触网通过受电弓向机车供电，弓网受流质量直接影响高速运行。', u:['25 kV / 50 Hz','牵引变电所 27.5 kV','弓网受流是关键']},
+  {t:'运输组织', m:'运行图 · 天窗 · 编组计划', b:'列车按运行图行车，运行图横轴为时间、纵轴为距离。天窗是预留的施工维修时间；编组计划规定各站编组列车的去向和车流组织；调度集中（CTC）实现集中指挥。', u:['按图行车','天窗保障维修','编组计划组织车流']},
+  {t:'中国铁路网', m:'八纵八横 · 超 16 万公里', b:'截至 2024 年底，中国铁路营业里程超过 16 万公里，其中高铁约 4.8 万公里，占世界高铁总里程三分之二以上。2016 年规划提出“八纵八横”高铁主通道。', u:['营业里程超 16 万公里','高铁约 4.8 万公里','八纵八横主通道']},
+  {t:'机车检修修程', m:'C1 ~ C6 · 日常修 / 高级修', b:'和谐型机车按 C1~C6 修程组织检修：C1~C2 以日常检查、整备为主，C3 以上逐步进入高级修，C4~C6 多为厂修。检修周期和内容以现行检修规程为准。', u:['C1~C2 日常/段修','C3 以上高级修','C4~C6 多为厂修']},
+  {t:'乘务制度与出乘准备', m:'包乘制 / 轮乘制 · LKJ', b:'机车乘务有包乘制、轮乘制等形式。出乘前要完成酒测、领取运行揭示、核对 LKJ 参数、检查机车和备品，确认行车凭证与命令，做到“不清不接、不明不走”。', u:['包乘制 / 轮乘制','出乘前酒测与揭示','LKJ 参数必须核对']},
+  {t:'CR450 动车组', m:'新技术 · 2024.12 样车发布', b:'CR450 动车组样车 2024 年 12 月发布，试验速度目标 450 km/h、运营速度目标 400 km/h，采用永磁牵引、轻量化车体和更低阻力的外形，正在开展试验考核。', u:['试验目标 450 km/h','运营目标 400 km/h','永磁牵引 + 轻量化']},
+  {t:'智能高铁与 5G-R', m:'京张 2019 · 北斗 · 5G-R', b:'京张高铁 2019 年开通，是世界首条时速 350 公里智能高铁，实现自动驾驶。新一代铁路专用通信 5G-R 正在推进，配合北斗定位、智能调度和 PHM 健康管理，构成智能铁路技术体系。', u:['京张：350 km/h 自动驾驶','5G-R 铁路专用通信','北斗 + 智能运维']}
+ ]},
+ {id:'people', icon:'👤', name:'历史人物', short:'中国铁路先驱与专家', cards:[
+  {t:'詹天佑（1861—1919）', m:'中国铁路之父 · 京张铁路', b:'詹天佑主持修建京张铁路（1909 年建成），在青龙桥采用“人”字形展线，用两台机车前拉后推克服关沟大坡道，是中国人自行设计建造的第一条干线铁路。', u:['京张铁路总工程师','“人”字形展线','打破“中国人不能自建铁路”的断言']},
+  {t:'茅以升（1896—1989）', m:'桥梁工程专家 · 钱塘江大桥', b:'茅以升主持设计钱塘江大桥，1937 年建成通车，是我国自行设计建造的第一座双层式公铁两用桥；同年为阻止日军南进被炸毁，抗战胜利后修复。', u:['钱塘江大桥','中国现代桥梁奠基人','“桥坚强”的象征']},
+  {t:'孙永福（1941— ）', m:'青藏铁路建设组织者 · 中国工程院院士', b:'孙永福长期从事铁路建设管理，主持青藏铁路建设组织工作，推动解决高原冻土、生态保护、高寒缺氧三大难题，2006 年格拉段建成通车。', u:['青藏铁路建设指挥','高原冻土与生态难题','中国工程院院士']},
+  {t:'王梦恕（1938—2018）', m:'隧道及地下工程专家 · 院士', b:'王梦恕是我国隧道及地下工程领域的著名专家，参与和指导多项铁路隧道工程，推动我国隧道施工技术发展，被誉为“隧道院士”。', u:['隧道与地下工程','铁路隧道技术','中国工程院院士']},
+  {t:'卢春房（1956— ）', m:'高铁建设管理专家 · 京沪高铁', b:'卢春房长期从事铁路建设管理，参与京沪高铁等重大工程的组织实施，推动我国高速铁路建设管理体系和标准化建设。', u:['京沪高铁建设','高铁建设管理','中国工程院院士']},
+  {t:'何华武（1955— ）', m:'高铁技术专家 · 中国铁路总工程师', b:'何华武是我国高速铁路技术体系的重要专家，长期参与高铁规划、设计和运营技术研究，推动中国高铁从引进消化到自主创新。', u:['高铁技术体系','规划与设计','中国工程院院士']},
+  {t:'丁荣军（1961— ）', m:'牵引传动专家 · 中车株洲', b:'丁荣军长期从事轨道交通牵引传动与控制技术研究，推动 IGBT、永磁牵引等关键技术自主化，是我国机车车辆牵引电传动领域的领军人物。', u:['牵引变流与 IGBT','永磁牵引','中国工程院院士']},
+  {t:'翟婉明（1963— ）', m:'西南交通大学 · 车辆—轨道耦合动力学', b:'翟婉明创立车辆—轨道耦合动力学理论，广泛应用于高速铁路、重载铁路设计和安全评估，是西南交通大学轨道交通领域的代表性学者。', u:['车辆—轨道耦合动力学','高铁与重载应用','中国科学院院士']},
+  {t:'沈志云（1929— ）', m:'西南交通大学 · 机车车辆动力学', b:'沈志云是机车车辆动力学专家，在轮轨蠕滑理论、车辆系统动力学等方面成果卓著，为我国高速列车和机车车辆研制提供理论支撑。', u:['轮轨蠕滑理论','机车车辆动力学','中国工程院院士']},
+  {t:'钱清泉（1936— ）', m:'西南交通大学 · 铁道电气化自动化', b:'钱清泉长期从事铁道电气化与自动化研究，推动牵引供电监控、调度自动化等技术发展，是我国铁道电气化领域的重要专家。', u:['牵引供电自动化','监控与调度','中国工程院院士']},
+  {t:'乔治·斯蒂芬森（1781—1848）', m:'现代铁路之父 · 火箭号', b:'英国工程师乔治·斯蒂芬森设计制造“火箭号”蒸汽机车，1829 年在雨山试验中获胜，1825 年主持修建斯托克顿—达灵顿铁路，被誉为“现代铁路之父”。', u:['“火箭号”蒸汽机车','斯托克顿—达灵顿铁路','现代铁路之父']}
+ ]},
+ {id:'driver', icon:'🚨', name:'司机手册', short:'突发情况 · 故障处置 · 案例', cards:[
+  {t:'处置总原则', m:'先停车 · 后报告 · 再处置', b:'司机遇到突发情况，总原则是“先停车、后报告、再处置”，宁可错停、不可盲行；优先保证人身安全，其次防止事故扩大，再尽快恢复运行。所有处置以现行规章和调度命令为准。', u:['先停车、后报告、再处置','宁可错停、不可盲行','以现行规章为准']},
+  {t:'出乘前检查', m:'酒测 · 揭示 · LKJ · 机车检查', b:'出乘前完成酒精检测，领取并核对运行揭示和调度命令，核对 LKJ 参数版本，按规定检查机车走行部、制动、受电弓、信号显示和备品，确认无误方可出库。', u:['酒测与揭示核对','LKJ 参数版本','机车技术状态检查']},
+  {t:'运行中瞭望与呼唤应答', m:'确认信号 · 手比眼看 · 呼唤应答', b:'运行中坚持“手比、眼看、口呼”，对信号、道岔、进路、限速和接触网状态逐项确认；与副司机（或单司机值乘的设备）呼唤应答，发现异常立即采取措施。', u:['手比眼看口呼','逐项确认信号与限速','异常立即处置']},
+  {t:'接触网停电 / 弓网故障', m:'案例：区间突然失压，车顶有异音', b:'立即断开主断路器、降弓，尽量惰行至安全地点停车，报告调度并说明地点、现象；未经调度命令和确认，禁止盲目升弓或上车顶检查，按规定设置防护并请求救援。', u:['断电、降弓、停车','报告调度、说明现象','禁止盲目升弓/上车顶']},
+  {t:'列车分离（断钩）', m:'案例：列车管压力骤降、车钩分离', b:'立即使用紧急制动停车并保持制动，报告调度和车站，按规定设置防护；检查车钩、软管和车辆状态，确认能否连挂，不能处理时请求救援，严禁擅自简化作业。', u:['紧急制动、保持制动','报告并设置防护','检查车钩与软管']},
+  {t:'制动失灵', m:'案例：常用制动减压后速度不降', b:'立即采取紧急制动，同时使用电阻/再生制动和撒砂，鸣笛示警；报告调度，通知前方车站准备，必要时利用避难线或安全线，严禁盲目继续运行。', u:['紧急制动','电阻/再生制动+撒砂','报告并请求前方配合']},
+  {t:'列车火灾', m:'案例：机械间冒烟起火', b:'尽量将列车停靠在便于疏散的地点（避开隧道、桥梁），立即断电、停车、报告，使用灭火器扑救初起火灾，组织旅客疏散；火势无法控制时请求消防和救援。', u:['停车地点便于疏散','断电、灭火、报告','组织疏散']},
+  {t:'信号显示不明 / 异常', m:'案例：进站信号机显示不清', b:'信号显示不明时，按停车信号办理，立即停车并报告；不得凭经验或猜测行车，待调度命令或信号恢复明确后，方可按规定继续运行。', u:['不明即停','报告调度','严禁臆测行车']},
+  {t:'道口事故', m:'案例：道口机动车抢越', b:'立即紧急制动并鸣笛示警，停车后报告调度和车站，按规定设置防护，配合救助伤员、保护现场；不得擅自移动车辆或破坏现场证据。', u:['紧急制动、鸣笛','报告并防护','救助与保护现场']},
+  {t:'线路异物 / 塌方 / 水害', m:'案例：区间发现落石侵限', b:'发现线路异物、塌方、水害等危及行车安全时，立即停车并报告，按规定设置防护；必要时通知邻线列车，严禁盲目通过或擅自清理。', u:['立即停车','报告并防护','必要时拦停邻线']},
+  {t:'主断路器跳闸 / 牵引封锁', m:'案例：运行中主断跳闸、牵引无流', b:'按规程复位一次并观察故障信息，检查受电弓、网压和牵引系统；仍不能恢复时报告调度，按规定转入降级运行或请求救援，禁止反复复位强行牵引。', u:['按规程复位一次','查看故障信息','不能恢复即报告']},
+  {t:'空转 / 滑行与撒砂', m:'案例：雨雪天起动空转', b:'发生空转时适当降低牵引力，必要时撒砂增加黏着；制动滑行时及时缓解、撒砂，防止车轮擦伤和制动距离延长。', u:['降低牵引力','撒砂增加黏着','防擦伤、防延长制动距离']},
+  {t:'过分相', m:'案例：接近分相区未断主断', b:'按标志和提示及时断开主断路器，禁止带载过分相；通过后确认网压正常再闭合主断，防止拉弧烧损设备和失去牵引力。', u:['按标志断主断','禁止带载过分相','过后确认再闭合']},
+  {t:'LKJ / ATP 故障', m:'案例：LKJ 显示异常', b:'立即报告调度，按规章转入相应降级模式或人工监控，严格控制速度并加强瞭望；不得擅自关闭或屏蔽监控装置，故障不能维持时请求救援。', u:['报告调度','按规章降级运行','严禁擅自关闭监控']},
+  {t:'隧道内停车与疏散', m:'案例：隧道内被迫停车', b:'尽量将列车停在隧道外；确需在隧道内停车时，报告调度、设置防护，保持照明和通风，按预案组织旅客向安全出口疏散，防止次生事故。', u:['尽量停在隧道外','报告、防护、照明通风','按预案疏散']},
+  {t:'事故报告要点', m:'时间 · 地点 · 概况 · 请求', b:'报告应说清：发生时间、准确地点（线别、区间、公里标）、列车车次、人员伤亡和线路设备情况、已采取的措施和需要的支援，语言简明、信息准确。', u:['时间与地点','车次与概况','已采取措施与请求']},
+{t:'机车走行部故障', m:'轴承过热 · 轮对擦伤 · 异音', b:'运行中出现轴承温度异常、走行部异音、异味或轮对擦伤时，应立即减速或停车检查并报告调度；严禁带病继续运行。轮对擦伤会加剧冲击、损伤钢轨，严重时可能危及行车安全。', u:['轴承过热/异音立即停车','轮对擦伤按规定限速或回送','检查走行部并报告调度']},
+  {t:'牵引电机与变流器故障', m:'牵引无流 · 主断跳闸 · 故障代码', b:'牵引变流器或牵引电机故障时，机车可能出现牵引无流、主断跳闸或故障代码。按规程复位一次并查看故障信息，不能恢复时报告调度，按规定降级运行或请求救援，禁止反复复位强行牵引。', u:['复位一次、查看故障码','不能恢复立即报告','禁止反复复位强行牵引']},
+  {t:'内燃机车柴油机故障', m:'水温高 · 油压低 · 飞车', b:'柴油机水温高、机油压力低、转速异常或飞车时，应立即卸载、停机（飞车按规程紧急停机），报告调度；检查冷却水、机油、燃油和调速系统，不能处理时请求救援。', u:['卸载停机','飞车按规程紧急停机','检查水、油及调速系统']},
+  {t:'制动系统故障', m:'列车管泄漏 · 折角塞门 · 不缓解', b:'列车管泄漏、折角塞门关闭或制动不缓解时，先确认故障位置和现象并报告调度；按规程处理（如打开塞门、隔离故障车辆），不能维持时请求救援，严禁盲目开车。', u:['查泄漏、塞门、不缓解','按规程隔离故障','不能维持即请求救援']},
+  {t:'受电弓刮弓与弓网缠绕', m:'刮弓 · 缠绕 · 车顶异音', b:'发生刮弓、弓网缠绕时立即断电、降弓、停车，报告调度；禁止升弓或上车顶检查，按规定设置防护并请求救援，防止扩大为接触网事故。', u:['断电、降弓、停车','禁止升弓/上车顶','设置防护并请求救援']},
+  {t:'网压异常与分相无电', m:'网压波动 · 分相无电', b:'网压异常或分相区无电时，确认受电弓和主断路器状态，按规程惰行通过或停车，报告调度；禁止在分相区带载运行或反复升弓。', u:['确认网压与主断','按规程惰行或停车','禁止带载过分相']},
+  {t:'LKJ / 机车信号 / ATP 故障', m:'监控失效 · 信号异常', b:'监控装置故障时立即报告调度，按规章转入降级模式或人工监控，严格控制速度、加强瞭望；不得擅自关闭或屏蔽监控装置，不能维持时请求救援。', u:['立即报告调度','按规章降级运行','严禁关闭或屏蔽监控']},
+  {t:'被迫停车后的防护', m:'区间停车 · 防护 · 邻线', b:'列车在区间被迫停车，应立即报告调度和车站，按规定设置停车防护（响墩、火炬、防护信号等），必要时拦停邻线列车；夜间和恶劣天气要加强防护。', u:['报告并设置防护','必要时拦停邻线','夜间和恶劣天气加强防护']},
+  {t:'救援与回送', m:'请求救援 · 连挂 · 试风试闸', b:'请求救援时说明地点、故障、列车编组和需要的救援方式；救援列车到达后按调度命令连挂、试风、试闸，确认制动和连挂状态后方可运行。', u:['说清地点、故障、编组','连挂后试风试闸','按调度命令运行']},
+  {t:'恶劣天气行车', m:'暴雨 · 大风 · 冰雪 · 浓雾', b:'暴雨、大风、冰雪、浓雾等天气要按调度命令限速或停车，加强瞭望和撒砂，防止空转、滑行、水害和异物侵限；发现险情立即停车报告。', u:['按令限速或停车','加强瞭望与撒砂','发现险情立即停车']},
+  {t:'机车防火与电气化人身安全', m:'短路 · 过热 · 接触网', b:'机车电气线路、电阻制动、柴油机等部位要防止短路和过热，灭火时先断电。电气化区段严禁攀登车顶、在接触网下举长物，保持规定的安全距离。', u:['防短路、防过热','灭火先断电','严禁攀登车顶']},
+  {t:'交接班与整备作业', m:'技术状态 · 备品 · 出库条件', b:'交接班要交接机车技术状态、故障处理情况、备品和运行揭示；整备作业检查燃油、机油、冷却水、砂箱、受电弓和制动系统，确认具备出库条件。', u:['交接技术状态与故障','检查油、水、砂、受电弓','确认出库条件']},
+  {t:'案例 01｜区间突然失压，车顶有异音', m:'综合案例（改编）· 接触网/弓网故障', b:'情景：列车运行至区间，网压骤降，车顶传来异音，牵引无流。处置：立即断开主断路器、降弓，尽量惰行至安全地点停车；报告调度说明线别、区间、公里标和现象；禁止盲目升弓或上车顶检查，设置防护并请求救援。', u:['处置：断电、降弓、停车','报告：地点 + 现象 + 已采取措施','禁止：盲目升弓、上车顶','教训：弓网故障先断电降弓，防护到位再检查']},
+  {t:'案例 02｜列车管压力骤降、车钩分离', m:'综合案例（改编）· 列车分离', b:'情景：运行中列车管压力骤降，后部车辆与机车分离。处置：立即紧急制动停车并保持制动，报告调度和车站，按规定设置防护；检查车钩、软管和车辆状态，不能连挂时请求救援，严禁擅自简化作业。', u:['处置：紧急制动、保持制动','报告并设置防护','检查车钩与软管','教训：断钩先停车防护，严禁边运行边处理']},
+  {t:'案例 03｜常用制动后速度不降', m:'综合案例（改编）· 制动失灵', b:'情景：司机施行常用制动后，列车速度没有明显下降。处置：立即采取紧急制动，同时使用电阻/再生制动和撒砂，鸣笛示警；报告调度并通知前方车站准备，必要时利用避难线或安全线。', u:['处置：紧急制动 + 电阻/再生制动 + 撒砂','报告并请求前方配合','必要时利用避难线/安全线','教训：制动异常不得盲目继续运行']},
+  {t:'案例 04｜机械间冒烟起火', m:'综合案例（改编）· 列车火灾', b:'情景：运行中机械间冒烟并出现明火。处置：尽量将列车停在便于疏散处（避开隧道、桥梁），立即断电、停车、报告，使用灭火器扑救初起火灾并组织旅客疏散；火势无法控制时请求消防和救援。', u:['处置：断电、停车、灭火','地点：避开隧道和桥梁','报告并组织疏散','教训：先保人身，再保设备']},
+  {t:'案例 05｜进站信号显示不清', m:'综合案例（改编）· 信号异常', b:'情景：接近车站时进站信号机显示不清。处置：按停车信号办理，立即停车并报告调度；不得凭经验或猜测行车，待调度命令或信号恢复明确后，按规定继续运行。', u:['处置：不明即停','报告调度并确认','禁止臆测行车','教训：信号是命令，看不清就当停车']},
+  {t:'案例 06｜道口机动车抢越', m:'综合案例（改编）· 道口事故', b:'情景：列车接近道口时，一辆机动车突然抢越。处置：立即紧急制动并鸣笛示警，停车后报告调度和车站，设置防护，配合救助伤员、保护现场；不得擅自移动车辆或破坏现场证据。', u:['处置：紧急制动、鸣笛','报告并设置防护','救助伤员、保护现场','教训：道口事故先防护，再救助']},
+  {t:'案例 07｜暴雨引发线路水害', m:'综合案例（改编）· 水害/异物侵限', b:'情景：暴雨中发现前方线路有积水、落石或路基冲空迹象。处置：立即停车并报告，按规定设置防护，必要时通知邻线列车；严禁盲目通过或擅自清理，待工务、调度确认后按规定运行。', u:['处置：立即停车','报告并设置防护','必要时拦停邻线','教训：水害落石不冒险通过']},
+  {t:'案例 08｜LKJ 显示异常', m:'综合案例（改编）· 监控装置故障', b:'情景：运行中 LKJ 显示异常、参数丢失。处置：立即报告调度，按规章转入降级模式或人工监控，严格控制速度、加强瞭望；不得擅自关闭或屏蔽监控装置，不能维持时请求救援。', u:['处置：报告调度','按规章降级运行','严禁关闭或屏蔽监控','教训：监控故障降速运行，不冒险']}
+ ]}
+];
+function viewHome(){
+  var cur = progressIdx();
+  var h = header();
+  h += '<div class="wrap">';
+  h += '<div class="card" style="border-color:rgba(56,189,248,.45);background:linear-gradient(100deg,rgba(56,189,248,.14),rgba(16,185,129,.06))">'
+    + '<div class="qtop"><span class="tag2">知识库 · 题库</span><span class="dim">不用一题一题做，可以整本通读</span></div>'
+    + '<div class="row"><button class="btn go" data-act="learn">📚 知识库 · ' + learnTotal() + ' 张卡</button>'
+    + '<button class="btn" data-act="book">📖 题库 · ' + BANK.length + ' 题（含答案解析）</button></div>'
+    + '<div class="hint">知识库按「机车学院 / 铁路通识 / 历史人物 / 司机手册」分模块；题库按 20 个分类，全部题目 + 答案 + 解析，可搜索、可跳转复习。</div></div>';
+
+  h += '<div class="card hero"><div class="railtop"></div><div class="scene-hero">' + heroScene() + '</div>'
+    +  '<h1>铁道概论 · 中国铁路知识大闯关</h1>'
+    +  '<p>你是一名刚入路的铁路见习生。<b>第一卷</b>沿京沪高铁打基础，<b>第二卷</b>回到成都读懂家门口的铁路，<b>第三卷</b>把《铁道概论》六大专题一次讲透，<b>第四卷</b>沿大事记走完 1876—2024，<b>第五卷</b>专攻机车运用与维护。' + LEVELS.length + ' 站全部通过，从“见习学员”成长为“调度长”。</p>'
+    +  '<p class="dim">题型包含：单选、多选、排序、连线、填空、识图点选；每站 5 题，答错会扣“安全分”，安全分归零将发生事故需重新考核。</p>'
+    +  '<div class="row">'
+    +    '<button class="btn primary" data-act="go" data-i="' + cur + '">' + (totalStars() > 0 ? '继续挑战：' : '开始挑战：') + LEVELS[cur].city + '</button>'
+    +    '<button class="btn go" data-act="exam">🎲 随机测验 10 题</button>'
+    +    '<button class="btn" data-act="book">📖 题库 · ' + BANK.length + ' 题</button>'
+    +    '<button class="btn" data-act="blitz">⚡ 限时挑战</button>'
+    +    '<button class="btn" data-act="mock">📝 期末模拟卷 50 题</button>'
+    +  '</div>'
+    +  '<div class="row">'
+    +    '<button class="btn" data-act="review">📅 今日复习 · ' + dueIds().length + ' 题</button>'
+    +    '<button class="btn" data-act="time">🕰 铁路大事记</button>'
+    +    (Object.keys(P.wrong).length ? '<button class="btn" data-act="wrongrun">🔁 错题重练 · ' + Object.keys(P.wrong).length + ' 题</button>' : '')
+    +  '</div>'
+    +  '<div class="hint">提示：答题时可用键盘 1～9 选择，回车提交或进入下一题。</div>'
+    + '</div>';
+
+  h += '<div class="card" style="background:linear-gradient(100deg,rgba(56,189,248,.12),rgba(16,185,129,.05))"><div class="qtop"><span class="tag2">我的专业</span><span class="dim">铁道机车运用与维护</span></div>'
+    + '<div class="row"><button class="btn go" data-act="learn">🎓 进入学习中心 · ' + learnTotal() + ' 张卡</button><button class="btn" data-act="go" data-i="26">🚆 第五卷 · 机车运用</button></div>'
+    + '<div class="hint">机车类型 · 发展史 · 铁路通识 · 新技术 · 历史人物 · 司机处置</div></div>';
+
+  h += '<div class="card"><div class="qtop"><span class="tag2">' + VOLS.length + ' 卷 · ' + LEVELS.length + ' 站 · ' + BANK.length + ' 题</span><span class="dim">点击已解锁的车站开始考核</span></div><div class="line"><div class="spine"></div>';
+  LEVELS.forEach(function(L,i){
+    if(i === 0 || LEVELS[i].vol !== LEVELS[i-1].vol) h += volHead(LEVELS[i].vol);
+    var s = P.stars[i] || 0;
+    var unlocked = isUnlocked(i);
+    var isCur = (i === cur) && unlocked;
+    var cls = 'stn' + (s > 0 ? ' done' : '') + (unlocked ? '' : ' locked') + (isCur ? ' cur' : '');
+    h += '<div class="' + cls + '">'
+      +   '<div class="node">' + (s > 0 ? '✔' : (unlocked ? (i+1) : '🔒')) + '</div>'
+      +   '<div class="stbody" ' + (unlocked ? 'data-act="go" data-i="' + i + '"' : '') + '>'
+      +     '<div class="stcity">' + L.icon + ' ' + L.city + ' <span class="tag">' + L.topic + '</span></div>'
+      +     '<div class="stsub">' + L.sub + '</div>'
+      +     '<div class="stars">' + starStr(s) + '</div>'
+      +   '</div>'
+      +   (isCur ? '<div class="train">🚄</div>' : '')
+      + '</div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><div class="qtop"><span class="tag2">今日知识点</span><button class="btn ghost" data-act="tip">换一条 ↻</button></div>'
+    +  '<div style="font-size:14px;line-height:1.8">' + TIPS[S.tip % TIPS.length] + '</div></div>';
+
+  h += '<div class="card"><div class="qtop"><span class="tag2">🏅 成就</span><span class="dim">已解锁 ' + achCount() + ' / ' + ACH.length + '</span></div><div class="achgrid">';
+  ACH.forEach(function(a){
+    h += '<div class="ach' + (P.ach[a.id] ? ' on' : '') + '"><div class="ai">' + a.icon + '</div><div class="an">' + a.name + '</div></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><div class="stat">'
+    +  '<div><span>已答题数</span><b>' + P.answered + '</b></div>'
+    +  '<div><span>总正确率</span><b>' + (P.answered ? Math.round(P.correct / P.answered * 100) + '%' : '—') + '</b></div>'
+    +  '<div><span>通关站点</span><b>' + Object.keys(P.stars).filter(function(k){ return P.stars[k] > 0; }).length + ' / ' + LEVELS.length + '</b></div>'
+    +  '<div><span>挑战次数</span><b>' + P.plays + '</b></div>'
+    + '</div><div class="row"><button class="btn ghost" data-act="reset">清空进度重新开始</button></div></div>';
+
+  var _st = srsStats();
+  h += '<div class="card"><div class="qtop"><span class="tag2">📅 复习计划</span><span class="dim">间隔重复：1 / 3 / 7 / 15 天</span></div><div class="stat">'
+    + '<div><span>今日待复习</span><b>' + _st.due + '</b></div>'
+    + '<div><span>学习中</span><b>' + _st.learning + '</b></div>'
+    + '<div><span>已掌握</span><b>' + _st.mastered + '</b></div>'
+    + '<div><span>模拟卷最好</span><b>' + (P.mockBest || 0) + ' / 50</b></div>'
+    + '</div></div>';
+  h += '<div class="card"><div class="qtop"><span class="tag2">💾 存档</span><span class="dim">备份 / 换设备</span></div>'
+    + '<div class="row"><button class="btn" data-act="export">⬇️ 导出存档</button><button class="btn" data-act="import">⬆️ 导入存档</button>'
+    + '<input type="file" id="importFile" accept=".json,application/json" style="display:none"></div>'
+    + '<div class="hint">导出的 JSON 含星级、成就、错题和复习计划；手机与电脑之间可用它互传进度。</div></div>';
+
+  h += '<div class="foot">本游戏面向《铁道概论》等课程的学习者，题目与解释依据铁路技术管理规程及常用教材整理，数值、车型等信息仅供学习参考。'
+    +  '<br>五卷共 ' + LEVELS.length + ' 站 · ' + BANK.length + ' 道题：京沪高铁 8 站、成都铁路 6 站、精讲 6 讲、大事记 6 个时代、机车运用与维护 7 站。</div>';
+  h += '</div>';
+  return h;
+}
+function safetyBar(){
+  var c = S.safety > 60 ? '#10b981' : (S.safety > 25 ? '#fbbf24' : '#e11d48');
+  return '<div style="margin:2px 0 10px"><div class="qtop"><span class="tag2">行车安全分</span><span class="dim">' + S.safety + ' / 100（答错扣 25 分，归零即发生事故）</span></div>'
+    + '<div class="bar"><i style="width:' + Math.max(0,S.safety) + '%;background:' + c + '"></i></div></div>';
+}
+function viewLevel(){
+  var q = cur();
+  var L = LEVELS[S.pi];
+  var h = header();
+  h += '<div class="wrap">';
+  h += '<div class="lvhead"><button class="btn ghost" data-act="home">← 返回路线图</button>'
+    +  '<div class="lvt"><b>' + (S.mock ? '📝 期末模拟卷' : S.review ? '📅 今日复习' : S.blitz ? '⚡ 限时挑战' : S.wrongRun ? '🔁 错题重练' : S.exam ? '🎲 随机测验' : ('第 ' + (S.pi+1) + ' 站 · ' + L.city)) + '</b>'
+    +  '<span class="dim">' + (noSafety() ? '' : L.topic + ' · ') + '第 ' + (S.qi+1) + ' / ' + S.list.length + ' 题</span>'
+    +  (S.streak > 1 ? '<span class="chip gold">连击 ×' + S.streak + '</span>' : '') + '</div></div>';
+  h += noSafety() ? (S.mock ? mockBar() : S.blitz ? clockBar() : '') : safetyBar();
+  if(!noSafety()){ h += '<div class="scene-level">' + platformStrip(L) + formationBar() + '</div>'; }
+  h += '<div class="card qcard"><div class="qtop"><span class="tag2">' + q.cat + '</span><span class="dim">' + typeName(q.type) + '</span>'
+    +  '<span class="dim" style="margin-left:auto">得分 ' + S.score + '</span></div>'
+    +  '<div class="qtext">' + q.q + '</div>' + qaBlock(q) + '</div>';
+  if(S.answered) h += fbBlock(q);
+  h += '</div>';
+  return h;
+}
+function qaBlock(q){
+  var done = S.answered, h, i;
+  if(q.type === 'single'){
+    h = '<div class="opts">';
+    for(i=0;i<q.opts.length;i++){
+      var cls = 'opt';
+      if(done){
+        if(i === q.a) cls += ' right';
+        else if(i === S.pick) cls += ' wrong';
+      }else if(S.pick === i) cls += ' sel';
+      h += '<button class="' + cls + '" ' + (done ? 'disabled' : 'data-act="pick" data-i="' + i + '"') + '>'
+        +  '<span class="key">' + (i+1) + '</span><span>' + esc(q.opts[i]) + '</span>'
+        +  (done && i === q.a ? '<span class="mk">✔</span>' : '')
+        +  (done && i === S.pick && i !== q.a ? '<span class="mk">✘</span>' : '')
+        +  '</button>';
+    }
+    return h + '</div>';
+  }
+  if(q.type === 'multi'){
+    h = '<div class="opts">';
+    for(i=0;i<q.opts.length;i++){
+      var on = S.multi.indexOf(i) >= 0, c2 = 'opt';
+      if(done){
+        if(q.a.indexOf(i) >= 0) c2 += ' right';
+        else if(on) c2 += ' wrong';
+      }else if(on) c2 += ' sel';
+      h += '<button class="' + c2 + '" ' + (done ? 'disabled' : 'data-act="multi" data-i="' + i + '"') + '>'
+        +  '<span class="key">' + (i+1) + '</span><span>' + esc(q.opts[i]) + '</span>'
+        +  (done && q.a.indexOf(i) >= 0 ? '<span class="mk">✔</span>' : '') + '</button>';
+    }
+    h += '</div>';
+    if(!done) h += '<div class="row"><button class="btn primary" data-act="submit">提交答案</button><span class="hint">本题为多选，选好后提交</span></div>';
+    return h;
+  }
+  if(q.type === 'order'){
+    h = '<div class="hint">按正确顺序依次点击下面的项目：</div><div class="seqbar">';
+    if(S.seq.length === 0) h += '<span class="dim">（尚未选择）</span>';
+    for(i=0;i<S.seq.length;i++){
+      var pos = S.seq[i], pc = 'pill';
+      if(done) pc += (pos === i ? ' ok' : ' bad');
+      h += '<span class="' + pc + '"><b>' + (i+1) + '</b> ' + esc(q.items[pos]) + '</span>';
+    }
+    h += '</div><div class="opts wrap">';
+    for(i=0;i<S.disp.length;i++){
+      var idx = S.disp[i], used = S.seq.indexOf(idx) >= 0, c3 = 'opt sm';
+      if(used) c3 += ' sel';
+      if(done) c3 += (S.seq.indexOf(idx) === idx ? ' right' : ' wrong');
+      h += '<button class="' + c3 + '" ' + ((done || used) ? 'disabled' : 'data-act="ordadd" data-i="' + i + '"') + '>'
+        +  '<span class="key">' + (i+1) + '</span><span>' + esc(q.items[idx]) + '</span></button>';
+    }
+    h += '</div>';
+    if(!done) h += '<div class="row"><button class="btn primary" data-act="submit">提交答案</button><button class="btn ghost" data-act="ordclear">重排</button></div>';
+    return h;
+  }
+  if(q.type === 'match'){
+    var usedR = [];
+    for(i=0;i<q.left.length;i++){ if(S.pair[i] !== undefined) usedR.push(S.pair[i]); }
+    h = '<div class="hint">先点左侧项目，再点右侧项目完成配对：</div><div class="match"><div class="mcol">';
+    for(i=0;i<q.left.length;i++){
+      var pm = S.pair[i], c4 = 'mitem';
+      if(S.mSel === i) c4 += ' sel';
+      if(pm !== undefined) c4 += ' linked';
+      if(done) c4 += (pm === i ? ' ok' : ' bad');
+      h += '<button class="' + c4 + '" ' + (done ? 'disabled' : 'data-act="ml" data-i="' + i + '"') + '>' + esc(q.left[i])
+        +  (pm !== undefined ? '<span class="pnum">→ ' + (S.rdisp.indexOf(pm) + 1) + '</span>' : '') + '</button>';
+    }
+    h += '</div><div class="mcol">';
+    for(i=0;i<S.rdisp.length;i++){
+      var ridx = S.rdisp[i], used2 = usedR.indexOf(ridx) >= 0, c5 = 'mitem';
+      if(used2) c5 += ' used';
+      if(done) c5 += (S.pair[ridx] === ridx ? ' ok' : ' bad');
+      h += '<button class="' + c5 + '" ' + ((done || used2) ? 'disabled' : 'data-act="mr" data-i="' + i + '"') + '>'
+        +  '<span class="key">' + (i+1) + '</span>' + esc(q.right[ridx]) + '</button>';
+    }
+    h += '</div></div>';
+    if(!done) h += '<div class="row"><button class="btn primary" data-act="submit">提交答案</button><span class="hint">已配对 ' + Object.keys(S.pair).length + ' / ' + q.left.length + '</span></div>';
+    return h;
+  }
+  if(q.type === 'input'){
+    h = '<div class="row"><input class="inp" data-inp="1" inputmode="decimal" placeholder="在此填写" value="' + esc(S.inp) + '" ' + (done ? 'disabled' : '') + '>'
+      +  '<span class="unit">' + (q.unit || '') + '</span>';
+    if(!done) h += '<button class="btn primary" data-act="submit">提交答案</button>';
+    h += '</div>';
+    if(done) h += '<div class="ansline">正确答案：<b>' + esc(q.a) + '</b>' + (q.unit || '') + '</div>';
+    return h;
+  }
+  if(q.type === 'hotspot'){
+    h = '<div class="figwrap"><svg viewBox="' + q.view + '" preserveAspectRatio="xMidYMid meet" class="fig">' + q.svg;
+    for(i=0;i<q.spots.length;i++){
+      var sp = q.spots[i], c6 = 'spot';
+      if(done){
+        if(sp.id === q.a) c6 += ' ok';
+        else if(S.hSel === sp.id) c6 += ' bad';
+        else c6 += ' dim';
+      }else if(S.hSel === sp.id) c6 += ' sel';
+      h += '<circle class="' + c6 + '" cx="' + sp.cx + '" cy="' + sp.cy + '" r="15" '
+        +  (done ? '' : 'data-act="spot" data-id="' + sp.id + '"') + '></circle>'
+        +  '<text class="spnum" x="' + sp.cx + '" y="' + (sp.cy + 5) + '">' + (i+1) + '</text>';
+      if(done) h += '<text class="slabel" x="' + sp.cx + '" y="' + (sp.cy - 24) + '">' + esc(sp.name) + '</text>';
+    }
+    h += '</svg></div>';
+    if(!done){
+      h += '<div class="hint">点击图中你认为正确的红色圆点位置（答题后会显示各部分名称）。</div>';
+    }else{
+      h += '<div class="legend">';
+      for(i=0;i<q.spots.length;i++) h += '<span class="lg">' + (i+1) + ' ' + esc(q.spots[i].name) + '</span>';
+      h += '</div>';
+    }
+    return h;
+  }
+  return '';
+}
+function ansText(q){
+  var i;
+  if(q.type === 'single') return esc(q.opts[q.a]);
+  if(q.type === 'multi') return q.a.map(function(i2){ return esc(q.opts[i2]); }).join('、');
+  if(q.type === 'order') return q.items.map(function(t,k){ return (k+1) + '.' + esc(t); }).join(' → ');
+  if(q.type === 'match'){
+    var a = [];
+    for(i=0;i<q.left.length;i++) a.push(esc(q.left[i]) + ' — ' + esc(q.right[i]));
+    return a.join('；');
+  }
+  if(q.type === 'input') return esc(q.a) + (q.unit || '');
+  if(q.type === 'hotspot'){
+    for(i=0;i<q.spots.length;i++){ if(q.spots[i].id === q.a) return esc(q.spots[i].name); }
+    return '';
+  }
+  return '';
+}
+function fbBlock(q){
+  var ok = S.log.length ? S.log[S.log.length-1].ok : checkAns(q);
+  var h = '<div class="fb ' + (ok ? 'ok' : 'no') + '">';
+  h += '<h3>' + (ok ? '✅ 回答正确' : '❌ 回答错误') + '</h3>';
+  if(!ok) h += '<div class="why">正确答案：<b>' + ansText(q) + '</b></div>';
+  h += '<div class="why" style="margin-top:6px">' + q.why + '</div>';
+  h += '<div class="row"><button class="btn primary" data-act="next">' + (S.qi + 1 < S.list.length ? '下一题 →' : '查看本站成绩 →') + '</button>'
+    +  '<span class="hint">该知识点已收入题库</span></div>';
+  h += '</div>';
+  return h;
+}
+function viewResult(){
+  if(S.res && S.res.mock) return viewMockResult();
+  if(S.res && (S.res.blitz || S.res.wrongRun || S.res.review)) return viewResult2();
+  var r = S.res || {stars:0,acc:0,score:0,right:0,wrong:0,exam:false};
+  var h = header();
+  h += '<div class="wrap"><div class="card hero"><div class="railtop"></div>'
+    +  '<h1>' + (r.exam ? '随机测验完成' : '第 ' + (S.pi+1) + ' 站 · ' + LEVELS[S.pi].city + ' 考核完成') + '</h1>'
+    +  '<p class="dim">' + (r.exam ? '这是你的综合练习成绩，答错的题目已收入题库。' : '本站考核结束，' + (r.stars === 3 ? '零失误！安全分保持满分。' : '注意错题涉及的知识点，重做可以拿到三星。')) + '</p></div>';
+  h += '<div class="card"><div class="bigstars">';
+  for(var i=0;i<3;i++) h += (i < r.stars ? '<b>★</b>' : '★');
+  h += '</div><div class="stat">'
+    +  '<div><span>正确率</span><b>' + r.acc + '%</b></div>'
+    +  '<div><span>答对</span><b>' + r.right + '</b></div>'
+    +  '<div><span>答错</span><b>' + r.wrong + '</b></div>'
+    +  '<div><span>本站得分</span><b>' + r.score + '</b></div>'
+    +  '</div><div class="row">'
+    +  (r.exam ? '<button class="btn primary" data-act="exam">再测一次</button><button class="btn" data-act="book">查看题库</button><button class="btn ghost" data-act="home">返回路线图</button>'
+             : '<button class="btn primary" data-act="retry">重做本站</button>'
+               + ((S.pi + 1 < LEVELS.length) ? '<button class="btn go" data-act="nextstation">前往第 ' + (S.pi+2) + ' 站 · ' + LEVELS[S.pi+1].city + '</button>' : '<button class="btn go" data-act="home">全部车站已完成 🎉</button>')
+               + '<button class="btn ghost" data-act="home">返回路线图</button>')
+    +  '</div></div>';
+  if(!r.exam) h += ticketCard(r);
+  h += '<div class="card"><div class="qtop"><span class="tag2">本站讲解回顾</span><span class="dim">共 ' + S.log.length + ' 题</span></div>';
+  S.log.forEach(function(x){
+    var q = Q[x.id];
+    h += '<div class="rev ' + (x.ok ? 'ok' : 'no') + '">'
+      +  '<p><b>' + (x.ok ? '✔' : '✘') + '</b> ' + esc(q.q) + '</p>'
+      +  '<p class="dim">正确答案：' + ansText(q) + '</p>'
+      +  '<p>' + q.why + '</p></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function viewFail(){
+  var L = LEVELS[S.pi];
+  var h = header();
+  h += '<div class="wrap"><div class="card hero" style="border-color:rgba(225,29,72,.6)"><div class="railtop"></div>'
+    +  '<h1>⚠️ 模拟行车事故</h1>'
+    +  '<p>安全分已归零。在' + L.city + '的考核中连续答错，触发了安全红线——在实际工作中，这意味着可能造成行车事故。</p>'
+    +  '<p class="dim">铁路安全无小事：信号显示必须绝对确认，进路必须正确锁闭，规章程序不得简化。重新梳理知识点，再来一次。</p>'
+    +  '<div class="row"><button class="btn primary" data-act="retry">重新考核本站</button><button class="btn" data-act="book">先看题库</button><button class="btn ghost" data-act="home">返回路线图</button></div>'
+    +  '</div>';
+  h += '<div class="card"><div class="qtop"><span class="tag2">你这次做错的题</span></div>';
+  S.log.filter(function(x){ return !x.ok; }).forEach(function(x){
+    var q = Q[x.id];
+    h += '<div class="rev no"><p><b>✘</b> ' + esc(q.q) + '</p><p class="dim">正确答案：' + ansText(q) + '</p><p>' + q.why + '</p></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function viewBook(){
+  var h = header();
+  var cats = ['全部'].concat(ALLCATS);
+  var tab = S.bkTab || 0;
+  var f = S.bkFilter || 'all';
+  var base = BANK.filter(function(q){ return tab === 0 || q.cat === cats[tab]; });
+  var total = base.length;
+  var done = base.filter(function(q){ return P.seen[q.id]; }).length;
+  var list = base.filter(function(q){
+    if(f === 'new') return !P.seen[q.id];
+    if(f === 'done') return !!P.seen[q.id];
+    return true;
+  });
+  var pct = total ? Math.round(done / total * 100) : 0;
+
+  h += '<div class="wrap">';
+  h += '<div class="card hero"><div class="railtop"></div>'
+    +  '<h1>📖 题库 · 全部 ' + BANK.length + ' 题</h1>'
+    +  '<p class="dim">这里收录全部 <b>' + BANK.length + '</b> 道题的答案与解析，<b>不用闯关也能看</b>。答过的题会自动标记“已掌握”，方便查漏补缺。</p>'
+    +  '<div class="qtop" style="margin-top:10px"><span class="tag2">本模块掌握度</span><span class="dim">' + done + ' / ' + total + '（' + pct + '%）</span></div>'
+    +  '<div class="bar"><i style="width:' + pct + '%;background:linear-gradient(90deg,rgb(16,185,129),rgb(56,189,248))"></i></div>'
+    +  '<div class="search"><input class="inp" id="bkq" placeholder="搜索关键词，如：道岔、闭塞、超高、成都" value="' + esc(S.bkq) + '"></div></div>';
+
+  h += '<div class="tabs">';
+  [['all','全部知识'],['new','未学习'],['done','已掌握']].forEach(function(x){
+    var n = x[0] === 'all' ? total : base.filter(function(q){ return x[0] === 'new' ? !P.seen[q.id] : !!P.seen[q.id]; }).length;
+    h += '<button class="tab' + (f === x[0] ? ' on' : '') + '" data-act="bkfilter" data-i="' + x[0] + '">' + x[1] + ' ' + n + '</button>';
+  });
+  h += '</div>';
+
+  h += '<div class="tabs">';
+  cats.forEach(function(c,i){
+    h += '<button class="tab' + (i === tab ? ' on' : '') + '" data-act="bktab" data-i="' + i + '">' + c + '</button>';
+  });
+  h += '</div>';
+
+  if(list.length === 0){
+    h += '<div class="card"><p class="dim">这个筛选下没有知识点，换个条件试试。</p></div>';
+  } else if(tab === 0){
+    h += '<div class="card">';
+    ALLCATS.forEach(function(c){
+      var items = list.filter(function(q){ return q.cat === c; });
+      if(!items.length) return;
+      h += '<div class="grp">' + c + ' · ' + items.length + ' 题</div>';
+      items.forEach(function(q){ h += bookCard(q); });
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="card">';
+    list.forEach(function(q){ h += bookCard(q); });
+    h += '</div>';
+  }
+
+  h += '<div class="row"><button class="btn ghost" data-act="home">← 返回路线图</button><span class="hint">共 ' + BANK.length + ' 道题 · ' + ALLCATS.length + ' 个模块</span></div></div>';
+  return h;
+}
+function bookCard(q){
+  var pos = QPOS[q.id];
+  var meta = (pos ? '📍 ' + pos.city + ' · 第 ' + (pos.i+1) + ' 站' : '🧩 扩展题 · 随机测验') + ' · ' + typeName(q.type);
+  var seen = !!P.seen[q.id];
+  return '<div class="bcard" data-search="' + esc(q.q + ' ' + q.why + ' ' + q.cat + ' ' + (pos ? pos.city : '')) + '">'
+    + '<div class="bq"><span class="tag2">' + q.cat + '</span> <span class="bstat ' + (seen ? 'done' : 'new') + '">' + (seen ? '✅ 已掌握' : '🌱 未学习') + '</span> ' + esc(q.q) + '</div>'
+    + '<div class="ba">答案：' + ansText(q) + '</div>'
+    + '<div class="bw">' + q.why + '</div>'
+    + '<div class="bmeta">' + meta + '</div>'
+    + '</div>';
+}
+function hasStar3(){ for(var k in P.stars){ if(P.stars[k] >= 3) return true; } return false; }
+function volDone(v){ var t=0,d=0,i; for(i=0;i<LEVELS.length;i++){ if(LEVELS[i].vol===v){ t++; if(P.stars[i]>0) d++; } } return t>0 && d===t; }
+function allDone(){ var i; for(i=0;i<LEVELS.length;i++){ if(!(P.stars[i]>0)) return false; } return true; }
+function achCount(){ var n=0,k; for(k in P.ach){ if(P.ach[k]) n++; } return n; }
+function checkAch(){
+  var got=false;
+  ACH.forEach(function(a){
+    if(!P.ach[a.id] && a.chk()){ P.ach[a.id]=1; got=true; toast('🏅 成就解锁：' + a.icon + ' ' + a.name); }
+  });
+  if(got){ saveP(); sfxWin(); }
+}
+function noSafety(){ return S.exam || S.blitz || S.wrongRun || S.review || S.mock; }
+function stopTimer(){ if(S.timer){ clearInterval(S.timer); S.timer=null; } }
+function startTimer(){
+  stopTimer();
+  S.timeLeft = 15;
+  S.timer = setInterval(function(){
+    if(S.screen !== 'level' || S.answered){ stopTimer(); return; }
+    S.timeLeft--;
+    var el = document.getElementById('clock');
+    if(el) el.textContent = S.timeLeft;
+    var bar = document.getElementById('clockbar');
+    if(bar) bar.style.width = Math.max(0, S.timeLeft/15*100) + '%';
+    if(S.timeLeft <= 0){ stopTimer(); timeUp(); }
+  }, 1000);
+}
+function timeUp(){
+  if(S.answered) return;
+  var q = cur(); if(!q) return;
+  S.answered = true; S.wrong++; S.streak = 0;
+  P.wrong[q.id] = (P.wrong[q.id]||0)+1;
+  S.log.push({id:q.id, ok:false, timeout:true});
+  sfxNo(); saveP(); render();
+}
+function clockBar(){
+  var w = Math.max(0, Math.min(100, S.timeLeft/15*100));
+  return '<div style="margin:2px 0 10px"><div class="qtop"><span class="tag2">⏱ 倒计时</span><span class="dim">剩余 <b id="clock">' + S.timeLeft + '</b> 秒 · 答得越快加分越多</span></div><div class="bar"><i id="clockbar" style="width:' + w + '%;background:linear-gradient(90deg,rgb(251,191,36),rgb(225,29,72))"></i></div></div>';
+}
+function startBlitz(){
+  var all = BANK.map(function(q){ return q.id; });
+  for(var i=all.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=all[i]; all[i]=all[j]; all[j]=t; }
+  stopTimer();
+  S.exam=false; S.blitz=true; S.wrongRun=false; S.review=false; S.mock=false; stopMockTimer(); S.pi=0;
+  S.list=all.slice(0,10); S.qi=0; S.right=0; S.wrong=0; S.streak=0; S.best=0; S.score=0; S.safety=100; S.log=[]; S.t0=Date.now();
+  P.plays++; saveP(); initQ(); S.screen='level'; render(); window.scrollTo(0,0);
+}
+function startWrong(){
+  var ids=[], id;
+  for(id in P.wrong){ if(P.wrong[id] > 0 && Q[id]) ids.push(id); }
+  if(!ids.length){ toast('暂无错题，先去闯关吧'); return; }
+  ids.sort(function(a,b){ return P.wrong[b]-P.wrong[a]; });
+  stopTimer();
+  S.exam=false; S.blitz=false; S.wrongRun=true; S.review=false; S.mock=false; stopMockTimer(); S.pi=0;
+  S.list=ids.slice(0,12); S.qi=0; S.right=0; S.wrong=0; S.streak=0; S.best=0; S.score=0; S.safety=100; S.log=[]; S.t0=Date.now();
+  P.plays++; saveP(); initQ(); S.screen='level'; render(); window.scrollTo(0,0);
+}
+function viewTime(){
+  var h = header();
+  h += '<div class="wrap"><div class="card hero"><div class="railtop"></div><h1>🕰 中国铁路大事记</h1>'
+    + '<p class="dim">从 1876 年吴淞铁路到 2024 年 CR450 样车，' + EVENTS.length + ' 个节点串起中国铁路 148 年。想细看每条解析，去「题库」搜关键词即可。</p></div>'
+    + '<div class="card"><div class="tl">';
+  EVENTS.forEach(function(e){
+    h += '<div class="tev"><div class="yr">' + e.y + '</div><div class="dot"></div><b>' + e.t + '</b><p>' + e.d + '</p></div>';
+  });
+  h += '</div></div><div class="row"><button class="btn ghost" data-act="home">← 返回路线图</button><button class="btn" data-act="book">📖 去题库复习</button></div></div>';
+  return h;
+}
+function viewResult2(){
+  var r = S.res;
+  var h = header();
+  h += '<div class="wrap"><div class="card hero"><div class="railtop"></div><h1>' + (r.blitz ? '⚡ 限时挑战结束' : r.review ? '📅 今日复习完成' : '🔁 错题重练结束') + '</h1>'
+    + '<p class="dim">' + (r.blitz ? ('用时 ' + r.secs + ' 秒，最高连击 ×' + r.best + '。再来一局试试能不能更快？') : r.review ? ('已复习 ' + r.right + ' / ' + r.n + ' 题，下次复习时间已按 1/3/7/15 天重新安排。') : (r.wrong === 0 ? '错题全部答对，这些知识点可以移出错题本了。' : '还有错题没有掌握，回题库看解析再来一次。')) + '</p></div>';
+  h += '<div class="card"><div class="stat">'
+    + '<div><span>答对 / 题数</span><b>' + r.right + ' / ' + r.n + '</b></div>'
+    + '<div><span>得分</span><b>' + r.score + '</b></div>'
+    + '<div><span>最高连击</span><b>×' + r.best + '</b></div>'
+    + '<div><span>用时</span><b>' + r.secs + ' 秒</b></div>'
+    + '</div><div class="row">'
+    + (r.blitz ? '<button class="btn primary" data-act="blitz">再来一局</button>' : r.review ? '<button class="btn primary" data-act="review">再复习一次</button>' : '<button class="btn primary" data-act="wrongrun">再练一次</button>')
+    + '<button class="btn" data-act="book">📖 题库</button>'
+    + '<button class="btn ghost" data-act="home">返回路线图</button>'
+    + '</div></div>';
+  h += '<div class="card"><div class="qtop"><span class="tag2">答题回顾</span><span class="dim">共 ' + S.log.length + ' 题</span></div>';
+  S.log.forEach(function(x){
+    var q = Q[x.id];
+    h += '<div class="rev ' + (x.ok ? 'ok' : 'no') + '"><p><b>' + (x.ok ? '✔' : '✘') + '</b> ' + esc(q.q) + (x.timeout ? ' <span class="bstat new">超时</span>' : '') + '</p>'
+      + '<p class="dim">正确答案：' + ansText(q) + '</p><p>' + q.why + '</p></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function dateKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayKey(){ return dateKey(new Date()); }
+function addDaysKey(n){ var d = new Date(); d.setDate(d.getDate() + n); return dateKey(d); }
+var SRS_DAYS = [1, 3, 7, 15];
+function srsWrong(q){
+  var e = P.srs[q.id] || { stage:0, right:0, wrong:0 };
+  e.stage = 0; e.wrong = (e.wrong || 0) + 1; e.due = addDaysKey(1); e.last = todayKey();
+  P.srs[q.id] = e;
+}
+function srsRight(q){
+  var e = P.srs[q.id]; if(!e) return;
+  e.stage = Math.min(3, (e.stage || 0) + 1);
+  e.right = (e.right || 0) + 1;
+  e.due = addDaysKey(SRS_DAYS[e.stage] || 15);
+  e.last = todayKey();
+}
+function dueIds(){
+  var t = todayKey(), ids = [], id;
+  for(id in P.srs){ if(P.srs[id] && P.srs[id].due <= t) ids.push(id); }
+  ids.sort(function(a,b){
+    var A = P.srs[a], B = P.srs[b];
+    if(A.stage !== B.stage) return A.stage - B.stage;
+    return (B.wrong || 0) - (A.wrong || 0);
+  });
+  return ids;
+}
+function srsStats(){
+  var t = todayKey(), due = 0, learning = 0, mastered = 0, id;
+  for(id in P.srs){
+    var e = P.srs[id]; if(!e) continue;
+    if(e.due <= t) due++;
+    if(e.stage >= 3) mastered++; else learning++;
+  }
+  return { due:due, learning:learning, mastered:mastered };
+}
+function startReview(){
+  var ids = dueIds();
+  if(!ids.length){ toast('今天没有待复习的题，先去闯关积累错题吧'); return; }
+  stopTimer(); stopMockTimer();
+  S.exam=false; S.blitz=false; S.wrongRun=false; S.review=true; S.mock=false; S.pi=0;
+  S.list=ids.slice(0,12); S.qi=0; S.right=0; S.wrong=0; S.streak=0; S.best=0; S.score=0; S.safety=100; S.log=[]; S.t0=Date.now();
+  P.plays++; saveP(); initQ(); S.screen='level'; render(); window.scrollTo(0,0);
+}
+function startMock(){
+  var byCat = {}, cats = [];
+  BANK.forEach(function(q){
+    if(!byCat[q.cat]){ byCat[q.cat] = []; cats.push(q.cat); }
+    byCat[q.cat].push(q.id);
+  });
+  var want = 50, total = BANK.length, alloc = {}, used = 0, fracs = [];
+  cats.forEach(function(c){
+    var raw = byCat[c].length / total * want;
+    alloc[c] = Math.floor(raw); used += alloc[c];
+    fracs.push({ c:c, f: raw - Math.floor(raw) });
+  });
+  fracs.sort(function(a,b){ return b.f - a.f; });
+  var rem = want - used, i, j, k, t;
+  for(i=0; i<rem; i++){ alloc[fracs[i % fracs.length].c]++; }
+  var out = [];
+  cats.forEach(function(c){
+    var arr = byCat[c].slice();
+    for(j=arr.length-1;j>0;j--){ k = Math.floor(Math.random()*(j+1)); t = arr[j]; arr[j] = arr[k]; arr[k] = t; }
+    out = out.concat(arr.slice(0, Math.min(alloc[c], arr.length)));
+  });
+  for(j=out.length-1;j>0;j--){ k = Math.floor(Math.random()*(j+1)); t = out[j]; out[j] = out[k]; out[k] = t; }
+  stopTimer(); stopMockTimer();
+  S.exam=false; S.blitz=false; S.wrongRun=false; S.review=false; S.mock=true; S.pi=0;
+  S.list=out; S.qi=0; S.right=0; S.wrong=0; S.streak=0; S.best=0; S.score=0; S.safety=100; S.log=[]; S.t0=Date.now();
+  S.mockLeft=2400;
+  P.plays++; saveP(); initQ(); S.screen='level'; render(); window.scrollTo(0,0);
+}
+function stopMockTimer(){ if(S.mockTimer){ clearInterval(S.mockTimer); S.mockTimer=null; } }
+function startMockTimer(){
+  stopMockTimer();
+  S.mockTimer = setInterval(function(){
+    if(S.screen !== 'level' || !S.mock){ stopMockTimer(); return; }
+    S.mockLeft--;
+    var el = document.getElementById('mockclock');
+    if(el) el.textContent = fmtClock(S.mockLeft);
+    var bar = document.getElementById('mockbar');
+    if(bar) bar.style.width = Math.max(0, S.mockLeft/2400*100) + '%';
+    if(S.mockLeft <= 0){ stopMockTimer(); finishLevel(); }
+  }, 1000);
+}
+function fmtClock(sec){
+  var s = Math.max(0, sec);
+  return pad2(Math.floor(s/60)) + ':' + pad2(s%60);
+}
+function mockBar(){
+  var w = Math.max(0, Math.min(100, S.mockLeft/2400*100));
+  return '<div style="margin:2px 0 10px"><div class="qtop"><span class="tag2">⏱ 考试剩余</span><span class="dim"><b id="mockclock">' + fmtClock(S.mockLeft) + '</b> · 50 题 / 40 分钟</span></div><div class="bar"><i id="mockbar" style="width:' + w + '%;background:linear-gradient(90deg,rgb(16,185,129),rgb(56,189,248))"></i></div></div>';
+}
+function radarData(){
+  var gs = [
+    {key:'线路与轨道', label:'线路'}, {key:'轨道结构', label:'轨道'}, {key:'机车车辆', label:'车辆'},
+    {key:'车站与枢纽', label:'车站'}, {key:'信号与通信', label:'信号'}, {key:'牵引供电', label:'供电'},
+    {key:'运输组织与调度', label:'运输'}, {key:'铁路史与路网', label:'历史'}, {key:'安全与规章', label:'安全'},
+    {key:'成都', label:'成都'}
+  ];
+  var map = {};
+  gs.forEach(function(g){ map[g.key] = { n:0, ok:0 }; });
+  S.log.forEach(function(x){
+    var q = Q[x.id]; if(!q) return;
+    var cat = q.cat;
+    if(cat === '趣味铁路') cat = '铁路史与路网';
+    if(cat === '机车运用') cat = '机车车辆';
+    if(cat === '铁路通识') cat = '铁路史与路网';
+    if(cat === '铁路人物') cat = '铁路史与路网';
+    if(cat === '司机处置') cat = '安全与规章';
+    if(cat === '成都枢纽' || cat === '成都铁路史' || cat === '市域铁路' || cat === '成昆铁路' || cat === '川藏铁路' || cat === '中欧班列') cat = '成都';
+    var s = map[cat]; if(!s) return;
+    s.n++; if(x.ok) s.ok++;
+  });
+  return gs.map(function(g){ var s = map[g.key]; return { label:g.label, n:s.n, ok:s.ok, acc: s.n ? s.ok/s.n : 0 }; });
+}
+function radarSvg(){
+  var d = radarData(), n = d.length, cx = 150, cy = 148, R = 92, i;
+  var pt = function(i2, r){ var a = -Math.PI/2 + i2*2*Math.PI/n; return [cx + Math.cos(a)*r, cy + Math.sin(a)*r]; };
+  var poly = function(r){ var p = []; for(var k=0;k<n;k++){ var q = pt(k,r); p.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); } return p.join(' '); };
+  var s = '<svg viewBox="0 0 300 300" class="radar">';
+  [0.25,0.5,0.75,1].forEach(function(k){ s += '<polygon points="' + poly(R*k) + '" fill="none" stroke="#24455c" stroke-width="1"/>'; });
+  for(i=0;i<n;i++){ var e = pt(i,R); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#1d3a4d"/>'; }
+  var dp = [];
+  d.forEach(function(x,j){ var q = pt(j, R*Math.max(0.06, x.acc)); dp.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); });
+  s += '<polygon points="' + dp.join(' ') + '" fill="rgba(56,189,248,.25)" stroke="#38bdf8" stroke-width="2"/>';
+  d.forEach(function(x,j){ var q = pt(j, R*Math.max(0.06, x.acc)); s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3" fill="#9fd8ff"/>'; });
+  d.forEach(function(x,j){
+    var q = pt(j, R + 20);
+    var anchor = Math.abs(q[0]-cx) < 8 ? 'middle' : (q[0] > cx ? 'start' : 'end');
+    s += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1]+4).toFixed(1) + '" fill="#8ba6ba" font-size="11" text-anchor="' + anchor + '">' + x.label + '</text>';
+  });
+  s += '</svg>';
+  return s;
+}
+function weakList(){
+  var d = radarData().filter(function(x){ return x.n >= 2; });
+  d.sort(function(a,b){ return a.acc - b.acc; });
+  return d.filter(function(x){ return x.acc < 0.7; }).slice(0, 3);
+}
+function viewMockResult(){
+  var r = S.res;
+  var used = 2400 - Math.max(0, S.mockLeft);
+  var weak = weakList();
+  var h = header();
+  h += '<div class="wrap"><div class="card hero"><div class="railtop"></div><h1>📝 期末模拟卷 · 成绩报告</h1>'
+    + '<p class="dim">50 题 / 40 分钟 · 用时 ' + Math.floor(used/60) + ' 分 ' + (used%60) + ' 秒 · 答对 ' + r.right + ' / ' + r.n + '</p></div>';
+  h += '<div class="card"><div class="stat">'
+    + '<div><span>得分</span><b>' + r.score + '</b></div>'
+    + '<div><span>正确率</span><b>' + Math.round(r.right / Math.max(1, r.n) * 100) + '%</b></div>'
+    + '<div><span>答错</span><b>' + r.wrong + '</b></div>'
+    + '<div><span>最高连击</span><b>×' + r.best + '</b></div>'
+    + '</div><div class="row"><button class="btn primary" data-act="mock">再考一次</button><button class="btn" data-act="book">📖 题库</button><button class="btn ghost" data-act="home">返回路线图</button></div></div>';
+  h += '<div class="card"><div class="qtop"><span class="tag2">能力雷达</span><span class="dim">按模块正确率</span></div><div class="radarWrap">' + radarSvg() + '</div>';
+  if(weak.length){
+    h += '<div class="hint">建议重点复习：' + weak.map(function(x){ return x.label + '（' + x.ok + '/' + x.n + '）'; }).join('、') + '，可去「题库」按模块搜关键词。</div>';
+  } else {
+    h += '<div class="hint">各模块都达到 70% 以上，状态不错。</div>';
+  }
+  h += '</div>';
+  h += '<div class="card"><div class="qtop"><span class="tag2">错题回顾</span><span class="dim">已自动加入间隔复习</span></div>';
+  S.log.filter(function(x){ return !x.ok; }).forEach(function(x){
+    var q = Q[x.id];
+    h += '<div class="rev no"><p><b>✘</b> ' + esc(q.q) + '</p><p class="dim">正确答案：' + ansText(q) + '</p><p>' + q.why + '</p></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function exportSave(){
+  try{
+    var data = { app:'railway-quiz', ver:2, date:new Date().toISOString(), P:P };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '铁路知识大闯关-存档-' + todayKey().replace(/-/g,'') + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 2000);
+    toast('存档已导出（浏览器下载目录）');
+  }catch(e){ toast('导出失败，请换 Chrome / Edge 试试'); }
+}
+function importSaveFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var o = JSON.parse(reader.result);
+      var p = (o && o.P) ? o.P : o;
+      if(!p || typeof p !== 'object' || !p.stars) throw new Error('bad');
+      if(!window.confirm('导入会覆盖当前进度（星级/成就/错题/复习计划），确定吗？')) return;
+      P.stars = p.stars || {}; P.seen = p.seen || {}; P.wrong = p.wrong || {}; P.ach = p.ach || {};
+      P.srs = p.srs || {}; P.answered = p.answered || 0; P.correct = p.correct || 0; P.plays = p.plays || 0;
+      P.bestCombo = p.bestCombo || 0; P.bestBlitz = p.bestBlitz || 0; P.mockBest = p.mockBest || 0; P.learn = p.learn || {};
+      P.fixedWrong = !!p.fixedWrong; P.muted = !!p.muted;
+      saveP(); render(); toast('存档导入成功');
+    }catch(e){ toast('存档文件无法识别'); }
+  };
+  reader.readAsText(file);
+}
+function learnTotal(){ var n=0; LEARN.forEach(function(m){ n += m.cards.length; }); return n; }
+function learnDone(){ var n=0; LEARN.forEach(function(m){ m.cards.forEach(function(c,i){ if(P.learn[m.id+'_'+i]) n++; }); }); return n; }
+function learnKw(id){ return id==='loco' ? '机车' : id==='rail' ? '铁路' : id==='people' ? '詹天佑' : '制动'; }
+function viewLearn(){
+  var h = header();
+  var tab = S.learnTab || 0;
+  var m = LEARN[tab];
+  var q = S.learnQ || '';
+  h += '<div class="wrap">';
+  h += '<div class="card hero"><div class="railtop"></div><h1>🎓 学习中心 · 机车运用与维护</h1>'
+    +  '<p class="dim">' + learnTotal() + ' 张知识卡：机车类型与参数、铁路通识与新技术、历史人物、司机突发处置。可搜索、可标记已学会，每张卡都能跳到相关练习。</p>'
+    +  '<div class="qtop" style="margin-top:8px"><span class="tag2">已学会</span><span class="dim">' + learnDone() + ' / ' + learnTotal() + '</span></div>'
+    +  '<div class="bar"><i style="width:' + (learnTotal() ? Math.round(learnDone()/learnTotal()*100) : 0) + '%;background:linear-gradient(90deg,rgb(16,185,129),rgb(56,189,248))"></i></div>'
+    +  '<div class="search"><input class="inp" id="lq" placeholder="搜索：韶山、CR450、詹天佑、断钩、过分相…" value="' + esc(q) + '"></div></div>';
+  h += '<div class="lmods">';
+  LEARN.forEach(function(mm,i){
+    var tot = mm.cards.length, got = 0;
+    mm.cards.forEach(function(c,j){ if(P.learn[mm.id+'_'+j]) got++; });
+    h += '<div class="lmod' + (i === tab ? ' on' : '') + '" data-act="learnTab" data-i="' + i + '">'
+      + '<div class="lmi">' + mm.icon + '</div><b>' + mm.name + '</b><span>' + mm.short + '</span>'
+      + '<span class="lmp">' + got + ' / ' + tot + ' 已学会</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="row"><button class="btn go" data-act="go" data-i="' + m.lv1 + '">🚆 进入闯关 · ' + m.name + '</button>'
+    + (m.lv2 && m.lv2 !== m.lv1 ? '<button class="btn" data-act="go" data-i="' + m.lv2 + '">下一关</button>' : '')
+    + '<button class="btn ghost" data-act="learnq" data-i="' + learnKw(m.id) + '">🔎 相关练习</button>'
+    + '<button class="btn ghost" data-act="home">← 返回路线图</button></div>';
+  h += '<div class="card"><div class="qtop"><span class="tag2">' + m.icon + ' ' + m.name + '</span><span class="dim">' + m.cards.length + ' 张卡</span></div>';
+  m.cards.forEach(function(c,i){ h += learnCard(m,c,i); });
+  h += '</div></div>';
+  return h;
+}
+function learnCard(m,c,i){
+  var key = m.id + '_' + i;
+  var txt = c.t + ' ' + c.m + ' ' + c.b + ' ' + (c.u || []).join(' ');
+  var u = (c.u || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  return '<div class="lcard' + (P.learn[key] ? ' done' : '') + '" data-search="' + esc(txt) + '">'
+    + '<div class="lct"><b>' + esc(c.t) + '</b><span class="lcm">' + esc(c.m) + '</span></div>'
+    + '<div class="lcb">' + esc(c.b) + '</div>' + (u ? '<ul class="lcu">' + u + '</ul>' : '')
+    + '<div class="row"><button class="btn ghost" data-act="learnmark" data-i="' + key + '">' + (P.learn[key] ? '✅ 已学会' : '☐ 标记已学会') + '</button></div></div>';
+}
+function applyLearnSearch(){
+  var inp = document.getElementById('lq'); if(!inp) return;
+  var k = (S.learnQ || '').trim();
+  var cards = document.querySelectorAll('.lcard');
+  for(var i=0;i<cards.length;i++){
+    var t = cards[i].getAttribute('data-search') || '';
+    cards[i].style.display = (!k || t.indexOf(k) >= 0) ? '' : 'none';
+  }
+}
+function render(){
+  var app = document.getElementById('app');
+  if(!app) return;
+  if(S.screen === 'home') app.innerHTML = viewHome();
+  else if(S.screen === 'level') app.innerHTML = viewLevel();
+  else if(S.screen === 'result') app.innerHTML = viewResult();
+  else if(S.screen === 'fail') app.innerHTML = viewFail();
+  else if(S.screen === 'book') app.innerHTML = viewBook();
+  else if(S.screen === 'time') app.innerHTML = viewTime();
+  else if(S.screen === 'learn') app.innerHTML = viewLearn();
+  else app.innerHTML = viewHome();
+  applySearch();
+  applyLearnSearch();
+  if(S.screen === 'level' && S.blitz && !S.answered){ if(!S.timer) startTimer(); }
+  else if(S.timer){ stopTimer(); }
+  if(S.screen === 'level' && S.mock){ if(!S.mockTimer) startMockTimer(); }
+  else if(S.mockTimer){ stopMockTimer(); }
+}
+function applySearch(){
+  var inp = document.getElementById('bkq');
+  if(!inp) return;
+  var k = (S.bkq || '').trim();
+  var cards = document.querySelectorAll('.bcard');
+  for(var i=0;i<cards.length;i++){
+    var t = cards[i].getAttribute('data-search') || '';
+    cards[i].style.display = (!k || t.indexOf(k) >= 0) ? '' : 'none';
+  }
+  var grps = document.querySelectorAll('.grp');
+  for(var g=0;g<grps.length;g++){
+    var n = grps[g].nextElementSibling, vis = false;
+    while(n && !n.classList.contains('grp')){
+      if(n.classList.contains('bcard') && n.style.display !== 'none'){ vis = true; break; }
+      n = n.nextElementSibling;
+    }
+    grps[g].style.display = vis ? '' : 'none';
+  }
+}
+
+/* ---------------- 交互 ---------------- */
+function handle(act, i, el){
+  if(act === 'mute'){ P.muted = !P.muted; saveP(); render(); return; }
+  if(act === 'tip'){ S.tip = (S.tip || 0) + 1; render(); return; }
+  if(act === 'home'){ S.screen = 'home'; render(); return; }
+  if(act === 'go'){ startLevel(parseInt(i,10)); return; }
+  if(act === 'exam'){ startExam(); return; }
+  if(act === 'book'){ S.screen = 'book'; render(); return; }
+  if(act === 'blitz'){ startBlitz(); return; }
+  if(act === 'wrongrun'){ startWrong(); return; }
+  if(act === 'time'){ stopTimer(); S.screen = 'time'; render(); return; }
+  if(act === 'learn'){ stopTimer(); stopMockTimer(); S.screen = 'learn'; S.learnTab = 0; render(); window.scrollTo(0,0); return; }
+  if(act === 'learnTab'){ S.learnTab = parseInt(i,10); render(); window.scrollTo(0,0); return; }
+  if(act === 'learnmark'){ if(P.learn[i]) delete P.learn[i]; else P.learn[i] = 1; saveP(); render(); return; }
+  if(act === 'learnq'){ S.bkq = i; S.bkTab = 0; S.bkFilter = 'all'; S.screen = 'book'; render(); window.scrollTo(0,0); return; }
+  if(act === 'mock'){ startMock(); return; }
+  if(act === 'review'){ startReview(); return; }
+  if(act === 'export'){ exportSave(); return; }
+  if(act === 'import'){ var fi = document.getElementById('importFile'); if(fi) fi.click(); return; }
+  if(act === 'bktab'){ S.bkTab = parseInt(i,10); render(); return; }
+  if(act === 'bkfilter'){ S.bkFilter = i; render(); return; }
+  if(act === 'reset'){ if(window.confirm('确定清空全部进度、星级与知识卡吗？')) resetAll(); return; }
+  if(act === 'retry'){ if(S.exam) startExam(); else startLevel(S.pi); return; }
+  if(act === 'nextstation'){ if(S.pi + 1 < LEVELS.length){ startLevel(S.pi + 1); }else{ S.screen='home'; render(); } return; }
+  if(act === 'next'){ nextQ(); return; }
+  if(act === 'pick'){ if(S.answered) return; S.pick = parseInt(i,10); doSubmit(); return; }
+  if(act === 'multi'){
+    if(S.answered) return;
+    var mi = parseInt(i,10), k = S.multi.indexOf(mi);
+    if(k >= 0) S.multi.splice(k,1); else S.multi.push(mi);
+    render(); return;
+  }
+  if(act === 'ordadd'){
+    if(S.answered) return;
+    var di = parseInt(i,10), idx = S.disp[di];
+    if(S.seq.indexOf(idx) < 0) S.seq.push(idx);
+    render(); return;
+  }
+  if(act === 'ordclear'){ if(S.answered) return; S.seq = []; render(); return; }
+  if(act === 'ml'){
+    if(S.answered) return;
+    var li = parseInt(i,10);
+    if(S.pair[li] !== undefined){ delete S.pair[li]; }
+    S.mSel = (S.mSel === li) ? null : li;
+    render(); return;
+  }
+  if(act === 'mr'){
+    if(S.answered) return;
+    var rj = parseInt(i,10);
+    if(S.mSel === null){ toast('请先点击左侧项目'); return; }
+    var ridx = S.rdisp[rj];
+    for(var lk in S.pair){ if(S.pair.hasOwnProperty(lk) && S.pair[lk] === ridx) delete S.pair[lk]; }
+    S.pair[S.mSel] = ridx; S.mSel = null;
+    render(); return;
+  }
+  if(act === 'spot'){
+    if(S.answered) return;
+    S.hSel = el.getAttribute('data-id');
+    doSubmit(); return;
+  }
+  if(act === 'submit'){ doSubmit(); return; }
+}
+document.addEventListener('click', function(e){
+  var el = e.target;
+  var found = null;
+  while(el && el.getAttribute){
+    if(el.getAttribute('data-act')){ found = el; break; }
+    el = el.parentNode;
+  }
+  if(!found) return;
+  handle(found.getAttribute('data-act'), found.getAttribute('data-i'), found);
+});
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t || !t.getAttribute) return;
+  if(t.getAttribute('data-inp')){ S.inp = t.value; return; }
+  if(t.id === 'bkq'){ S.bkq = t.value; applySearch(); return; }
+  if(t.id === 'lq'){ S.learnQ = t.value; applyLearnSearch(); return; }
+});
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id === 'importFile' && e.target.files && e.target.files[0]) importSaveFile(e.target.files[0]);
+});
+document.addEventListener('keydown', function(e){
+  if(S.screen !== 'level') return;
+  var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if(tag === 'input' && e.key !== 'Enter') return;
+  var q = cur();
+  if(!q) return;
+  if(e.key >= '1' && e.key <= '9'){
+    var n = parseInt(e.key,10) - 1;
+    if(S.answered) return;
+    if(q.type === 'single' && n < q.opts.length){ S.pick = n; doSubmit(); e.preventDefault(); }
+    else if(q.type === 'multi' && n < q.opts.length) handle('multi', String(n));
+    else if(q.type === 'order' && n < S.disp.length) handle('ordadd', String(n));
+    else if(q.type === 'match' && n < S.rdisp.length) handle('mr', String(n));
+    else if(q.type === 'hotspot' && n < q.spots.length){ S.hSel = q.spots[n].id; doSubmit(); }
+    return;
+  }
+  if(e.key === 'Enter'){
+    if(S.answered) nextQ(); else if(q.type !== 'single') doSubmit();
+  }
+});
+
+loadP();
+S.tip = Math.floor(Math.random() * TIPS.length);
+render();
+</script>
+</body>
+</html>
+
+
